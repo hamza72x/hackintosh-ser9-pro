@@ -1,0 +1,8 @@
+H-NPCI2000: Round-2 Booter fix + npci=0x2000 (the milder npci value)
+{
+  "set": {
+    "Booter.Quirks.DevirtualiseMmio": true,
+    "Booter.Quirks.SetupVirtualMap": true
+  },
+  "boot_args_append": "npci=0x2000"
+}

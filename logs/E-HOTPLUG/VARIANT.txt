@@ -1,0 +1,8 @@
+E-HOTPLUG: Round-2 Booter fix (DevirtualiseMmio + SetupVirtualMap) + AMD_Vanilla 'Fix PCI bus enumeration on AM5' patch: made for boards with on-board USB4 + on-board Wi-Fi, which is this board
+{
+  "set": {
+    "Booter.Quirks.DevirtualiseMmio": true,
+    "Booter.Quirks.SetupVirtualMap": true,
+    "Kernel.Patch.@IOPCIIsHotplugPort.Enabled": true
+  }
+}

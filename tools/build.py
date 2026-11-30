@@ -308,7 +308,7 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
         "PickerAttributes": 17,
         "PollAppleHotKeys": True,
         "ShowPicker": True,
-        "Timeout": 10,
+        "Timeout": 5,     # auto-boots the default (first) entry: unattended tests via BootNext
     })
     m["Debug"].update({
         "AppleDebug": not release,      # boot.efi's own log goes into the OpenCore log file
@@ -461,9 +461,16 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
     cfg = make_config(oc / "Docs" / "Sample.plist", files["AMD_Vanilla-patches.plist"], smbios, release)
     if variant:
         apply_overrides(cfg, variant.get("set", {}))
+        nv = cfg["NVRAM"]["Add"]["7C436110-AB2A-4BBB-A880-FE41995C9F82"]
+        if variant.get("boot_args"):            # replaces the whole string (a repeated key is ambiguous)
+            nv["boot-args"] = variant["boot_args"]
         if variant.get("boot_args_append"):
-            nv = cfg["NVRAM"]["Add"]["7C436110-AB2A-4BBB-A880-FE41995C9F82"]
             nv["boot-args"] = f"{nv['boot-args']} {variant['boot_args_append']}"
+        for addr in variant.get("mmio_whitelist", []):
+            # keep this firmware MMIO region runtime-mapped when DevirtualiseMmio is on
+            # (address = the region start printed as "OCABC: MMIO devirt 0x..." in the log)
+            cfg["Booter"]["MmioWhitelist"].append(
+                {"Address": int(addr, 16), "Comment": f"keep {addr} mapped", "Enabled": True})
         # Make the running variant visible in the OpenCore picker.
         cfg["Misc"]["Tools"][0]["Name"] = f"UEFI Shell [config {variant['label']}]"
     with (ocdir / "config.plist").open("wb") as f:
@@ -471,7 +478,8 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
     if variant:
         (efi.parent / "VARIANT.txt").write_text(
             f"{variant['label']}: {variant['desc']}\n"
-            + json.dumps({k: variant[k] for k in ("set", "boot_args_append") if k in variant}, indent=2) + "\n")
+            + json.dumps({k: variant[k] for k in ("set", "boot_args", "boot_args_append", "mmio_whitelist")
+                          if k in variant}, indent=2) + "\n")
 
     ocvalidate = oc / "Utilities" / "ocvalidate" / "ocvalidate.linux"
     r = subprocess.run([str(ocvalidate), str(ocdir / "config.plist")], capture_output=True, text=True)

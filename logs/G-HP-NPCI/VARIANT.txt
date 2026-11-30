@@ -1,0 +1,9 @@
+G-HP-NPCI: Round-2 Booter fix + AM5 PCI enumeration patch + npci=0x3000
+{
+  "set": {
+    "Booter.Quirks.DevirtualiseMmio": true,
+    "Booter.Quirks.SetupVirtualMap": true,
+    "Kernel.Patch.@IOPCIIsHotplugPort.Enabled": true
+  },
+  "boot_args_append": "npci=0x3000"
+}
