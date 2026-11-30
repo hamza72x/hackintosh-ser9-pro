@@ -79,7 +79,16 @@ until "${ssh[@]}" true 2>/dev/null; do
   sleep 10
 done
 echo "[$(now)] Fedora is back ($(( $(date +%s) - start ))s after reboot)"
-sleep 5
+
+# First, before RAM gets reused: look for the hung macOS boot's kernel log in physical memory.
+rs="$root/logs/$label/ramscan-$(TZ=Asia/Dhaka date '+%Y-%m-%d-%H%M%S')"
+mkdir -p "$rs"
+/usr/bin/scp -q "$root/tools/ramscan.py" "$host:hackintosh-usb/ramscan.py" || true
+"${ssh[@]}" 's(){ sudo -S -p "" "$@" < ~/.sudopass; }; d=$(mktemp -d); s python3 -I ~/hackintosh-usb/ramscan.py "$d" >&2; s tar -C "$d" -cf - . ; s rm -rf "$d"' \
+  2> "$rs/scan.txt" | tar --warning=no-timestamp -C "$rs" -xf - || true
+cat "$rs/scan.txt"
+python3 -I "$root/tools/redact.py" "$rs" >/dev/null || true
+sleep 2
 
 # Make sure the watchdog is stopped again under Fedora (sp5100_tco's probe stops it; load it if needed).
 "${ssh[@]}" 's(){ sudo -S -p "" "$@" < ~/.sudopass; }; lsmod | grep -q sp5100_tco || s modprobe sp5100_tco; s python3 -I ~/hackintosh-usb/wdt.py status 2>/dev/null' || true

@@ -461,6 +461,13 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
     cfg = make_config(oc / "Docs" / "Sample.plist", files["AMD_Vanilla-patches.plist"], smbios, release)
     if variant:
         apply_overrides(cfg, variant.get("set", {}))
+        for name in variant.get("drop_kexts", []):
+            # disable a kext for this variant (bisecting which kext hangs the boot)
+            hits = [k for k in cfg["Kernel"]["Add"] if k["BundlePath"] == f"{name}.kext"]
+            if not hits:
+                die(f"variant {variant['label']}: drop_kexts: no kext {name}")
+            for k in hits:
+                k["Enabled"] = False
         nv = cfg["NVRAM"]["Add"]["7C436110-AB2A-4BBB-A880-FE41995C9F82"]
         if variant.get("boot_args"):            # replaces the whole string (a repeated key is ambiguous)
             nv["boot-args"] = variant["boot_args"]
@@ -488,7 +495,7 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
     if variant:
         (efi.parent / "VARIANT.txt").write_text(
             f"{variant['label']}: {variant['desc']}\n"
-            + json.dumps({k: variant[k] for k in ("set", "boot_args", "boot_args_append", "mmio_whitelist", "wdt_efi")
+            + json.dumps({k: variant[k] for k in ("set", "boot_args", "boot_args_append", "mmio_whitelist", "wdt_efi", "drop_kexts")
                           if k in variant}, indent=2) + "\n")
 
     ocvalidate = oc / "Utilities" / "ocvalidate" / "ocvalidate.linux"

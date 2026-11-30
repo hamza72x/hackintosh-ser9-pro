@@ -1,0 +1,13 @@
+S6-WL-NOVM: N6 with SetupVirtualMap off (DevirtualiseMmio only + whitelist): the other untested Booter combination
+{
+  "set": {
+    "Booter.Quirks.DevirtualiseMmio": true
+  },
+  "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632",
+  "mmio_whitelist": [
+    "0xFD000000",
+    "0xFEE00000",
+    "0xFEE01000"
+  ],
+  "wdt_efi": 600
+}
