@@ -30,6 +30,8 @@ mnt=$(mktemp -d)
 mount "$part" "$mnt"
 cp -r "$root/build/EFI" "$mnt/"
 cp -r "$root/build/com.apple.recovery.boot" "$mnt/"
+# Wi-Fi app for after the install (itlwm needs it); harmless to OpenCore.
+[[ -f $root/build/HeliPort.dmg ]] && cp "$root/build/HeliPort.dmg" "$mnt/"
 sync
 umount "$mnt"; rmdir "$mnt"
 echo "done: $dev is a bootable OpenCore + macOS $(cat "$root/build/com.apple.recovery.boot/.version" 2>/dev/null) recovery stick"
