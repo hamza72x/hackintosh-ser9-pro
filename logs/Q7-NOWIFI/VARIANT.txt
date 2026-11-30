@@ -1,0 +1,20 @@
+Q7-NOWIFI: N7 without itlwm / Intel Bluetooth kexts (N6's last lines were itlwm scanning)
+{
+  "set": {
+    "Booter.Quirks.DevirtualiseMmio": true,
+    "Booter.Quirks.SetupVirtualMap": true
+  },
+  "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632",
+  "mmio_whitelist": [
+    "0xFD000000",
+    "0xFEE00000",
+    "0xFEE01000"
+  ],
+  "wdt_efi": 900,
+  "drop_kexts": [
+    "itlwm",
+    "IntelBluetoothFirmware",
+    "IntelBTPatcher",
+    "BlueToolFixup"
+  ]
+}

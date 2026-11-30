@@ -21,6 +21,29 @@ Photos: [1](photos/2026-12-01-round5-O-1cpu-panic-1.jpg), [2](photos/2026-12-01-
 
 Most likely the same firmware-runtime fault as O (it can't record a panic), unconfirmed.
 
+## 🎉 Round 7 (2026-12-01 01:26–02:16 UTC+6): all 24 threads boot to the Recovery UI without the Wi-Fi/BT kexts
+
+| | Variant | CPUs | itlwm + Intel BT kexts | Result (from the RAM-recovered syslog) |
+|---|---|---|---|---|
+| ✅ | Q7-NOWIFI | all 24 | off | `Language Chooser[388]` at 19:43:56 UTC, **~2.5 min** after the reboot |
+| ⛔ | N7-ALLCPU | all 24 | on | no UI within 900 s (78 lines recovered, kernel only) |
+| ⛔ | R7-8CPU | 8 | on | user space runs (apsd, lsd, mobileassetd) but `bluetoothd` never starts and no UI; still `itlwm` lines at 706 s |
+| ✅ | P6 (round 6) | 1 | on | UI at ~6 min: one CPU hid the problem |
+
+Each reset reason (Fedora kernel log): `hardware watchdog timer expired`.
+→ Base config now ships itlwm / BlueToolFixup / IntelBluetoothFirmware / IntelBTPatcher **disabled** (`KEXTS_DISABLED` in tools/build.py). Installing needs internet in Recovery: plug in an Ethernet cable (RTL8125 driver works; `Link down on en0` = no cable).
+
+## Round 8 (stick written 2026-12-01 02:18 UTC+6)
+
+| Partition | What |
+|---|---|
+| HX370-FINAL | the installer config = `tools/build.py` base (all CPUs, Wi-Fi/BT off, no watchdog, `-v keepsyms=1 debug=0x100`) |
+| Q8-REPEAT | Q7 again (reproducibility), watchdog 900 s |
+| T8-ITLWM | all CPUs + itlwm only |
+| T8-BT | all CPUs + Intel BT kexts only |
+
+Queue: Q8-REPEAT → T8-ITLWM → T8-BT → HX370-FINAL (last, no watchdog: left on the Recovery screen).
+
 ## 🎉 P6-1CPU-WDT (2026-12-01 00:45 UTC+6): macOS Recovery UI reached, on one core
 
 - Config: Booter DevirtualiseMmio + SetupVirtualMap, MmioWhitelist 0xFD000000 / 0xFEE00000 / 0xFEE01000, Dortania-form SSDT-CPUR, `cpus=1`.

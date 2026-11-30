@@ -64,6 +64,11 @@ KEXTS = [
     ("IntelBTPatcher", "IntelBluetooth", "", "", "Intel Bluetooth fixes"),
 ]
 
+# Shipped in Kexts/ but disabled by default: with all CPUs, macOS Recovery never reached its UI
+# while these were loaded (rounds 6-7: N6, N7, R7; bluetoothd never started), and did in ~2.5 min
+# without them (Q7). One CPU hid the problem (P6). Variants re-enable them with "enable_kexts".
+KEXTS_DISABLED = {"itlwm", "BlueToolFixup", "IntelBluetoothFirmware", "IntelBTPatcher"}
+
 OC_DRIVERS = ["OpenRuntime.efi", "ResetNvramEntry.efi"]  # plus HfsPlus.efi from OcBinaryData
 OC_TOOLS = ["OpenShell.efi"]
 
@@ -284,6 +289,10 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
     # --- Kernel -------------------------------------------------------------
     k = c["Kernel"]
     k["Add"] = [kext_entry(EFI / "OC" / "Kexts", *row[:1], *row[2:]) for row in KEXTS]
+    for entry in k["Add"]:
+        if entry["BundlePath"][:-len(".kext")] in KEXTS_DISABLED:
+            entry["Enabled"] = False
+            entry["Comment"] += " [disabled: breaks the all-CPU boot, see logs/NOTES.md]"
     k["Block"] = []   # AppleMCEReporter is handled by AppleMCEReporterDisabler.kext
     k["Force"] = []
     k["Patch"] = amd_patches(patches_plist)
@@ -467,6 +476,12 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
     cfg = make_config(oc / "Docs" / "Sample.plist", files["AMD_Vanilla-patches.plist"], smbios, release)
     if variant:
         apply_overrides(cfg, variant.get("set", {}))
+        for name in variant.get("enable_kexts", []):
+            hits = [k for k in cfg["Kernel"]["Add"] if k["BundlePath"] == f"{name}.kext"]
+            if not hits:
+                die(f"variant {variant['label']}: enable_kexts: no kext {name}")
+            for k in hits:
+                k["Enabled"] = True
         for name in variant.get("drop_kexts", []):
             # disable a kext for this variant (bisecting which kext hangs the boot)
             hits = [k for k in cfg["Kernel"]["Add"] if k["BundlePath"] == f"{name}.kext"]
@@ -502,7 +517,7 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
     if variant:
         (efi.parent / "VARIANT.txt").write_text(
             f"{variant['label']}: {variant['desc']}\n"
-            + json.dumps({k: variant[k] for k in ("set", "boot_args", "boot_args_append", "mmio_whitelist", "wdt_efi", "drop_kexts")
+            + json.dumps({k: variant[k] for k in ("set", "boot_args", "boot_args_append", "mmio_whitelist", "wdt_efi", "drop_kexts", "enable_kexts")
                           if k in variant}, indent=2) + "\n")
 
     ocvalidate = oc / "Utilities" / "ocvalidate" / "ocvalidate.linux"

@@ -1,0 +1,613 @@
+Nov 30 20:00:39 localhost automation_trampoline[181]: automation not allowed by security policies
+Nov 30 20:00:39 localhost displaypolicyd[201]: [User Defaults] All kCFPreferencesCurrentUser domains in this process will be volatile, because homeDirPath starts with /var/empty
+Nov 30 20:00:39 localhost fseventsd[178]: [daemon] create_dls_callback: Could not open logging directory <2> [<private>] for mount[<private>] dev[872415235]
+Nov 30 20:00:40 --- last message repeated 1 time ---
+Nov 30 20:00:40 localhost configd[179]: [loading] dlsym cannot find symbol stop_EAPOLController in CFBundle 0x60000202c000 </System/Library/SystemConfiguration/EAPOLController.bundle> (bundle, loaded): <private>
+Nov 30 20:00:40 localhost configd[179]: [loading] dlsym cannot find symbol stop in CFBundle 0x60000202c000 </System/Library/SystemConfiguration/EAPOLController.bundle> (bundle, loaded): <private>
+Nov 30 20:00:40 localhost distnoted[202]: # distnote server daemon  absolute time: 36.944512612   civil time: Mon Nov 30 20:00:40 2026   pid: 202 uid: 241  root: yes
+Nov 30 20:00:40 localhost fseventsd[178]: [daemon] could not open <<<private>>> (No such file or directory)
+Nov 30 20:00:40 localhost fseventsd[178]: [daemon] create_dls_callback: Could not open logging directory <2> [<private>] for mount[<private>] dev[16777217]
+Nov 30 20:00:40 localhost fseventsd[178]: [daemon] create_dls_callback: Could not open logging directory <2> [<private>] for mount[<private>] dev[872415233]
+Nov 30 20:00:40 localhost fseventsd[178]: [daemon] create_dls_callback: Could not open logging directory <2> [<private>] for mount[<private>] dev[872415234]
+Nov 30 20:00:40 localhost fseventsd[178]: [daemon] create_dls_callback: Use fallback log directory for read only root fs [<private>] for mount[<private>] dev[16777217]
+Nov 30 20:00:40 localhost fseventsd[178]: [daemon] Failed to load UUID.  Removing all old log files in <private>
+Nov 30 20:00:40 localhost fseventsd[178]: [daemon] log dir: <private> getting new uuid: <private>
+Nov 30 20:00:40 localhost fseventsd[178]: SecTaskLoadEntitlements: failed to get cs_flags, error=3, pid=0
+Nov 30 20:00:40 localhost kernel[0]: [   36.823332]: shared_region: 0xf0305586bf0fd0a3 [194(syslogd)] check_np(0x7ff7b312dc48) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost kernel[0]: [   36.830854]: AppleCredentialManagerUserClient: start: SUID=-1.
+Nov 30 20:00:40 localhost kernel[0]: [   36.831009]: ACMTRM: _onDaemonStartedInBaseSystem: exiting with no task.
+Nov 30 20:00:40 localhost kernel[0]: [   36.902597]: shared_region: 0xf0305586bf0fc63b [185(xpcproxy)] check_np(0x7ff7ba033cb8) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost kernel[0]: [   36.916321]: shared_region: 0xf0305586bf0f50a3 [192(xpcproxy)] check_np(0x7ff7b17cad08) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost kernel[0]: [   36.937913]: Sandbox apply: distnoted[202] <bytes>shared_region: 0xf0305586bf0f10a3 [198(xpcproxy)] check_np(0x7ff7b2c27d08) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost kernel[0]: [   36.941401]: shared_region: 0xf0305586bf0f10a3 [198(xpcproxy)] check_np(0x7ff7b2c26cb8) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost kernel[0]: [   36.944515]: shared_region: 0xf0305586bf0ee63b [200(xpcproxy)] check_np(0x7ff7ba95ad18) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost kernel[0]: [   36.945419]: shared_region: 0xf0305586bf0ee63b [200(xpcproxy)] check_np(0x7ff7ba959cc8) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost kernel[0]: [   36.949689]: shared_region: 0xf0305586bf0ccbd3 [208(xpcproxy)] check_np(0x7ff7b0c23d08) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost kernel[0]: [   36.949966]: shared_region: 0xf0305586bf0ccbd3 [208(xpcproxy)] check_np(0x7ff7b0c22cb8) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost kernel[0]: [   36.952194]: shared_region: 0xf0305586bf0cabd3 [211(xpcproxy)] check_np(0x7ff7bf6abd08) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost kernel[0]: [   36.952233]: shared_region: 0xf0305586bf0cf63b [203(xpcproxy)] check_np(0x7ff7b1c82d18) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost kernel[0]: [   36.963997]: Forcing CS_RUNTIME for hardened entitlement
+Nov 30 20:00:40 localhost kernel[0]: [   36.996063]: shared_region: 0xf0305586bf0d00a3 [176(smd)] check_np(0x7ff7b5c1bcb8) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost kernel[0]: [   36.996430]: shared_region: 0xf0305586bf0d00a3 [176(smd)] check_np(0x7ff7b5c1ac68) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost kernel[0]: shared_region: 0xf0305586bf0f50a3 [192(xpcproxy)] check_np(0x7ff7b17c9cb8) vm_shared_region_start_address() failed
+Nov 30 20:00:40 localhost lightsoutmanagementRecoveryOSd[184]: Failed to find entry arm-io in device plane
+Nov 30 20:00:40 localhost syslogd[194]: ASL Sender Statistics
+Nov 30 20:00:41 --- last message repeated 1 time ---
+Nov 30 20:00:41 localhost com.apple.SecurityServer[199]: Session 100000 created
+Nov 30 20:00:41 localhost kernel[0]: [   37.915260]: shared_region: 0xf0305586bf0f90a3 [213(xpcproxy)] check_np(0x7ff7b5f20d08) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.915716]: shared_region: 0xf0305586bf0f90a3 [213(xpcproxy)] check_np(0x7ff7b5f1fcb8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.917828]: shared_region: 0xf0305586bf09363b [214(xpcproxy)] check_np(0x7ff7b2a8bd18) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.918088]: shared_region: 0xf0305586bf09363b [214(xpcproxy)] check_np(0x7ff7b2a8acc8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.947914]: shared_region: 0xf0305586bf048bd3 [215(xpcproxy)] check_np(0x7ff7b4ca7cb8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.963113]: Forcing CS_RUNTIME for hardened entitlement
+Nov 30 20:00:41 localhost kernel[0]: [   37.963161]: Forcing CS_RUNTIME for hardened entitlement
+Nov 30 20:00:41 localhost kernel[0]: [   37.964701]: shared_region: 0xf0305586bf04163b [218(apfs.util)] check_np(0x7ff7b419ebd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.965105]: shared_region: 0xf0305586bf04163b [218(apfs.util)] check_np(0x7ff7b419db88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.965203]: shared_region: 0xf0305586bf04763b [216(apfs.util)] check_np(0x7ff7b4eddbd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.965465]: shared_region: 0xf0305586bf04763b [216(apfs.util)] check_np(0x7ff7b4edcb88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.966074]: shared_region: 0xf0305586bf04563b [217(apfs.util)] check_np(0x7ff7b54b9bd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.966318]: shared_region: 0xf0305586bf04563b [217(apfs.util)] check_np(0x7ff7b54b8b88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.975630]: shared_region: 0xf0305586bf04963b [219(apfs.util)] check_np(0x7ff7b6b61bd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.979349]: shared_region: 0xf0305586bf04963b [219(apfs.util)] check_np(0x7ff7b6b60b88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.981461]: shared_region: 0xf0305586bf0420a3 [220(apfs.util)] check_np(0x7ff7be7b7bd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.985520]: shared_region: 0xf0305586bf0420a3 [220(apfs.util)] check_np(0x7ff7be7b6b88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.986444]: shared_region: 0xf0305586bf03b63b [221(apfs.util)] check_np(0x7ff7b729bbd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.986706]: shared_region: 0xf0305586bf03b63b [221(apfs.util)] check_np(0x7ff7b729ab88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.998534]: shared_region: 0xf0305586bf0460a3 [222(apfs.util)] check_np(0x7ff7bb04fbd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   37.998898]: shared_region: 0xf0305586bf0460a3 [222(apfs.util)] check_np(0x7ff7bb04eb88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.002603]: shared_region: 0xf0305586bf03a0a3 [224(apfs.util)] check_np(0x7ff7b7a8fbd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.002971]: shared_region: 0xf0305586bf03a0a3 [224(apfs.util)] check_np(0x7ff7b7a8eb88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.007819]: shared_region: 0xf0305586bf032bd3 [223(apfs.util)] check_np(0x7ff7baac2bd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.008093]: shared_region: 0xf0305586bf032bd3 [223(apfs.util)] check_np(0x7ff7baac1b88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.008191]: shared_region: 0xf0305586bf03363b [225(apfs.util)] check_np(0x7ff7b1951bd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.008458]: shared_region: 0xf0305586bf03363b [225(apfs.util)] check_np(0x7ff7b1950b88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.016630]: shared_region: 0xf0305586bf03c0a3 [226(apfs.util)] check_np(0x7ff7bbff5bd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.016892]: shared_region: 0xf0305586bf03c0a3 [226(apfs.util)] check_np(0x7ff7bbff4b88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.023896]: shared_region: 0xf0305586bf0320a3 [227(apfs.util)] check_np(0x7ff7b92d8bd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.039272]: shared_region: 0xf0305586bf0320a3 [227(apfs.util)] check_np(0x7ff7b92d7b88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.044408]: shared_region: 0xf0305586bf02f63b [230(apfs.util)] check_np(0x7ff7bcd59bd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.044689]: shared_region: 0xf0305586bf02f63b [230(apfs.util)] check_np(0x7ff7bcd58b88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.044779]: shared_region: 0xf0305586bf03abd3 [229(apfs.util)] check_np(0x7ff7b2852bd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.045049]: shared_region: 0xf0305586bf03abd3 [229(apfs.util)] check_np(0x7ff7b2851b88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.049217]: shared_region: 0xf0305586bf02ebd3 [231(apfs.util)] check_np(0x7ff7bfb04bd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.049483]: shared_region: 0xf0305586bf02ebd3 [231(apfs.util)] check_np(0x7ff7bfb03b88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.055226]: shared_region: 0xf0305586bf02d63b [232(apfs.util)] check_np(0x7ff7bb0e0bd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.055482]: shared_region: 0xf0305586bf02d63b [232(apfs.util)] check_np(0x7ff7bb0dfb88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.066377]: shared_region: 0xf0305586bf02e0a3 [233(apfs.util)] check_np(0x7ff7b4f21bd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.066648]: shared_region: 0xf0305586bf02e0a3 [233(apfs.util)] check_np(0x7ff7b4f20b88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.068289]: shared_region: 0xf0305586bf0300a3 [228(apfs.util)] check_np(0x7ff7b35c9bd8) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: [   38.068544]: shared_region: 0xf0305586bf0300a3 [228(apfs.util)] check_np(0x7ff7b35c8b88) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost kernel[0]: shared_region: 0xf0305586bf048bd3 [215(xpcproxy)] check_np(0x7ff7b4ca8d08) vm_shared_region_start_address() failed
+Nov 30 20:00:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_connection_options in CFBundle 0x6000004900e0 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Nov 30 20:00:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_ContextRelease in CFBundle 0x6000004900e0 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <privat
+Nov 30 20:00:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_create_connection_options in CFBundle 0x6000004900e0 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Nov 30 20:00:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_locate_service in CFBundle 0x6000004900e0 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Nov 30 20:00:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_NodeCreateWithNameAndOptions in CFBundle 0x6000004900e0 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Nov 30 20:00:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_NodeCreateWithName in CFBundle 0x6000004900e0 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Nov 30 20:00:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_NodeRelease in CFBundle 0x6000004900e0 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Nov 30 20:00:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_parse_dynamic_destination in CFBundle 0x6000004900e0 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Nov 30 20:00:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_recorddelete_auth in CFBundle 0x6000004900e0 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Nov 30 20:00:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_register_rpc_types in CFBundle 0x6000004900e0 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Nov 30 20:00:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_SessionCopyNodeNames in CFBundle 0x6000004900e0 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Nov 30 20:00:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_SessionCreate in CFBundle 0x6000004900e0 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Nov 30 20:00:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_SessionRelease in CFBundle 0x6000004900e0 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Nov 30 20:00:50 Mac-Pro kernel[
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521325]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521327]:   2: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521329]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521331]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521333]:   20: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521335]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521338]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521340]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521342]:   2: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521344]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521346]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521348]:   20: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521350]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521353]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521355]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521357]:   2: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521359]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521361]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521363]:   20: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521365]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521368]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521370]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521372]:   2: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521374]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521376]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521378]:   24: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521380]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521383]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521385]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521388]: - IOAudioStream[<ptr>]::validateFormat(<ptr>, 0, <ptr>) returns 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521393]: +-IOAudioEngine[<ptr>]::beginConfigurationChange()
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521396]: + IOAudioStream[<ptr>]::setFormat(<ptr>, <ptr>)
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521398]: + IOAudioStream[<ptr>]::validateFormat(<ptr>, <ptr>, <ptr>)
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521400]:   4: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521402]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521403]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521405]:   16: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521408]:   16: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521410]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521412]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521415]:   4: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521416]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521418]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521420]:   16: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521422]:   16: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521425]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521427]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521430]:   4: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521432]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521434]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521436]:   16: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521438]:   16: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521441]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521443]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521445]:   4: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521447]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521449]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521451]:   20: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521453]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521455]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521458]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521460]:   4: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521462]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521463]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521465]:   20: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521468]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521470]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521472]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521475]:   4: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521476]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521478]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521480]:   20: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521482]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521484]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521487]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521489]:   4: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521491]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521492]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521494]:   24: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521497]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521499]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521501]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521504]:   4: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521506]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521508]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521510]:   24: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521512]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521515]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521517]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521520]:   4: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521521]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521523]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521525]:   24: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521528]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521530]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521532]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521535]:   2: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521537]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521539]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521541]:   16: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521543]:   16: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521545]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521548]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521550]:   2: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521552]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521554]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521556]:   16: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521558]:   16: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521560]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521563]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521565]:   2: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521567]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521569]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521571]:   16: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521573]:   16: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521575]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521578]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521580]:   2: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521582]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521584]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521585]:   20: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521588]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521590]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521593]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521595]:   2: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521597]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521599]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521601]:   20: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521604]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521606]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521608]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521611]:   2: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521613]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521615]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521617]:   20: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521619]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521622]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521624]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521627]:   2: streamFormat->fNumChannels = 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521628]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521630]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521632]:   24: streamFormat->fBitDepth = 24
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521635]:   32: streamFormat->fBitWidth = 32
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521637]:   0: streamFormat->fAlignment = 0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521640]:   1: streamFormat->fByteOrder = 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521642]: - IOAudioStream[<ptr>]::validateFormat(<ptr>, <ptr>, <ptr>) returns 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521646]: + IOAudioEngine[<ptr>]::pauseAudioEngine()
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521649]: - IOAudioEngine[<ptr>]::pauseAudioEngine() returns 0x0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521652]: +-IOAudioEngine[<ptr>]::performFormatChange(<ptr>, <ptr>, <ptr>, 0)
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.521654]: AppleHDAEngineInput::performFormatChange (<ptr>, <ptr>, 0)
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.535566]: + IOAudioEngine[<ptr>]::setNumSampleFramesPerBuffer(0x1800)
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.535579]: - IOAudioEngine[<ptr>]::setNumSampleFramesPerBuffer(0x1800)
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.535609]: +-IOAudioEngine[<ptr>]::setSampleRate(<ptr>)
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.535618]: + IOAudioEngine[<ptr>]::setInputSampleOffset(0x5d)
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.535621]: - IOAudioEngine[<ptr>]::setInputSampleOffset(0x5d)
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.535635]: + IOAudioEngine[<ptr>]::updateChannelNumbers ()
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.535638]:   o=0 i=4
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.535644]: - IOAudioEngine[<ptr>]::updateChannelNumbers ()
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.535647]: + IOAudioEngine[<ptr>]::sendFormatChangeNotification(<ptr>)
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.535649]: - IOAudioEngine[<ptr>]::sendFormatChangeNotification(<ptr>)
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.535652]: + IOAudioEngine[<ptr>]::resumeAudioEngine()
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.535655]: - IOAudioEngine[<ptr>]::resumeAudioEngine() returns 0x0
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.535658]: IOAudioStream[<ptr>]::setFormat(<ptr>, <ptr>) returns 0x0+- IOAudioEngine[<ptr>]::completeConfigurationChange()
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.536208]:   levelControl->setValueChangeHandler ( &changeVolumeHandler <ptr>, this <ptr> ) for coreAudioChannelID 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.536217]:   controlID: 6, coreAudioChannelID = 2 FRONT RIGHT oldValue 0x28, newValue 0x28
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.537097]:   levelControl->setValueChangeHandler ( &changeVolumeHandler <ptr>, this <ptr> ) for coreAudioChannelID 1
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.537105]:   controlID: 4, coreAudioChannelID = 1 FRONT LEFT oldValue 0x28, newValue 0x28
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.537970]:   levelControl->setValueChangeHandler ( &changeVolumeHandler <ptr>, this <ptr> ) for coreAudioChannelID 2
+Nov 30 20:00:50 Mac-Pro kernel[0]: [   47.537977]:   controlID: 2, coreAudioChannelID = 2 FRONT RIGHT oldValue 0x28, newValue 0x28
+Nov 30 20:00:53 Mac-Pro iconservicesagent[365]: [default] Failed to find resource for <private>. IconDictionary: <private> - 0
+Nov 30 20:00:53 Mac-Pro iconservicesagent[365]: [iconservicesagent] buildPluginList:824: *** ERROR: failed to load 'RawCamera' bundle: 'dlopen(/System/Library/CoreServices/RawCamera.bundle/Contents/MacOS/RawCamera, 0x0101): tried: '/System/Library/CoreServices/RawCamera.bundle/Contents/MacOS/RawCamera' (no such file, no dyld cache)'
+Nov 30 20:00:53 Mac-Pro iconservicesd[192]: [default] Error creating cache folder at path: /Library/Caches/com.apple.iconservices.store
+Nov 30 20:00:53 Mac-Pro kernel[0]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:00:53 Mac-Pro lsd[290]: [default] LSStringLocalizer development region English not found in localizations available for bundle <private>
+Nov 30 20:00:53 Mac-Pro lsd[290]: [default] LSStringLocalizer development region en not found in localizations available for bundle <private>
+Nov 30 20:00:53 Mac-Pro lsd[290]: [registration] SecStaticCodeIterateArchinectures(<private> arm64e err=-67049
+Nov 30 20:00:53 Mac-Pro lsd[290]: [registration] SecStaticCodeIterateArchinectures(<private> arm64 err=-67049
+Nov 30 20:00:54 Mac-Pro apsd[196]: Failed to create launch semaphore at /Library/Preferences/com.apple.apsd.launchd
+Nov 30 20:00:54 Mac-Pro backgroundtaskmanagementd[369]: [logging-persist] cannot open file at line 49455 of [1b37c146ee]
+Nov 30 20:00:54 Mac-Pro backgroundtaskmanagementd[369]: [logging-persist] os_unix.c:49455: (2) open(/private/var/db/DetachedSignatures) - No such file or directory
+Nov 30 20:00:54 Mac-Pro iconservicesagent[365]: [default] Failed to find resource for <private>. IconDictionary: <private> - 0
+Nov 30 20:00:54 Mac-Pro iconservicesd[192]: [default] Error 
+Nov 30 20:00:54 Mac-Pro iconservicesd[192]: [default] Error creating cache folder at path: /Library/Caches/com.apple.iconservices.store
+Nov 30 20:00:54 Mac-Pro kernel[0]: [   51.012940]: PMRD: aggressiveness changed: system 0->10, display 10
+Nov 30 20:00:54 Mac-Pro kernel[0]: [   51.012946]: PMRD: idle time -> 0 ms (ena 1)
+Nov 30 20:00:54 Mac-Pro kernel[0]: [   51.012948]: PMRD: idle sleep timer enabled
+Nov 30 20:00:54 Mac-Pro kernel[0]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 10
+Nov 30 20:00:54 Mac-Pro kernel[0]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:00:54 Mac-Pro lsd[290]: [default] _LSServer_CopyLocalDatabase returned db <private> (seeded? 0) error (null)
+Nov 30 20:00:54 Mac-Pro lsd[290]: [registration] SecStaticCodeIterateArchinectures(<private> arm64e err=-67049
+Nov 30 20:00:54 Mac-Pro lsd[290]: [registration] SecStaticCodeIterateArchinectures(<private> arm64 err=-67049
+Nov 30 20:00:59 Mac-Pro kernel[0]: [   56.631198]: [IOUserUSBHostHIDDevice.cpp:1222][0x1000005be] found in pipe (addr:130, type:3)
+Nov 30 20:00:59 Mac-Pro kernel[0]: [   56.631201]: + IOAudioEngine[<ptr>]::resumeAudioEngine()
+Nov 30 20:00:59 Mac-Pro kernel[0]: [   56.631209]: - IOAudioEngine[<ptr>]::resumeAudioEngine() returns 0x0
+Nov 30 20:00:59 Mac-Pro kernel[0]: [   56.631212]: [IOUserUSBHostHIDDevice.cpp:1224][0x1000005be] found out pipe (addr:1, type:3)
+Nov 30 20:00:59 Mac-Pro kernel[0]: [   56.631218]: + IOAudioEngine[<ptr>]::updateChannelNumbers ()
+Nov 30 20:00:59 Mac-Pro kernel[0]: [   56.631220]:   o=0 i=0
+Nov 30 20:00:59 Mac-Pro kernel[0]: [   56.631224]: - IOAudioEngine[<ptr>]::updateChannelNumbers ()
+Nov 30 20:00:59 Mac-Pro kernel[0]: [   56.631226]: + IOAudioEngine[<ptr>]::sendFormatChangeNotification(<ptr>)
+Nov 30 20:00:59 Mac-Pro kernel[0]: [   56.631228]: - IOAudioEngine[<ptr>]::sendFormatChangeNotification(<ptr>)
+Nov 30 20:00:59 Mac-Pro kernel[0]: [   56.631230]: + IOAudioEngine[<ptr>]::resumeAudioEngine()
+Nov 30 20:00:59 Mac-Pro kernel[0]: [   56.631232]: - IOAudioEngine[<ptr>]::resumeAudioEngine() returns 0x0
+Nov 30 20:00:59 Mac-Pro kernel[0]: [   56.631234]: IOAudioStream[<ptr>]::setFormat(<ptr>, <ptr>) returns 0x0DK: AppleUserHIDEventDriver-0x1000005f7 waiting for server com.apple.driverkit.AppleUserHIDDrivers-100000598
+Nov 30 20:00:59 Mac-Pro kernel[0]: [   56.645265]: AppleUserHIDEventDriver:0x1000005f7 start (state:0x0)
+Nov 30 20:01:00 Mac-Pro kernel[0]: [   56.921585]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:00 Mac-Pro kernel[0]: [   57.298260]: +- IOAudioEngine[<ptr>]::completeConfigurationChange()
+Nov 30 20:01:00 Mac-Pro kernel[0]: [   57.421672]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   57.921743]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.421792]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663184]: + IOAudioEngine[<ptr>]::addAudioStream(<ptr>)
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663218]: - IOAudioEngine[<ptr>]::addAudioStream(<ptr>) returns 0x0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663270]: + IOAudioEngine[<ptr>]::removeAllDefaultAudioControls()
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663278]: [IOUserUSBHostHIDDevice.cpp:709][0x1000005be] HID descriptor interface:2 index:0 length:67 67 67
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663281]: - IOAudioEngine[<ptr>]::removeAllDefaultAudioControls()
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663407]: AppleUserUSBHostHIDDevice:0x1000005be start (state:0x4)
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663415]: AppleUserUSBHostHIDDevice:0x1000005be start
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663489]: [ElementContainer] Element value capacity 564
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663505]: [ElementContainer] Report count: 4
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663507]: [ElementContainer] Report ID: 0 input:0 output:0 feature:0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663511]: [ElementContainer] Report ID: 1 input:16 output:8 feature:8
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663514]: [ElementContainer] Report ID: 241 input:512 output:8 feature:8
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663517]: [ElementContainer] Report ID: 242 input:8 output:512 feature:8
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663641]: <dict ID="0"><key>IORegistryEntryID</key><integer size="64" ID="1">0x1000005be</integer><key>IOName</key><string ID="2">AppleUserUSBHostHIDDevice</string><key>Transport</key><string ID="3">USB</string><key>VendorID</key><integer size="64" ID="4">0x1d6b</integer><key>ProductID</key><integer size="64" ID="5">0xa4a7</integer><key>VersionNumber</key><integer size="64" ID="6">0x100</integer><key>Manufacturer</key><string ID="7">POROSVOC</string><key>Product</key><string ID="8">POROSVOC</string><key>LocationID</key><integer size="32" ID="9">0x400000</integer><key>CountryCode</key><integer size="64" ID="10">0x0</integer><key>SerialNumber</key><string ID="11">PNC201_4MIC</string><key>ReportDescriptor</key><data ID="12">BQwJAaEBhQF1ARUAJQEJ6QnqCeKVA4EGlQWBAcAGAP8JAaEAhfF1CJU/Jv8AFQAJAIEihfKVP3UIFQAm/wAJAJEiwA==</data></dict>
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663708]: <dict ID="0"><key>IORegistryEntryID</key><integer size="64" ID="1">0x1000005be</integer><key>IOName</key><string ID="2">AppleUserUSBHostHIDDevice</string><key>Transport</key><string ID="3">USB</string><key>VendorID</key><integer size="64" ID="4">0x1d6b</integer><key>ProductID</key><integer size="64" ID="5">0xa4a7</integer><key>VersionNumber</key><integer size="64" ID="6">0x100</integer><key>Manufacturer</key><string ID="7">POROSVOC</string><key>Product</key><string ID="8">POROSVOC</string><key>LocationID</key><integer size="32" ID="9">0x400000</integer><key>CountryCode</key><integer size="64" ID="10">0x0</integer><key>SerialNumber</key><string ID="11">PNC201_4MIC</string><key>ReportDescriptor</key><data ID="12">BQwJAaEBhQF1ARUAJQEJ6QnqCeKVA4EGlQWBAcAGAP8JAaEAhfF1CJU/Jv8AFQAJAIEihfKVP3UIFQAm/wAJAJEiwA==</data></dict>
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.663758]: <dict ID="0"><key>IORegistryEntryID</key><integer size="64" ID="1">0x1000005be</integer><key>IOName</key><string ID="2">AppleUserUSBHostHIDDevice</string><key>Transport</key><string ID="3">USB</string><key>VendorID</key><integer size="64" ID="4">0x1d6b</integer><key>ProductID</key><integer size="64" ID="5">0xa4a7</integer><key>VersionNumber</key><integer size="64" ID="6">0x100</integer><key>Manufacturer</key><string ID="7">POROSVOC</string><key>Product</key><string ID="8">POROSVOC</string><key>LocationID</key><integer size="32" ID="9">0x400000</integer><key>CountryCode</key><integer size="64" ID="10">0x0</integer><key>SerialNumber</key><string ID="11">PNC201_4MIC</string><key>ReportDescriptor</key><data ID="12">BQwJAaEBhQF1ARUAJQEJ6QnqCeKVA4EGlQWBAcAGAP8JAaEAhfF1CJU/Jv8AFQAJAIEihfKVP3UIFQAm/wAJAJEiwA==</data></dict>
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.664188]: [IOUserUSBHostHIDDevice.cpp:340][0x1000005be] inPipe:1  inputReportSize:64 inMaxPacketSize:64 inBufferSize:64
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.664229]: [IOUserUSBHostHIDDevice.cpp:383][0x1000005be] outPipe:1  outMaxPacketSize:64
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.664580]: [AppleUserUSBHostHIDDevice.cpp:126][0x1000005be] Start ret: 0x0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.664606]: DK: AppleUserUSBHostHIDDevice-0x1000005be::start(IOUSBHostInterface-0x1000005ac) ok
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.671395]: [AppleUserHIDEventDriver.cpp:257][0x1000005ed] Target macOS
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.671470]: AppleUserHIDEventDriver:0x1000005ed start (state:0x4)
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.671476]: AppleUserHIDEventDriver:0x1000005ed start
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.672329]: AppleUserUSBHostHIDDevice:0x1000005a1 open by AppleUserHIDEventDriver:0x1000005ed (0x0)
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.672351]: [IOUserHIDEventService.cpp:161][0x1000005ed] Open interface: 0x1000005ec
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.672605]: [AppleUserHIDEventDriver.cpp:211][0x1000005ed] parseElements: led: 5
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.672646]: [AppleUserHIDEventService.cpp:988][0x1000005ed] parseElements: vendor (primary): 0 vendor (child): 0 multiaxis: 0 keyboard: 0 unicode: 0 0 biometric: 0 accel 0 gyro: 0 compass: 0 temperature: 0 orientation 0 0 sensorPropsCaps 0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.672912]: [IOUserHIDEventDriver.cpp:968][0x1000005ed] parseElements: keyboard: 236 pointer: 0 0 scroll: 0 led: 0 digitizer: 0 proximity: 0 gameController: 5
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.673012]: [AppleUserHIDEventService.cpp:247][0x1000005ed] Start ret: 0x0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.673025]: [AppleUserHIDEventDriver.cpp:322][0x1000005ed] Start ret: 0x0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.673036]: [AppleUserHIDEventDriver.cpp:116][0x1000005ed] 2.4G Wireless Receiver usagePage: 1 usage: 6 vid: 13652 pid: 64009
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.673095]: DK: AppleUserHIDEventDriver-0x1000005ed::start(IOHIDInterface-0x1000005ec) ok
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.673500]: [AppleUserHIDEventDriver.cpp:257][0x1000005f7] Target macOS
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.673541]: AppleUserHIDEventDriver:0x1000005f7 start (state:0x4)
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.673547]: AppleUserHIDEventDriver:0x1000005f7 start
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.682483]: AppleUserUSBHostHIDDevice:0x100000598 open by AppleUserHIDEventDriver:0x1000005f7 (0x0)
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.682513]: [IOUserHIDEventService.cpp:161][0x1000005f7] Open interface: 0x1000005f6
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.683164]: [AppleUserHIDEventDriver.cpp:211][0x1000005f7] parseElements: led: 0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.683183]: [AppleUserHIDEventService.cpp:988][0x1000005f7] parseElements: vendor (primary): 0 vendor (child): 0 multiaxis: 0 keyboard: 0 unicode: 0 0 biometric: 0 accel 0 gyro: 0 compass: 0 temperature: 0 orientation 0 0 sensorPropsCaps 0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.684004]: [IOUserHIDEventDriver.cpp:968][0x1000005f7] parseElements: keyboard: 1457 pointer: 7 0 scroll: 3 led: 0 digitizer: 0 proximity: 1 gameController: 0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.684247]: [AppleUserHIDEventService.cpp:247][0x1000005f7] Start ret: 0x0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.684262]: [AppleUserHIDEventDriver.cpp:322][0x1000005f7] Start ret: 0x0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.684272]: [AppleUserHIDEventDriver.cpp:116][0x1000005f7] 2.4G Wireless Receiver usagePage: 65282 usage: 2 vid: 13652 pid: 64009
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.684305]: DK: AppleUserHIDEventDriver-0x1000005f7::start(IOHIDInterface-0x1000005f6) ok
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.705542]: AppleUserUSBHostHIDDevice:0x1000005be creating interfaces
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.705569]: IOHIDInterface:0x100000608 start for AppleUserUSBHostHIDDevice:0x1000005be
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.707045]: AppleUserUSBHostHIDDevice:0x1000005be Matching has vendor DeviceUsagePage : ff0c bundleIdentifier com.apple.AppleUserHIDDrivers ioclass AppleUserHIDEventService but transport and vendorID is missing
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.708716]: Driver com.apple.AppleUserHIDDrivers has crashed 0 time(s)
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.716317]: DK: AppleUserHIDEventDriver-0x100000609 waiting for server com.apple.driverkit.AppleUserHIDDrivers-100000598
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.724362]: AppleUserHIDEventDriver:0x100000609 start (state:0x0)
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.724752]: [AppleUserHIDEventDriver.cpp:257][0x100000609] Target macOS
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.724795]: AppleUserHIDEventDriver:0x100000609 start (state:0x4)
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.724799]: AppleUserHIDEventDriver:0x100000609 start
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.725149]: AppleUserUSBHostHIDDevice:0x1000005be open by AppleUserHIDEventDriver:0x100000609 (0x0)
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.733067]: [IOUserHIDEventService.cpp:161][0x100000609] Open interface: 0x100000608
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.733086]: [AppleUserHIDEventDriver.cpp:211][0x100000609] parseElements: led: 0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.733104]: [AppleUserHIDEventService.cpp:988][0x100000609] parseElements: vendor (primary): 0 vendor (child): 0 multiaxis: 0 keyboard: 0 unicode: 0 0 biometric: 0 accel 0 gyro: 0 compass: 0 temperature: 0 orientation 0 0 sensorPropsCaps 0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.733175]: [IOUserHIDEventDriver.cpp:968][0x100000609] parseElements: keyboard: 3 pointer: 0 0 scroll: 0 led: 0 digitizer: 0 proximity: 0 gameController: 0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.733231]: [AppleUserHIDEventService.cpp:247][0x100000609] Start ret: 0x0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.733245]: [AppleUserHIDEventDriver.cpp:322][0x100000609] Start ret: 0x0
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.733254]: [AppleUserHIDEventDriver.cpp:116][0x100000609] POROSVOC usagePage: 12 usage: 1 vid: 7531 pid: 42151
+Nov 30 20:01:01 Mac-Pro kernel[0]: [   58.733282]: DK: AppleUserHIDEventDriver-0x100000609::start(IOHIDInterface-0x100000608) ok
+Nov 30 20:01:02 Mac-Pro kernel[0]: [   58.921872]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:02 Mac-Pro kernel[0]: [   59.284542]: ALUC:clientDied(pid: 215 pidversion: 503), fskitd_entitled 1 fsmodule_entitled 0 support_block_resource 0
+Nov 30 20:01:02 Mac-Pro kernel[0]: [   59.302780]: ALUC:clientDied(pid: 361 pidversion: 782), fskitd_entitled 0 fsmodule_entitled 1 support_block_resource 0
+Nov 30 20:01:02 Mac-Pro kernel[0]: [   59.303612]: ALUC:clientDied(pid: 366 pidversion: 799), fskitd_entitled 0 fsmodule_entitled 1 support_block_resource 0
+Nov 30 20:01:02 Mac-Pro kernel[0]: [   59.421929]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:02 Mac-Pro runningboardd[286]: [general] RBSStateCapture remove item called for untracked item <RBConnectionClient| 215 name:osservice<com.apple.filesystems.fskitd> entitlements:<RBEntitlements| [
+Nov 30 20:01:03 Mac-Pro apsd[196]: [certificate] Got connection error <private>
+Nov 30 20:01:03 Mac-Pro apsd[196]: [certificate] <private>: Failed to get client cert on attempt 2, will retry in 15 seconds
+Nov 30 20:01:03 Mac-Pro apsd[196]: [Default] Connection 2: encountered error(1:50)
+Nov 30 20:01:03 Mac-Pro apsd[196]: [Default] Connection 2: failed to connect 1:50, reason -1
+Nov 30 20:01:03 Mac-Pro apsd[196]: [Default] Connection 2: received failure notification
+Nov 30 20:01:03 Mac-Pro apsd[196]: [Default] NSURLConnection finished with error - code -1009
+Nov 30 20:01:03 Mac-Pro apsd[196]: [Default] Task <D7CDCFA4-53B2-400C-8426-6981271A13D9>.<0> HTTP load failed, 0/0 bytes (error code: -1009 [1:50])
+Nov 30 20:01:03 Mac-Pro kernel[0]: [   59.921990]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:03 Mac-Pro kernel[0]: [   60.422040]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:04 Mac-Pro kernel[0]: [   60.922137]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:04 Mac-Pro kernel[0]: [   61.422241]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:05 Mac-Pro kernel[0]: [   61.922315]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:05 Mac-Pro kernel[0]: [   62.422408]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:06 Mac-Pro kernel[0]: [   62.922493]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:06 Mac-Pro kernel[0]: [   63.422540]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:07 Mac-Pro kernel[0]: [   63.922621]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:07 Mac-Pro kernel[0]: [   64.422674]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:08 Mac-Pro kernel[0]: [   64.922710]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:01:08 Mac-Pro kernel[0]: [H
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835288]: itlwm: : end passive scan
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835338]: itlwm: ieee80211_switch_ess
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835389]: itlwm: ieee80211_node_choose_bss
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835438]: itlwm: ieee80211_reset_scan
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835483]: itlwm: ieee80211_reset_scan
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835519]: itlwm: iwx_updateslot
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835580]: itlwm: ieee80211_next_scan 930 nstate=1
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835638]: itlwm: iwx_add_task iwx_newstate_task
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835689]: itlwm: iwx_newstate_task
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835786]: itlwm: iwx_newstate_task sc->sc_flags & IWX_FLAG_SHUTDOWN false
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835819]: itlwm: iwx_scan
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835854]: itlwm: iwx_umac_scan
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835895]: itlwm: iwx_umac_scan_v14
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.835936]: itlwm: iwx_fill_probe_req
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.836052]: itlwm: iwx_send_cmd: Sending command (1.d), 1940 bytes at [23]:0 ver: 0
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.837121]: itlwm: iwx_cmd_done: command 0x10d done
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.837161]: itlwm: ieee80211_reset_scan
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.837200]: itlwm: iwx_updateslot
+Nov 30 20:07:46 Mac-Pro kernel[0]: [  463.837237]: itlwm: : SCAN -> SCAN
+Nov 30 20:07:47 Mac-Pro kernel[0]: [  463.970238]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:07:47 Mac-Pro kernel[0]: [  464.470279]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:07:48 Mac-Pro kernel[0]: [  464.970319]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:07:48 Mac-Pro kernel[0]: [  465.470372]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:07:49 Mac-Pro apsd[196]: [certificate] Got connection error <private>
+Nov 30 20:07:49 Mac-Pro apsd[196]: [certificate] <private>: Failed to get client cert on attempt 6, will retry in 900 seconds
+Nov 30 20:07:49 Mac-Pro apsd[196]: [Default] Connection 6: encountered error(1:50)
+Nov 30 20:07:49 Mac-Pro apsd[196]: [Default] Connection 6: failed to connect 1:50, reason -1
+Nov 30 20:07:49 Mac-Pro apsd[196]: [Default] Connection 6: received failure notification
+Nov 30 20:07:49 Mac-Pro apsd[196]: [Default] NSURLConnection finished with error - code -1009
+Nov 30 20:07:49 Mac-Pro apsd[196]: [Default] Task <8C938CC0-1265-4426-B8C2-ED0E8FFC0C85>.<0> HTTP load failed, 0/0 bytes (error code: -1009 [1:50])
+Nov 30 20:07:49 Mac-Pro kernel[0]: [  465.970412]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:07:49 Mac-Pro kernel[0]: [  466.470518]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:07:50 Mac-Pro kernel[0]: [  466.970629]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:07:50 Mac-Pro kernel[0]: [  467.470698]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:07:51 Mac-Pro kernel[0]: [  467.970732]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:07:51 Mac-Pro kernel[0]: [  468.246356]: itlwm: : end passive scan
+Nov 30 20:07:51 Mac-Pro kernel[0]: [  468.246408]: itlwm: ieee80211_switch_ess
+Nov 30 20:07:51 Mac-Pro kernel[0]: [  468.246459]: itlwm: ieee80211_node_choose_bss
+Nov 30 20:07:51 Mac-Pro kernel[0]: [  468.246511]: itlwm: ieee80211_reset_scan
+Nov 30 20:07:51 Mac-Pro kernel[0]: [  468.246557
+Nov 30 20:10:51 Mac-Pro kernel[0]: [  648.492175]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  648.992216]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.099405]: itlwm: : end passive scan
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.099456]: itlwm: ieee80211_switch_ess
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.099508]: itlwm: ieee80211_node_choose_bss
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.099557]: itlwm: ieee80211_reset_scan
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.099604]: itlwm: ieee80211_reset_scan
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.099640]: itlwm: iwx_updateslot
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.099700]: itlwm: ieee80211_next_scan 930 nstate=1
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.099759]: itlwm: iwx_add_task iwx_newstate_task
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.099819]: itlwm: iwx_newstate_task
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.099912]: itlwm: iwx_newstate_task sc->sc_flags & IWX_FLAG_SHUTDOWN false
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.099940]: itlwm: iwx_scan
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.099975]: itlwm: iwx_umac_scan
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.100014]: itlwm: iwx_umac_scan_v14
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.100057]: itlwm: iwx_fill_probe_req
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.100167]: itlwm: iwx_send_cmd: Sending command (1.d), 1940 bytes at [1]:0 ver: 0
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.101232]: itlwm: iwx_cmd_done: command 0x10d done
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.101272]: itlwm: ieee80211_reset_scan
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.101311]: itlwm: iwx_updateslot
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.101348]: itlwm: : SCAN -> SCAN
+Nov 30 20:10:52 Mac-Pro kernel[0]: [  649.492262]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:10:52 Mac-Pro mobileassetd[338]: [Auto] {AUTO-PERSISTED(AutoAssetStager)(0)LoadDecideNewOSPromote:_verifyPersistedDirectoryExistsOrCreate} [module:AutoAssetStager|version:1.1|config:Y|entries:0] | unable to create persisted directory for modulePersistedPath:/System/Library/AssetsV2/persisted/AutoAssetStager, error:Error Domain=NSCocoaErrorDomain Code=642 "You can
+Nov 30 20:10:52 Mac-Pro mobileassetd[338]: [SU] [DIAG_ERROR] ERROR: [PERSISTED_STATE], reason=persisted state is
+Nov 30 20:10:52 Mac-Pro mobileassetd[338]: [SU] [DIAG_ERROR] ERROR: [PERSISTED_STATE], reason=persisted state is not loaded, unable to load boolean value for key: modeByGroups result=8250
+Nov 30 20:10:52 Mac-Pro mobileassetd[338]: [SU] [DIAG_ERROR] ERROR: [PERSISTED_STATE], reason=persisted state is not loaded, unable to load string value for key: assetTargetBuildVersion result=8250
+Nov 30 20:10:52 Mac-Pro mobileassetd[338]: [SU] [DIAG_ERROR] ERROR: [PERSISTED_STATE], reason=persisted state is not loaded, unable to load string value for key: assetTargetOSVersion result=8250
+Nov 30 20:10:52 Mac-Pro mobileassetd[338]: [SU] [DIAG_ERROR] ERROR: [PERSISTED_STATE], reason=persisted state is not loaded, unable to load string value for key: lastStagingFromBuildVersion result=8250
+Nov 30 20:10:52 Mac-Pro mobileassetd[338]: [SU] [DIAG_ERROR] ERROR: [PERSISTED_STATE], reason=persisted state is not loaded, unable to load string value for key: lastStagingFromOSVersion result=8250
+Nov 30 20:10:52 Mac-Pro mobileassetd[338]: [SU] [DIAG_ERROR] ERROR: [PERSISTED_STATE], reason=persisted state is not loaded, unable to load ULL value for key: candidateAssetCount result=8250
+Nov 30 20:11:25 Mac-Pro kernel[0]: [  682.495770]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:26 Mac-Pro kernel[0]: [  682.995845]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:26 Mac-Pro kernel[0]: [  683.495876]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  683.995937]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.387821]: itlwm: : end passive scan
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.387871]: itlwm: ieee80211_switch_ess
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.387922]: itlwm: ieee80211_node_choose_bss
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.387970]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.388016]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.388051]: itlwm: iwx_updateslot
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.388112]: itlwm: ieee80211_next_scan 930 nstate=1
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.388170]: itlwm: iwx_add_task iwx_newstate_task
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.388219]: itlwm: iwx_newstate_task
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.388316]: itlwm: iwx_newstate_task sc->sc_flags & IWX_FLAG_SHUTDOWN false
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.388343]: itlwm: iwx_scan
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.388376]: itlwm: iwx_umac_scan
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.388414]: itlwm: iwx_umac_scan_v14
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.388456]: itlwm: iwx_fill_probe_req
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.388567]: itlwm: iwx_send_cmd: Sending command (1.d), 1940 bytes at [9]:0 ver: 0
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.389633]: itlwm: iwx_cmd_done: command 0x10d done
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.389673]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.389712]: itlwm: iwx_updateslot
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.389748]: itlwm: : SCAN -> SCAN
+Nov 30 20:11:27 Mac-Pro kernel[0]: [  684.495963]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:28 Mac-Pro kernel[0]: [  684.996003]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:28 Mac-Pro kernel[0]: [  685.496097]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:29 Mac-Pro kernel[0]: [  685.996136]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:29 Mac-Pro kernel[0]: [  686.496230]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:30 Mac-Pro kernel[0]: [  686.996270]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:30 Mac-Pro kernel[0]: [  687.496367]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  687.996441]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.496468]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.798858]: itlwm: : end passive scan
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.798909]: itlwm: ieee80211_switch_ess
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.798960]: itlwm: ieee80211_node_choose_bss
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.799009]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.799054]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.799089]: itlwm: iwx_updateslot
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.799151]: itlwm: ieee80211_next_scan 930 nstate=1
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.799209]: itlwm: iwx_add_task iwx_newstate_task
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.799257]: itlwm: iwx_newstate_task
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.799355]: itlwm: iwx_newstate_task sc->sc_flags & IWX_FLAG_SHUTDOWN false
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.799384]: itlwm: iwx_scan
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.799417]: itlwm: iwx_umac_scan
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.799457]: itlwm: iwx_umac_scan_v14
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.799499]: itlwm: iwx_fill_probe_req
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.799611]: itlwm: iwx_send_cmd: Sending command (1.d), 1940 bytes at [10]:0 ver: 0
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.800659]: itlwm: iwx_cmd_done: command 0x10d done
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.800699]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.800738]: itlwm: iwx_updateslot
+Nov 30 20:11:31 Mac-Pro kernel[0]: [  688.800774]: itlwm: : SCAN -> SCAN
+Nov 30 20:11:32 Mac-Pro kernel[0]: [  688.996568]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:32 Mac-Pro kernel[0]: [  689.496636]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:33 Mac-Pro kernel[0]: [  689.996682]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:33 Mac-Pro kernel[0]: [  690.496749]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:34 Mac-Pro kernel[0]: [  690.996789]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:34 Mac-Pro kernel[0]: [  691.496833]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:35 Mac-Pro kernel[0]: [  691.996873]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:35 Mac-Pro kernel[0]: [  692.496914]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  692.996985]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.209922]: itlwm: : end passive scan
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.209972]: itlwm: ieee80211_switch_ess
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.210023]: itlwm: ieee80211_node_choose_bss
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.210072]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.210117]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.210153]: itlwm: iwx_updateslot
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.210215]: itlwm: ieee80211_next_scan 930 nstate=1
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.210272]: itlwm: iwx_add_task iwx_newstate_task
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.210320]: itlwm: iwx_newstate_task
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.210417]: itlwm: iwx_newstate_task sc->sc_flags & IWX_FLAG_SHUTDOWN false
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.210446]: itlwm: iwx_scan
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.210479]: itlwm: iwx_umac_scan
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.210519]: itlwm: iwx_umac_scan_v14
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.210561]: itlwm: iwx_fill_probe_req
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.210674]: itlwm: iwx_send_cmd: Sending command (1.d), 1940 bytes at [11]:0 ver: 0
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.211750]: itlwm: iwx_cmd_done: command 0x10d done
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.211790]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.211829]: itlwm: iwx_updateslot
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.211866]: itlwm: : SCAN -> SCAN
+Nov 30 20:11:36 Mac-Pro kernel[0]: [  693.497081]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:37 Mac-Pro kernel[0]: [  693.997116]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:37 Mac-Pro kernel[0]: [  694.497159]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:38 Mac-Pro kernel[0]: [  694.997203]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:38 Mac-Pro kernel[0]: [  695.497244]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:39 Mac-Pro kernel[0]: [  695.997294]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:39 Mac-Pro kernel[0]: [  696.497336]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  696.997375]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.497417]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.620977]: itlwm: : end passive scan
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621028]: itlwm: ieee80211_switch_ess
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621079]: itlwm: ieee80211_node_choose_bss
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621128]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621174]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621210]: itlwm: iwx_updateslot
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621270]: itlwm: ieee80211_next_scan 930 nstate=1
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621328]: itlwm: iwx_add_task iwx_newstate_task
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621380]: itlwm: iwx_newstate_task
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621477]: itlwm: iwx_newstate_task sc->sc_flags & IWX_FLAG_SHUTDOWN false
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621505]: itlwm: iwx_scan
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621538]: itlwm: iwx_umac_scan
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621579]: itlwm: iwx_umac_scan_v14
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621621]: itlwm: iwx_fill_probe_req
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.621733]: itlwm: iwx_send_cmd: Sending command (1.d), 1940 bytes at [12]:0 ver: 0
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.622807]: itlwm: iwx_cmd_done: command 0x10d done
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.622847]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.622887]: itlwm: iwx_updateslot
+Nov 30 20:11:40 Mac-Pro kernel[0]: [  697.622923]: itlwm: : SCAN -> SCAN
+Nov 30 20:11:41 Mac-Pro kernel[0]: [  697.997494]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:41 Mac-Pro kernel[0]: [  698.497518]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:42 Mac-Pro kernel[0]: [  698.997597]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:42 Mac-Pro kernel[0]: [  699.497628]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:43 Mac-Pro kernel[0]: [  699.997657]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:43 Mac-Pro kernel[0]: [  700.497714]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:44 Mac-Pro kernel[0]: [  700.997753]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:44 Mac-Pro kernel[0]: [  701.497796]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  701.997888]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.031989]: itlwm: : end passive scan
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032031]: itlwm: ieee80211_switch_ess
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032073]: itlwm: ieee80211_node_choose_bss
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032113]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032153]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032183]: itlwm: iwx_updateslot
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032232]: itlwm: ieee80211_next_scan 930 nstate=1
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032278]: itlwm: iwx_add_task iwx_newstate_task
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032329]: itlwm: iwx_newstate_task
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032405]: itlwm: iwx_newstate_task sc->sc_flags & IWX_FLAG_SHUTDOWN false
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032427]: itlwm: iwx_scan
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032454]: itlwm: iwx_umac_scan
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032486]: itlwm: iwx_umac_scan_v14
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032520]: itlwm: iwx_fill_probe_req
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.032611]: itlwm: iwx_send_cmd: Sending command (1.d), 1940 bytes at [13]:0 ver: 0
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.033667]: itlwm: iwx_cmd_done: command 0x10d done
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.033699]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.033732]: itlwm: iwx_updateslot
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.033762]: itlwm: : SCAN -> SCAN
+Nov 30 20:11:45 Mac-Pro kernel[0]: [  702.497932]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:46 Mac-Pro kernel[0]: [  702.998002]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:46 Mac-Pro kernel[0]: [  703.498037]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:47 Mac-Pro kernel[0]: [  703.998132]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:47 Mac-Pro kernel[0]: [  704.498176]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:48 Mac-Pro kernel[0]: [  704.998215]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:48 Mac-Pro kernel[0]: [  705.498259]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:49 Mac-Pro kernel[0]: [  705.998309]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 20:11:49 Mac-Pro kernel[0]: [  706.443074]: itlwm: : end passive scan
+Nov 30 20:11:49 Mac-Pro kernel[0]: [  706.443124]: itlwm: ieee80211_switch_ess
+Nov 30 20:11:49 Mac-Pro kernel[0]: [  706.443176]: itlwm: ieee80211_node_choose_bss
+Nov 30 20:11:49 Mac-Pro kernel[0]: [  706.443224]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:49 Mac-Pro kernel[0]: [  706.443270]: itlwm: ieee80211_reset_scan
+Nov 30 20:11:49 Mac-Pro kernel[0]: [  706.443306]: itlwm: iwx_updateslot
+Nov 30 20:11:49 Mac-Pro kernel[0]: [  706.443367]: itlwm: ieee80211_next_scan 930 nstate=1
+Nov 30 20:11:49 Mac-Pro kernel[0]: [  706.443425]: itlwm: iwx_add_task iwx_newstate_task
+Nov 30 20:11:49 Mac-Pro kernel[0]: [  706.443486]: itlwm: iwx_newstate_task
+Nov 30 20:11:49 Mac-Pro kernel[0]: [  706.443579]: itlwm: iwx_newstate_task sc->sc_flags & IWX_FLAG_SHUTDOWN false

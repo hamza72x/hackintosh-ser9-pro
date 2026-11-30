@@ -1,0 +1,4 @@
+2026-12-01 01:41:13 UTC+6  started test of Q7-NOWIFI (watchdog 0s)
+2026-12-01 01:58:44 UTC+6  x86/amd: Previous system reset reason [0x02000800]: hardware watchdog timer expired
+2026-12-01 01:58:44 UTC+6  SUCCESS (RAM log): macOS Recovery UI ran: Nov 30 19:43:56 Mac-Pro Language Chooser[388]: [CoreBluetooth] XPC connection interrupted, resetting
+2026-12-01 01:58:51 UTC+6  Fedora back after 1048s, logs collected

@@ -1,0 +1,78 @@
+Nov 30 19:33:18 Mac-Pro kernel[0]: [  512.532186]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.032237]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.381791]: itlwm: : end passive scan
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.381845]: itlwm: ieee80211_switch_ess
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.381899]: itlwm: ieee80211_node_choose_bss
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.381950]: itlwm: ieee80211_reset_scan
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.381999]: itlwm: ieee80211_reset_scan
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.382039]: itlwm: iwx_updateslot
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.382101]: itlwm: ieee80211_next_scan 930 nstate=1
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.382161]: itlwm: iwx_add_task iwx_newstate_task
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.382211]: itlwm: iwx_newstate_task
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.382315]: itlwm: iwx_newstate_task sc->sc_flags & IWX_FLAG_SHUTDOWN false
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.382343]: itlwm: iwx_scan
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.382378]: itlwm: iwx_umac_scan
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.382431]: itlwm: iwx_umac_scan_v14
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.382467]: itlwm: iwx_fill_probe_req
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.382571]: itlwm: iwx_send_cmd: Sending command (1.d), 1940 bytes at [30]:0 ver: 0
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.383656]: itlwm: iwx_cmd_done: command 0x10d done
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.383689]: itlwm: ieee80211_reset_scan
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.383722]: itlwm: iwx_updateslot
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.383756]: itlwm: : SCAN -> SCAN
+Nov 30 19:33:19 Mac-Pro kernel[0]: [  513.532285]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:33:20 Mac-Pro kernel[0]: [  514.032337]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:33:20 Mac-Pro kernel[0]: [  514.532378]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:33:21 Mac-Pro kernel[0]: [  515.032485]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:33:21 Mac-Pro kernel[0]: [  515.532598]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:33:22 Mac-Pro kernel[0]: [  516.032658]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:33:22 Mac-Pro kernel[0]: [  516.532718]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:33:23 Mac-Pro kernel[0]: [  517.032775]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:33:23 Mac-Pro kernel[0]: [  517.532844]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:33:24 Mac-Pro kernel[0]: [  517.792826]: itlwm: : end passive scan
+Nov 30 19:33:24 Mac-Pro kernel[0]: [  517.792879]: itlwm: ieee80211_switch_ess
+Nov 30 19:33:24 Mac-Pro kernel[0]: [  517.792932]: itlwm: ieee80211_node_choose_bss
+Nov 30 19:33:24 Mac-Pro kernel[0]: [  517.792984]: itlwm: ieee80211_reset_scan
+Nov 30 19:33:24 Mac-Pro kernel[0]: [  517.793034]: itlwm: ieee80211_reset_scan
+Nov 30 19:33:24 Mac-Pro kernel[0]: [  517.793072]: itlwm: iwx_updateslot
+Nov 30 19:33:24 Mac-Pro kernel[0]: [  517.793137]: itlwm: ieee80211_next_scan 930 nstate=1
+Nov 30 19:33:24 Mac-Pro kernel[0]: [  517.793200]: itlwm: iwx_add_task iwx_newstate_task
+Nov 30 19:33:24 Mac-Pro kernel[0]: [  517.793262]: itl
+Nov 30 19:34:55 Mac-Pro kernel[0]: [  609.045757]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:34:55 Mac-Pro kernel[0]: [  609.545828]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.045867]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.424814]: itlwm: : end passive scan
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.424869]: itlwm: ieee80211_switch_ess
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.424925]: itlwm: ieee80211_node_choose_bss
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.424981]: itlwm: ieee80211_reset_scan
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.425030]: itlwm: ieee80211_reset_scan
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.425070]: itlwm: iwx_updateslot
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.425136]: itlwm: ieee80211_next_scan 930 nstate=1
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.425198]: itlwm: iwx_add_task iwx_newstate_task
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.425256]: itlwm: iwx_newstate_task
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.425363]: itlwm: iwx_newstate_task sc->sc_flags & IWX_FLAG_SHUTDOWN false
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.425393]: itlwm: iwx_scan
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.425428]: itlwm: iwx_umac_scan
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.425470]: itlwm: iwx_umac_scan_v14
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.425515]: itlwm: iwx_fill_probe_req
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.425634]: itlwm: iwx_send_cmd: Sending command (1.d), 1940 bytes at [20]:0 ver: 0
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.426760]: itlwm: iwx_cmd_done: command 0x10d done
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.426803]: itlwm: ieee80211_reset_scan
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.426843]: itlwm: iwx_updateslot
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.426882]: itlwm: : SCAN -> SCAN
+Nov 30 19:34:56 Mac-Pro kernel[0]: [  610.545940]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:34:57 Mac-Pro kernel[0]: [  611.046005]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:34:57 Mac-Pro kernel[0]: [  611.546055]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:34:58 Mac-Pro kernel[0]: [  612.046121]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:34:58 Mac-Pro kernel[0]: [  612.546162]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:34:59 Mac-Pro kernel[0]: [  613.046200]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:34:59 Mac-Pro kernel[0]: [  613.546272]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:35:00 Mac-Pro kernel[0]: [  614.046309]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:35:00 Mac-Pro kernel[0]: [  614.546379]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Nov 30 19:35:01 Mac-Pro kernel[0]: [  614.835877]: itlwm: : end passive scan
+Nov 30 19:35:01 Mac-Pro kernel[0]: [  614.835932]: itlwm: ieee80211_switch_ess
+Nov 30 19:35:01 Mac-Pro kernel[0]: [  614.835987]: itlwm: ieee80211_node_choose_bss
+Nov 30 19:35:01 Mac-Pro kernel[0]: [  614.836040]: itlwm: ieee80211_reset_scan
+Nov 30 19:35:01 Mac-Pro kernel[0]: [  614.836092]: itlwm: ieee80211_reset_scan
+Nov 30 19:35:01 Mac-Pro kernel[0]: [  614.836132]: itlwm: iwx_updateslot
+Nov 30 19:35:01 Mac-Pro kernel[0]: [  614.836198]: itlwm: ieee80211_next_scan 930 nstate=1
+Nov 30 19:35:01 Mac-Pro kpiry(IOTimerEventSource *)::838:messageClients of 2 available events

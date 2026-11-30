@@ -1,0 +1,3 @@
+2026-12-01 01:23:32 UTC+6  started test of N7-ALLCPU (watchdog 0s)
+2026-12-01 01:41:06 UTC+6  x86/amd: Previous system reset reason [0x02000800]: hardware watchdog timer expired
+2026-12-01 01:41:13 UTC+6  Fedora back after 1058s, logs collected
