@@ -43,7 +43,7 @@ The first `build.py` creates `local/smbios.json` (serial, MLB, UUID; ROM = the R
 
 1. Leave the stick in the port it was written in (on 2026-11-30 it enumerated on controller XHC0 at USB 3 speed, which macOS drives natively). Connect a monitor to whichever output shows the BIOS logo: macOS reuses exactly that framebuffer.
 2. `F7` → pick the stick (UEFI entry).
-3. In OpenCore's menu pick **macOS Base System**. Don't pick **NO NAME**: that is Fedora's unlabeled EFI partition, and booting it only runs shim's fallback loader (`Could not read \EFI\ … could not find boot options`). Sticks built before 2026-11-30 17:58 UTC+6 hide the installer: press Space to show it.
+3. In OpenCore's menu pick **macOS Base System**. Don't pick **NO NAME**: that is Fedora's unlabeled EFI partition, and booting it only runs shim's fallback loader (`Could not read \EFI\ … could not find boot options`). Sticks built before 2026-11-30 19:15 UTC+6 hide the installer: press Space to show it.
 4. Verbose text scrolls. If it stops, photograph the last screen and see Troubleshooting.
 5. Disk Utility → View → Show All Devices → erase the target disk as **APFS, GUID Partition Map**.
 6. Install macOS. It reboots several times: always pick **macOS Installer** in OpenCore until it says the disk name.
