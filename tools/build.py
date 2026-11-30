@@ -249,7 +249,14 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
             c["ACPI"]["Quirks"][k] = False
 
     # --- Booter: modern AMI firmware with a Memory Attributes Table ---------
-    c["Booter"]["MmioWhitelist"] = []
+    # Proven on the SER9 (logs/NOTES.md): DevirtualiseMmio frees boot.efi from ~800 MB of firmware
+    # MMIO (without it: EB.MM.AKM, STOP 0x16), but these three regions must stay runtime-mapped or
+    # the firmware's own NVRAM runtime code page-faults on 0xFED802B0 (round 5, variant O).
+    c["Booter"]["MmioWhitelist"] = [
+        {"Address": 0xFD000000, "Comment": "FCH: IOAPIC, HPET, ACPI MMIO 0xFED80000 (firmware runtime)", "Enabled": True},
+        {"Address": 0xFEE00000, "Comment": "Local APIC", "Enabled": True},
+        {"Address": 0xFEE01000, "Comment": "up to 4 GB, incl. SPI flash (AMI NVRAM runtime)", "Enabled": True},
+    ]
     c["Booter"]["Patch"] = []
     q = c["Booter"]["Quirks"]
     for k, v in q.items():
@@ -261,10 +268,9 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
         "ProvideCustomSlide": True,
         "RebuildAppleMemoryMap": True,
         "SyncRuntimePermissions": True,
-        # Recent AMD firmware (B550/A520/AM5-era AGESA) fails with SetupVirtualMap on;
-        # flip to True only if boot dies right after "EXITBS:START".
-        "SetupVirtualMap": False,
-        "DevirtualiseMmio": False,
+        # Both needed on the SER9 (round 2: without them boot.efi can't allocate the kernel).
+        "SetupVirtualMap": True,
+        "DevirtualiseMmio": True,
         "ResizeAppleGpuBars": -1,
         "ProvideMaxSlide": 0,
     })
@@ -476,8 +482,9 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
         for addr in variant.get("mmio_whitelist", []):
             # keep this firmware MMIO region runtime-mapped when DevirtualiseMmio is on
             # (address = the region start printed as "OCABC: MMIO devirt 0x..." in the log)
-            cfg["Booter"]["MmioWhitelist"].append(
-                {"Address": int(addr, 16), "Comment": f"keep {addr} mapped", "Enabled": True})
+            if int(addr, 16) not in {w["Address"] for w in cfg["Booter"]["MmioWhitelist"]}:
+                cfg["Booter"]["MmioWhitelist"].append(
+                    {"Address": int(addr, 16), "Comment": f"keep {addr} mapped", "Enabled": True})
         if variant.get("wdt_efi"):
             # Unattended tests only: arm the AMD FCH hardware watchdog from OpenCore (efi/wdtarm),
             # so a macOS that hangs is reset after N seconds and BootNext hands back to Fedora.
