@@ -2,7 +2,7 @@
 
 Every boot leaves an `opencore-*.txt` on the stick partition it started from. `tools/collect-logs.sh` copies them here (one folder per partition label), writes a `*.summary.md` next to each and rebuilds [INDEX.md](INDEX.md). This file records what each round taught and what changed because of it. Newest first.
 
-## Round 3: PCI enumeration variants (built 2026-11-30 23:34 UTC+6, stick not yet written)
+## Round 3: PCI enumeration variants (stick written 2026-11-30 23:38 UTC+6)
 
 All keep the round-2 Booter fix (DevirtualiseMmio + SetupVirtualMap) and test the PCI stall:
 
@@ -13,7 +13,7 @@ All keep the round-2 Booter fix (DevirtualiseMmio + SetupVirtualMap) and test th
 | G-HP-NPCI | ✅ | `npci=0x3000` | both |
 | H-NPCI2000 | | `npci=0x2000` | milder npci value |
 
-Before writing: confirm from the round-2 logs which Booter variant actually reached the kernel (assumed A).
+Confirmed from the round-2 log: partition A reached the kernel handoff (valid slides widened from 81–150 to 81–255, no boot.efi errors), so round 3 builds on A.
 
 ## Round 2 result (booted ~23:30 UTC+6): ✅ boot.efi fixed, ⛔ kernel stalls at PCI
 

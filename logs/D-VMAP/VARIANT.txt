@@ -1,0 +1,4 @@
+D-VMAP: SetupVirtualMap only (control: shows whether DevirtualiseMmio is what matters)
+{
+  "Booter.Quirks.SetupVirtualMap": true
+}

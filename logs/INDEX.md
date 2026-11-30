@@ -7,3 +7,4 @@ Conclusions and what was changed because of them are in [NOTES.md](NOTES.md).
 |---|---|---|---|---|---|---|---|
 | ⏳ | 2026-11-30 19:12:57 UTC+6 | OPENCORE | DM=0 VM=0 RB=0 | - | no macOS boot attempted (picker only, or another entry chosen) | `` | [log](OPENCORE/opencore-2026-11-30-131257.txt) · [summary](OPENCORE/opencore-2026-11-30-131257.summary.md) |
 | ⛔ | 2026-11-30 19:16:17 UTC+6 | OPENCORE | DM=0 VM=0 RB=0 | 81-150 | boot.efi STOP 0x16 | `AAPL: #[EB.MM.AKM|!] Err(0xE) <- EB.MM.MKP` | [log](OPENCORE/opencore-2026-11-30-131617.txt) · [summary](OPENCORE/opencore-2026-11-30-131617.summary.md) |
+| ✅ | 2026-11-30 23:31:13 UTC+6 | A-DMMIO-VM | DM=1 VM=1 RB=0 | 81-255 | reached kernel handoff (EXITBS:START): any later failure is in the kernel; check for panic-*.txt | `` | [log](A-DMMIO-VM/opencore-2026-11-30-173113.txt) · [summary](A-DMMIO-VM/opencore-2026-11-30-173113.summary.md) |

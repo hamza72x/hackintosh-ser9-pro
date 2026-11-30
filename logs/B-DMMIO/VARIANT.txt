@@ -1,0 +1,4 @@
+B-DMMIO: DevirtualiseMmio only (SetupVirtualMap stays off)
+{
+  "Booter.Quirks.DevirtualiseMmio": true
+}

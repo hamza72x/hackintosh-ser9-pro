@@ -1,0 +1,5 @@
+A-DMMIO-VM: DevirtualiseMmio + SetupVirtualMap: the fix reported for EB.MM.AKM / STOP 0x16 on AM5 (nullmoth/1401 #9, #95)
+{
+  "Booter.Quirks.DevirtualiseMmio": true,
+  "Booter.Quirks.SetupVirtualMap": true
+}

@@ -35,7 +35,7 @@ EOF
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-"${ssh[@]}" "bash -s -- '$dev'" <<<"$remote" | tar -C "$tmp" -xf -
+"${ssh[@]}" "bash -s -- '$dev'" <<<"$remote" | tar --warning=no-timestamp -C "$tmp" -xf -
 
 new=()
 for d in "$tmp"/*/; do

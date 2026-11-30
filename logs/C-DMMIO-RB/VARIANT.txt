@@ -1,0 +1,6 @@
+C-DMMIO-RB: A + AllowRelocationBlock: lets the kernel load through a relocation block when low memory is tight
+{
+  "Booter.Quirks.DevirtualiseMmio": true,
+  "Booter.Quirks.SetupVirtualMap": true,
+  "Booter.Quirks.AllowRelocationBlock": true
+}
