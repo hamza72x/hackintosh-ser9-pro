@@ -1,0 +1,13 @@
+J-WL-FW: Round-2 Booter fix + keep the three small firmware MMIO regions runtime-mapped (0xFD000000 IOAPIC/HPET/ACPI regs, 0xFEE00000 LAPIC, 0xFEE01000..4G incl. SPI flash used by AMI NVRAM runtime); PCI step log
+{
+  "set": {
+    "Booter.Quirks.DevirtualiseMmio": true,
+    "Booter.Quirks.SetupVirtualMap": true
+  },
+  "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632",
+  "mmio_whitelist": [
+    "0xFD000000",
+    "0xFEE00000",
+    "0xFEE01000"
+  ]
+}

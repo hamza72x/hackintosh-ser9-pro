@@ -1,0 +1,8 @@
+L-PCIREG: Round-2 Booter fix, nothing else changed, maximum PCI log including every config-space register access: the last line on screen is the exact access it stops on
+{
+  "set": {
+    "Booter.Quirks.DevirtualiseMmio": true,
+    "Booter.Quirks.SetupVirtualMap": true
+  },
+  "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x63A"
+}

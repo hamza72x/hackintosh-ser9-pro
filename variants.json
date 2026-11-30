@@ -1,33 +1,53 @@
 {
   "_comment": "Config variants for A/B testing on the real machine. tools/build.py --variants builds each into build/variants/<KEY>/EFI (base config + 'set' overrides, 'boot_args' replaces the boot-args, 'boot_args_append' adds to them, 'mmio_whitelist' keeps firmware MMIO regions runtime-mapped). tools/make-usb.sh --variants puts each on its own stick partition labelled <label>; tools/test-variant.sh <label> boots one unattended (BootNext) and collects its logs when Fedora is back. Labels are FAT volume labels: at most 11 ASCII characters. Earlier rounds: git history and logs/NOTES.md.",
-  "round": 4,
-  "_logging": "All round-4 boot-args: -v (verbose), keepsyms=1, debug=0x8 (kprintf to the screen; no 0x100, so a panic reboots by itself and its report stays in NVRAM for collect-logs), pci_log_mode=0x3 (IOPCIFamily log via kprintf + IOLog), pci_log=0x632 (INIT|CONFIG|STATE|ENUMERATION|LIFE_CYCLE) or 0x63A (+ REG: every config-space access).",
+  "round": 5,
+  "_logging": "All round-5 boot-args: -v, keepsyms=1, debug=0x8 (kprintf straight to the screen, unbuffered: round 4 showed buffered IOLog had made the 'pci (build ...)' line look like the last one), pci_log_mode=0x3 pci_log=0x632 (IOPCIFamily steps). No debug=0x100: a panic reboots by itself and its report stays in NVRAM for collect-nvram.sh.",
   "variants": {
-    "J": {
-      "label": "J-WL-FW",
-      "desc": "Round-2 Booter fix + keep the three small firmware MMIO regions runtime-mapped (0xFD000000 IOAPIC/HPET/ACPI regs, 0xFEE00000 LAPIC, 0xFEE01000..4G incl. SPI flash used by AMI NVRAM runtime); PCI step log",
-      "set": {"Booter.Quirks.DevirtualiseMmio": true, "Booter.Quirks.SetupVirtualMap": true},
-      "mmio_whitelist": ["0xFD000000", "0xFEE00000", "0xFEE01000"],
+    "M": {
+      "label": "M-CPUR",
+      "desc": "Round-2 Booter fix + SSDT-CPUR in Dortania's unconditional form (no AppleACPICPU line was ever printed with the If(_OSI) version)",
+      "set": {
+        "Booter.Quirks.DevirtualiseMmio": true,
+        "Booter.Quirks.SetupVirtualMap": true
+      },
       "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632"
     },
-    "K": {
-      "label": "K-WL-ECAM",
-      "desc": "J + also keep PCIe config space (ECAM 0xE0000000, 256 MB) runtime-mapped; may bring back boot.efi STOP 0x16, which is itself an answer; PCI step log",
-      "set": {"Booter.Quirks.DevirtualiseMmio": true, "Booter.Quirks.SetupVirtualMap": true},
-      "mmio_whitelist": ["0xE0000000", "0xFD000000", "0xFEE00000", "0xFEE01000"],
+    "N": {
+      "label": "N-CPUR-WL",
+      "desc": "M + round-4 J's MmioWhitelist (firmware runtime regions kept mapped)",
+      "set": {
+        "Booter.Quirks.DevirtualiseMmio": true,
+        "Booter.Quirks.SetupVirtualMap": true
+      },
+      "mmio_whitelist": [
+        "0xFD000000",
+        "0xFEE00000",
+        "0xFEE01000"
+      ],
       "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632"
     },
-    "L": {
-      "label": "L-PCIREG",
-      "desc": "Round-2 Booter fix, nothing else changed, maximum PCI log including every config-space register access: the last line on screen is the exact access it stops on",
-      "set": {"Booter.Quirks.DevirtualiseMmio": true, "Booter.Quirks.SetupVirtualMap": true},
-      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x63A"
+    "O": {
+      "label": "O-CPUR-1CPU",
+      "desc": "M + cpus=1: if M hangs, shows whether starting the other cores is the hang",
+      "set": {
+        "Booter.Quirks.DevirtualiseMmio": true,
+        "Booter.Quirks.SetupVirtualMap": true
+      },
+      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632 cpus=1"
     },
-    "I": {
-      "label": "I-PCILOG",
-      "desc": "Round-2 Booter fix, nothing else changed, PCI step log without register spam (baseline)",
-      "set": {"Booter.Quirks.DevirtualiseMmio": true, "Booter.Quirks.SetupVirtualMap": true},
-      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632"
+    "P": {
+      "label": "P-CPUR-WL1",
+      "desc": "N + cpus=1",
+      "set": {
+        "Booter.Quirks.DevirtualiseMmio": true,
+        "Booter.Quirks.SetupVirtualMap": true
+      },
+      "mmio_whitelist": [
+        "0xFD000000",
+        "0xFEE00000",
+        "0xFEE01000"
+      ],
+      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632 cpus=1"
     }
   }
 }

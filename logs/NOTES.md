@@ -2,6 +2,26 @@
 
 Every boot leaves an `opencore-*.txt` on the stick partition it started from. `tools/collect-logs.sh` copies them here (one folder per partition label), writes a `*.summary.md` next to each and rebuilds [INDEX.md](INDEX.md). This file records what each round taught and what changed because of it. Newest first.
 
+## Round 5: SSDT-CPUR rewritten (stick written 2026-12-01 23:58 UTC+6, testing unattended)
+
+| Partition | Change | Why |
+|---|---|---|
+| M-CPUR | SSDT-CPUR in Dortania's unconditional form | no `AppleACPICPU: ProcessorId=...` line in any boot since round 2: macOS likely never saw the If(_OSI)-guarded Processor objects |
+| N-CPUR-WL | M + J's MmioWhitelist | |
+| O-CPUR-1CPU | M + `cpus=1` | separates "no CPUs found" from "secondary cores won't start" |
+| P-CPUR-WL1 | N + `cpus=1` | |
+
+## Round 4 result: J-WL-FW (2026-11-30 23:52 UTC+6) ⛔ same freeze, and the PCI theory was wrong
+
+- Whitelist applied (`OCABC: MMIO devirt ... skip 1` for 0xFD000000, 0xFEE00000, 0xFEE01000); boot.efi still fine; kernel freezes in the same place; no panic in NVRAM.
+- With `debug=0x8` kernel printf goes to the screen unbuffered, and the `pci (build ...)` line is followed by more output (ACMTRM, AppleCredentialManager, AppleKeyStore, LockdownMode, AppleSSE, CoreAnalyticsHub). In rounds 2-3 buffered IOLog had made it look like the last line. Not one `[PCIe:...]` step printed: PCI configuration never started.
+- Not one `AppleACPICPU:` line in any photo since round 2 → round 5. K, L, I were not run (they only varied PCI/MMIO).
+- Photos: [1](photos/2026-12-01-round4-J-wl-fw-stall-1.jpg), [2](photos/2026-12-01-round4-J-wl-fw-stall-2.jpg).
+
+## Round 3 result: E/F/G/H ⛔ all stop at the same line
+
+The `flags` value in the last line differs per variant (`0xc3080`, `0xc0080`, `0xc1080`), so `npci` and the patch were applied; neither helped. Photos in `photos/2026-11-30-round3-*`.
+
 ## Round 3: PCI enumeration variants (stick written 2026-11-30 23:38 UTC+6)
 
 All keep the round-2 Booter fix (DevirtualiseMmio + SetupVirtualMap) and test the PCI stall:
