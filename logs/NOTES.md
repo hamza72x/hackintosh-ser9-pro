@@ -21,6 +21,10 @@ Photos: [1](photos/2026-12-01-round5-O-1cpu-panic-1.jpg), [2](photos/2026-12-01-
 
 Most likely the same firmware-runtime fault as O (it can't record a panic), unconfirmed.
 
+## ✅ HX370-FINAL on screen (2026-12-01 morning): macOS Utilities
+
+The final config (base build, no watchdog), booted unattended at 03:13 UTC+6, showed the Recovery **macOS Utilities** window (Restore from Time Machine / Reinstall macOS Sequoia / Safari / Disk Utility). [Photo](photos/2026-12-01-final-macos-utilities.jpg).
+
 ## ✅ Round 8 results (2026-12-01 02:20–03:12 UTC+6): reproducible, and the Wi-Fi/BT culprit is the *pair*
 
 | Wi-Fi/BT kexts loaded | CPUs | Runs | Language Chooser (from first syslog line) |
