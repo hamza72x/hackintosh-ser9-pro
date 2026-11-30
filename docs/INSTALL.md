@@ -40,12 +40,12 @@ The first `build.py` creates `local/smbios.json` (serial, MLB, UUID; ROM = the R
 
 ## 3. Boot the installer
 
-1. Leave the stick in the port it was written in (on 2026-11-30 it enumerated on controller XHC0 at USB 3 speed, which macOS drives natively). Connect a monitor to whichever output shows the BIOS logo: macOS reuses exactly that framebuffer.
-2. `F7` → pick the stick (UEFI entry).
-3. In OpenCore's menu pick **macOS Base System**. Don't pick **NO NAME**: that is Fedora's unlabeled EFI partition, and booting it only runs shim's fallback loader (`Could not read \EFI\ … could not find boot options`). Sticks built before 2026-11-30 19:15 UTC+6 hide the installer: press Space to show it.
-4. Verbose text scrolls. If it stops, photograph the last screen and see Troubleshooting.
+1. **Plug in an Ethernet cable.** Recovery downloads macOS from Apple, and Wi-Fi (itlwm) is disabled because it breaks the all-CPU boot. The RTL8125 driver works; without a cable the log only says `Link down on en0`.
+2. Leave the stick in the port it was written in (XHC0, USB 3). Connect the monitor to whichever output shows the BIOS logo: macOS reuses exactly that framebuffer.
+3. `F7` → the stick's **partition 1** (`HX370-FINAL` on the round-8 stick). Its OpenCore auto-boots the installer after 5 s; the picker entry is named after the partition (`HX370-FINAL (external) (dmg)`). Don't pick **NO NAME**: that's Fedora's EFI partition.
+4. Verbose text scrolls. Expect the language picker after **~2.5 minutes**; the UI is slow (no GPU acceleration).
 5. Disk Utility → View → Show All Devices → erase the target disk as **APFS, GUID Partition Map**.
-6. Install macOS. It reboots several times: always pick **macOS Installer** in OpenCore until it says the disk name.
+6. Reinstall macOS. It reboots several times: always pick **macOS Installer** in OpenCore until it says the disk name.
 
 ## 4. After the install
 
