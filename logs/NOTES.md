@@ -2,7 +2,28 @@
 
 Every boot leaves an `opencore-*.txt` on the stick partition it started from. `tools/collect-logs.sh` copies them here (one folder per partition label), writes a `*.summary.md` next to each and rebuilds [INDEX.md](INDEX.md). This file records what each round taught and what changed because of it. Newest first.
 
-## Round 2: four Booter variants on one stick (written 2026-11-30 19:27 UTC+6, not yet booted)
+## Round 3: PCI enumeration variants (built 2026-11-30 23:34 UTC+6, stick not yet written)
+
+All keep the round-2 Booter fix (DevirtualiseMmio + SetupVirtualMap) and test the PCI stall:
+
+| Partition | AM5 "Fix PCI bus enumeration" patch | boot-arg | Why |
+|---|---|---|---|
+| E-HOTPLUG | ✅ | | AMD_Vanilla: "macOS may not enumerate devices on the PCI bus properly when on-board WiFi and on-board Thunderbolt are both enabled". The SER9 has 2 × USB4 + AX200 Wi-Fi on board |
+| F-NPCI3000 | | `npci=0x3000` | standard fix for a stall at the start of PCI configuration |
+| G-HP-NPCI | ✅ | `npci=0x3000` | both |
+| H-NPCI2000 | | `npci=0x2000` | milder npci value |
+
+Before writing: confirm from the round-2 logs which Booter variant actually reached the kernel (assumed A).
+
+## Round 2 result (booted ~23:30 UTC+6): ✅ boot.efi fixed, ⛔ kernel stalls at PCI
+
+Photos: [security init](photos/2026-11-30-round2-kernel-1-security-init.jpg), [PCI stall](photos/2026-11-30-round2-kernel-2-pci-stall.jpg) (the kernel log exists only on screen when it hangs; there is no file).
+
+- The kernel started (no more STOP 0x16): AMD patches work on Zen 5, our SSDTs load (`ECUSBX`, `CPUR` listed), AppleKeyStore / CoreAnalytics / LockdownMode start.
+- Last line: `pci (build 11:22:54 Jul 14 2025), flags 0xc3080`, then nothing: IOPCIFamily stalls at the very start of PCI configuration.
+- ACPI: `[\_SB_.PCI0.SBRG.EC0_] Namespace lookup failure` while loading `SSDT:CPMGPIO0` (1 table load failure, 32 successful). That AMD table adds a `Scope (\_SB.PCI0.SBRG.EC0)` with an EmbeddedControl region and GPIO `_AEI` wake events; the board has no EC0 at all, so the table can't load on Linux either. Not the stall; revisit if GPIO wake events matter later.
+
+## Round 2: four Booter variants on one stick (written 2026-11-30 19:27 UTC+6)
 
 Partitions (pick with F7; the OpenCore you start decides the config, whichever dmg entry you then choose; its picker shows `UEFI Shell [config <label>]`):
 

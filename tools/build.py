@@ -408,6 +408,8 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
 def apply_overrides(cfg: dict, sets: dict) -> None:
     """Set dotted config paths, e.g. {"Booter.Quirks.DevirtualiseMmio": true}.
 
+    In a list, "@text" picks the one entry whose Comment contains text, e.g.
+    "Kernel.Patch.@IOPCIIsHotplugPort.Enabled" (robust against index shifts).
     Only existing keys with the same value type can be set, so a typo in
     variants.json fails the build instead of silently changing nothing.
     """
@@ -415,6 +417,12 @@ def apply_overrides(cfg: dict, sets: dict) -> None:
         node = cfg
         parts = path.split(".")
         for p in parts[:-1]:
+            if isinstance(node, list) and p.startswith("@"):
+                hits = [e for e in node if p[1:] in e.get("Comment", "")]
+                if len(hits) != 1:
+                    die(f"override {path}: {p!r} matches {len(hits)} entries, need exactly 1")
+                node = hits[0]
+                continue
             node = node[int(p)] if isinstance(node, list) else node.get(p)
             if node is None:
                 die(f"override {path}: no such key {p!r}")
@@ -452,14 +460,18 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
     smbios = load_smbios(oc)
     cfg = make_config(oc / "Docs" / "Sample.plist", files["AMD_Vanilla-patches.plist"], smbios, release)
     if variant:
-        apply_overrides(cfg, variant["set"])
+        apply_overrides(cfg, variant.get("set", {}))
+        if variant.get("boot_args_append"):
+            nv = cfg["NVRAM"]["Add"]["7C436110-AB2A-4BBB-A880-FE41995C9F82"]
+            nv["boot-args"] = f"{nv['boot-args']} {variant['boot_args_append']}"
         # Make the running variant visible in the OpenCore picker.
         cfg["Misc"]["Tools"][0]["Name"] = f"UEFI Shell [config {variant['label']}]"
     with (ocdir / "config.plist").open("wb") as f:
         plistlib.dump(cfg, f, sort_keys=True)
     if variant:
         (efi.parent / "VARIANT.txt").write_text(
-            f"{variant['label']}: {variant['desc']}\n" + json.dumps(variant["set"], indent=2) + "\n")
+            f"{variant['label']}: {variant['desc']}\n"
+            + json.dumps({k: variant[k] for k in ("set", "boot_args_append") if k in variant}, indent=2) + "\n")
 
     ocvalidate = oc / "Utilities" / "ocvalidate" / "ocvalidate.linux"
     r = subprocess.run([str(ocvalidate), str(ocdir / "config.plist")], capture_output=True, text=True)

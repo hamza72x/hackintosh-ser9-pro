@@ -1,36 +1,43 @@
 {
-  "_comment": "Config variants for A/B testing on the real machine. tools/build.py --variants builds each into build/variants/<KEY>/EFI (base config + these overrides); tools/make-usb.sh --variants puts each on its own stick partition, labelled <label>, so one reboot session tests them all. Pick the partition with F7: the OpenCore you start decides the config, whichever dmg entry you then choose. Labels are FAT volume labels: at most 11 ASCII characters.",
+  "_comment": "Config variants for A/B testing on the real machine. tools/build.py --variants builds each into build/variants/<KEY>/EFI (base config + 'set' overrides + 'boot_args_append'); tools/make-usb.sh --variants puts each on its own stick partition, labelled <label>, so one reboot session tests them all. Pick the partition with F7: the OpenCore you start decides the config, whichever dmg entry you then choose. Labels are FAT volume labels: at most 11 ASCII characters. In 'set', '@text' in a list picks the entry whose Comment contains text. Earlier rounds are in git history and logs/NOTES.md.",
+  "round": 3,
   "variants": {
-    "A": {
-      "label": "A-DMMIO-VM",
-      "desc": "DevirtualiseMmio + SetupVirtualMap: the fix reported for EB.MM.AKM / STOP 0x16 on AM5 (nullmoth/1401 #9, #95)",
-      "set": {
-        "Booter.Quirks.DevirtualiseMmio": true,
-        "Booter.Quirks.SetupVirtualMap": true
-      }
-    },
-    "B": {
-      "label": "B-DMMIO",
-      "desc": "DevirtualiseMmio only (SetupVirtualMap stays off)",
-      "set": {
-        "Booter.Quirks.DevirtualiseMmio": true
-      }
-    },
-    "C": {
-      "label": "C-DMMIO-RB",
-      "desc": "A + AllowRelocationBlock: lets the kernel load through a relocation block when low memory is tight",
+    "E": {
+      "label": "E-HOTPLUG",
+      "desc": "Round-2 Booter fix (DevirtualiseMmio + SetupVirtualMap) + AMD_Vanilla 'Fix PCI bus enumeration on AM5' patch: made for boards with on-board USB4 + on-board Wi-Fi, which is this board",
       "set": {
         "Booter.Quirks.DevirtualiseMmio": true,
         "Booter.Quirks.SetupVirtualMap": true,
-        "Booter.Quirks.AllowRelocationBlock": true
+        "Kernel.Patch.@IOPCIIsHotplugPort.Enabled": true
       }
     },
-    "D": {
-      "label": "D-VMAP",
-      "desc": "SetupVirtualMap only (control: shows whether DevirtualiseMmio is what matters)",
+    "F": {
+      "label": "F-NPCI3000",
+      "desc": "Round-2 Booter fix + npci=0x3000 (standard fix for a stall at the start of PCI configuration)",
       "set": {
+        "Booter.Quirks.DevirtualiseMmio": true,
         "Booter.Quirks.SetupVirtualMap": true
-      }
+      },
+      "boot_args_append": "npci=0x3000"
+    },
+    "G": {
+      "label": "G-HP-NPCI",
+      "desc": "Round-2 Booter fix + AM5 PCI enumeration patch + npci=0x3000",
+      "set": {
+        "Booter.Quirks.DevirtualiseMmio": true,
+        "Booter.Quirks.SetupVirtualMap": true,
+        "Kernel.Patch.@IOPCIIsHotplugPort.Enabled": true
+      },
+      "boot_args_append": "npci=0x3000"
+    },
+    "H": {
+      "label": "H-NPCI2000",
+      "desc": "Round-2 Booter fix + npci=0x2000 (the milder npci value)",
+      "set": {
+        "Booter.Quirks.DevirtualiseMmio": true,
+        "Booter.Quirks.SetupVirtualMap": true
+      },
+      "boot_args_append": "npci=0x2000"
     }
   }
 }
