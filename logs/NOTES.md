@@ -2,7 +2,7 @@
 
 Every boot leaves an `opencore-*.txt` on the stick partition it started from. `tools/collect-logs.sh` copies them here (one folder per partition label), writes a `*.summary.md` next to each and rebuilds [INDEX.md](INDEX.md). This file records what each round taught and what changed because of it. Newest first.
 
-## Round 5: SSDT-CPUR rewritten (stick written 2026-12-01 23:58 UTC+6, testing unattended)
+## Round 5: SSDT-CPUR rewritten (stick written 2026-11-30 23:58 UTC+6, testing unattended)
 
 | Partition | Change | Why |
 |---|---|---|
@@ -16,7 +16,7 @@ Every boot leaves an `opencore-*.txt` on the stick partition it started from. `t
 - Whitelist applied (`OCABC: MMIO devirt ... skip 1` for 0xFD000000, 0xFEE00000, 0xFEE01000); boot.efi still fine; kernel freezes in the same place; no panic in NVRAM.
 - With `debug=0x8` kernel printf goes to the screen unbuffered, and the `pci (build ...)` line is followed by more output (ACMTRM, AppleCredentialManager, AppleKeyStore, LockdownMode, AppleSSE, CoreAnalyticsHub). In rounds 2-3 buffered IOLog had made it look like the last line. Not one `[PCIe:...]` step printed: PCI configuration never started.
 - Not one `AppleACPICPU:` line in any photo since round 2 → round 5. K, L, I were not run (they only varied PCI/MMIO).
-- Photos: [1](photos/2026-12-01-round4-J-wl-fw-stall-1.jpg), [2](photos/2026-12-01-round4-J-wl-fw-stall-2.jpg).
+- Photos: [1](photos/2026-11-30-round4-J-wl-fw-stall-1.jpg), [2](photos/2026-11-30-round4-J-wl-fw-stall-2.jpg).
 
 ## Round 3 result: E/F/G/H ⛔ all stop at the same line
 
