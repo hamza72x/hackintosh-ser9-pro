@@ -21,7 +21,21 @@ Photos: [1](photos/2026-12-01-round5-O-1cpu-panic-1.jpg), [2](photos/2026-12-01-
 
 Most likely the same firmware-runtime fault as O (it can't record a panic), unconfirmed.
 
+## Round 6 (stick written 2026-12-01 00:35 UTC+6): fix candidates + watchdog from OpenCore
+
+| Partition | Booter | MmioWhitelist | CPUs | Why |
+|---|---|---|---|---|
+| N6-WL-WDT | DM + VM | FD000000, FEE00000, FEE01000 | all | target config: O's firmware fault fixed + new SSDT-CPUR |
+| P6-1CPU-WDT | DM + VM | same | `cpus=1` | if N6 fails: SMP bring-up vs the rest |
+| R6-WLECAM | DM + VM | + E0000000 (ECAM) | all | in case firmware runtime also touches PCI config space |
+| S6-WL-NOVM | DM only | same | all | the untested Booter combination |
+
+All carry `WdtArm.efi` (600 s).
+
 ## Unattended overnight testing (2026-12-01)
+
+- **Watchdog survival test (00:18–00:31):** armed from Linux with `sp5100_tco` blacklisted on the kernel command line, rebooted: no reset in 12 min, and after POST the firmware had cleared DECODEEN bit 7 (`0x77`) and the watchdog reported `disabled=1`. So arming from Linux can never cover the next boot. The `/etc/modprobe.d` blacklist used first was ignored (module loaded from the initramfs); the kernel-argument blacklist was removed again afterwards.
+- **`WdtArm.efi`** (efi/wdtarm, gcc + ld + objcopy): the same sp5100_tco register sequence, run by OpenCore as a driver after POST. Variant key `wdt_efi`. Its first real use is round 6, so if a round-6 boot hangs and nothing resets it, WdtArm doesn't work and the box needs a manual power-cycle.
 
 - A hung macOS can't be power-cycled over SSH, so `tools/wdt.py` arms the AMD FCH hardware watchdog through `/dev/mem` right before the test reboot (Linux's `sp5100_tco` stops the timer on reboot, so it's unloaded first; its probe stops the timer again when Fedora comes back). Action bit 2 must be **clear** (= reset; set = power off).
 - `tools/test-variant.sh` watches the LAN for the SER9's MAC: answering for >= 60 s while Fedora's SSH is closed = macOS brought up Ethernet = `logs/<LABEL>/SUCCESS`.
