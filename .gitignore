@@ -4,3 +4,5 @@
 build/
 # machine identity: SMBIOS serials, MAC address -- never commit
 local/
+# raw RAM-scan clusters: mostly strings from Apple binaries; TIMELINE.txt and scan.txt are kept
+logs/*/ramscan-*/cluster*.txt

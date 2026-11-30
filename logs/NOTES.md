@@ -21,6 +21,14 @@ Photos: [1](photos/2026-12-01-round5-O-1cpu-panic-1.jpg), [2](photos/2026-12-01-
 
 Most likely the same firmware-runtime fault as O (it can't record a panic), unconfirmed.
 
+## 🎉 P6-1CPU-WDT (2026-12-01 00:45 UTC+6): macOS Recovery UI reached, on one core
+
+- Config: Booter DevirtualiseMmio + SetupVirtualMap, MmioWhitelist 0xFD000000 / 0xFEE00000 / 0xFEE01000, Dortania-form SSDT-CPUR, `cpus=1`.
+- No screen needed: after the watchdog reset, `tools/ramscan.py` found macOS's own syslog in RAM (DRAM survives the FCH watchdog reset). `launchd` started services at 18:47:15 UTC (00:47 UTC+6, ~90 s in) and **`Language Chooser[390]`** (the Recovery language picker) was running at 18:53:30 UTC, kernel uptime ~410 s. Timeline: [P6 TIMELINE](P6-1CPU-WDT/ramscan-2026-12-01-005617/TIMELINE.txt).
+- Network detection could never work: `Link down on en0`. The SER9 has no Ethernet cable (Fedora is on Wi-Fi, `enp194s0 NO-CARRIER`). Success is now detected from the recovered log (`Language Chooser[` / `Installer Progress[`).
+- Also in the log: Bluetooth UART transport fails, `airportd` finds no Wi-Fi interface (expected: itlwm needs HeliPort, no AirportItlwm), everything else in Recovery runs.
+- Remaining: N6 (same, all 24 threads) hung within 10 min → SMP bring-up. Rerunning N6 with the RAM scan to see where.
+
 ## Round 6 (stick written 2026-12-01 00:35 UTC+6): fix candidates + watchdog from OpenCore
 
 | Partition | Booter | MmioWhitelist | CPUs | Why |

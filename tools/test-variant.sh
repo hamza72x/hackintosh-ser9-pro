@@ -88,6 +88,17 @@ mkdir -p "$rs"
   2> "$rs/scan.txt" | tar --warning=no-timestamp -C "$rs" -xf - || true
 cat "$rs/scan.txt"
 python3 -I "$root/tools/redact.py" "$rs" >/dev/null || true
+# The recovered text holds macOS's own syslog ("Mon DD HH:MM:SS host proc[pid]: ...") and kernel
+# lines; keep them as one sorted timeline (deduplicated) next to the raw clusters.
+grep -h -E '^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) +[0-9]+ [0-9:]{8} ' "$rs"/cluster*.txt 2>/dev/null \
+  | sort -u > "$rs/TIMELINE.txt" || true
+echo "[$(now)] recovered $(wc -l < "$rs/TIMELINE.txt") syslog lines; last: $(tail -1 "$rs/TIMELINE.txt" | cut -c1-120)"
+# Success = the macOS Recovery UI ran (the SER9 has no Ethernet cable, so the LAN check can't see it).
+if grep -q -E ' (Language Chooser|Installer Progress|Recovery|macOS Utilities)\[[0-9]+\]' "$rs/TIMELINE.txt"; then
+  ui=$(grep -m1 -E ' (Language Chooser|Installer Progress|Recovery|macOS Utilities)\[[0-9]+\]' "$rs/TIMELINE.txt" | cut -c1-160)
+  echo "$(now)  SUCCESS (RAM log): macOS Recovery UI ran: $ui" | tee -a "$root/logs/$label/SUCCESS" >> "$root/logs/$label/TESTS.txt"
+  echo "[$(now)] SUCCESS: $ui"
+fi
 sleep 2
 
 # Make sure the watchdog is stopped again under Fedora (sp5100_tco's probe stops it; load it if needed).
