@@ -21,6 +21,10 @@ Photos: [1](photos/2026-12-01-round5-O-1cpu-panic-1.jpg), [2](photos/2026-12-01-
 
 Most likely the same firmware-runtime fault as O (it can't record a panic), unconfirmed.
 
+## Speed: 1920x1080 framebuffer (2026-12-01)
+
+The UI was slow because macOS draws every pixel on the CPU into the firmware framebuffer, which OpenCore had set to the monitor's 3840x2160 (`OCAE: Set screen resolution to 3840x2160`). UMA/"VRAM" size is irrelevant (macOS never uses the iGPU; the 4K framebuffer is ~33 MB). Base config now `UEFI → Output → Resolution = 1920x1080` (GOP mode 9; modes offered include 2560x1440 too). Stick partition 1's config.plist was swapped in place: the only diff was `Max` -> `1920x1080`.
+
 ## ✅ HX370-FINAL on screen (2026-12-01 morning): macOS Utilities
 
 The final config (base build, no watchdog), booted unattended at 03:13 UTC+6, showed the Recovery **macOS Utilities** window (Restore from Time Machine / Reinstall macOS Sequoia / Safari / Disk Utility). [Photo](photos/2026-12-01-final-macos-utilities.jpg).

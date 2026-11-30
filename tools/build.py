@@ -402,7 +402,9 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
     ]
     u["Output"].update({
         "ProvideConsoleGop": True,
-        "Resolution": "Max",     # macOS keeps this framebuffer mode: there is no GPU driver
+        # macOS keeps this framebuffer mode (no GPU driver) and the CPU draws every pixel in software:
+        # 1920x1080 is 4x less work than the monitor's 3840x2160 (GOP mode 9 on the SER9).
+        "Resolution": "1920x1080",
         "TextRenderer": "BuiltinGraphics",
     })
     uq = u["Quirks"]
