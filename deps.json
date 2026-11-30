@@ -56,6 +56,10 @@
     "HeliPort.dmg": {
       "url": "https://github.com/OpenIntelWireless/HeliPort/releases/download/v1.5.0/HeliPort.dmg",
       "sha256": "49cbe7abea742a3c662a836f14c05b79b3e6e6577c897b57101f5bd0a086eec8"
+    },
+    "AppleMCEReporterDisabler": {
+      "url": "https://github.com/acidanthera/bugtracker/files/3703498/AppleMCEReporterDisabler.kext.zip",
+      "sha256": "470417c4958dd6ecb982182140a6b76cf85f847c15f1b0f6f59617d5abcc5f76"
     }
   }
 }

@@ -2,7 +2,7 @@
 
 OpenCore EFI and tooling to boot macOS on a **Beelink SER9** (AMD Ryzen AI 9 HX 370, "Strix Point", Zen 5), the box at `ssh local-hx370`.
 
-**Status (2026-11-30):** EFI builds and passes `ocvalidate`; **not yet booted on the hardware.** Target: macOS 15 Sequoia, SMBIOS `MacPro7,1`, OpenCore 1.0.8.
+**Status (2026-11-30 19:27 UTC+6):** first boot reached Apple's boot.efi (all AMD patches and kexts applied) and failed allocating kernel memory (`STOP 0x16`); a 4-variant stick testing `DevirtualiseMmio` is written. See [logs/NOTES.md](logs/NOTES.md). Target: macOS 15 Sequoia, SMBIOS `MacPro7,1`, OpenCore 1.0.8.
 
 > [!WARNING]
 > Two hard limits, read [docs/INSTALL.md](docs/INSTALL.md) before starting:
@@ -46,6 +46,9 @@ Not supported, and nothing to add: GPU acceleration, HDMI audio, USB4/Thunderbol
 | `acpi/*.dsl` | SSDT sources (compiled at build time with `iasl`) |
 | `hardware/` | inventory and the device's raw ACPI tables (MSDM left out) |
 | `tools/dump-hw.sh` | re-dump ACPI + MAC from the device (after a BIOS update) |
+| `variants.json` | config variants for testing several Booter setups in one session (`build.py --variants`, `make-usb.sh --variants`) |
+| `tools/collect-logs.sh`, `tools/summarize-oclog.py` | pull boot logs off the stick, summarise each boot, keep `logs/INDEX.md` |
+| `logs/` | every boot's OpenCore log + summary, `INDEX.md` (generated), `NOTES.md` (findings per round) |
 | `tools/fetch-recovery.sh`, `tools/make-usb.sh` | installer media |
 | `tools/get-iasl.sh` | builds `iasl` locally if `acpica-tools` isn't installed |
 | `local/` (git-ignored) | `smbios.json` (serial, MLB, UUID, ROM): keep it, never commit it |

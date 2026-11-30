@@ -13,7 +13,7 @@ Checked on 2026-11-30 against the firmware itself, not generic AMD advice:
 | Fast Boot | Boot → Fast Boot | unknown | Disabled | check it's **Disabled** |
 | Above 4G Decoding | Advanced → PCI Subsystem Settings | **Enabled** (iGPU BAR mapped at `0x7800000000`) | Enabled | ✅ leave |
 | Re-Size BAR Support | Advanced → PCI Subsystem Settings | unknown | Disabled | leave as is (`ResizeAppleGpuBars = -1` ignores it) |
-| IOMMU | Advanced → AMD CBS → NBIO Common Options → IOMMU | **Auto = active** (IVHD present, 31 IOMMU groups in Linux) | Auto | set **Disabled** (macOS has no AMD-Vi driver; removes a variable on first boot) |
+| IOMMU | Advanced → AMD CBS → NBIO Common Options → IOMMU | **Auto = active** (IVHD present, 31 IOMMU groups in Linux) | Auto | **greyed out on the real machine** (checked 2026-11-30): the CBS driver locks it at runtime (question flag 0x04 = callback), so the IFR's static grey-out rule doesn't tell the whole story. Leave it; macOS ignores IVRS. See `logs/NOTES.md` → Open items |
 | Pre-boot DMA Protection | same page, only shown when IOMMU = Enabled | Auto | Auto | hidden once IOMMU is Disabled |
 | iGPU Configuration | Advanced → AMD CBS → NBIO Common Options → GFX Configuration | UMA_SPECIFIED | UMA_SPECIFIED | ✅ leave. **Never "iGPU Disabled"**: that kills the only display |
 | UMA Frame buffer Size | same page | **4G** | 4G | optional **512M**: macOS can't use the iGPU, so 4 GB of RAM sits reserved for nothing |

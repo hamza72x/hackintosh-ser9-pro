@@ -1,0 +1,743 @@
+00:000 00:000 BS: Starting OpenCore application...
+00:000 00:000 BS: Booter path - \EFI\BOOT\BOOTX64.EFI
+00:000 00:000 OCFS: Trying to locate filesystem on 62B1D698 61DBAC98
+00:000 00:000 OCFS: Filesystem DP - \EFI\BOOT\BOOTX64.EFI
+00:000 00:000 BS: Trying to load OpenCore image...
+00:000 00:000 BS: Relative path - EFI
+00:000 00:000 BS: Startup path - EFI\OpenCore.efi (0)
+00:000 00:000 BS: Fallback to absolute path - EFI\OC\OpenCore.efi
+00:000 00:000 BS: Read OpenCore image of 868352 bytes
+00:000 00:000 OCM: Loaded image at 61D47A98 handle
+00:000 00:000 OCM: Loaded image has DeviceHandle 62B1D698 FilePath 61D48318 ours DevicePath 61D48D98
+00:000 00:000 OCCPU: Failed to get FSBFrequency data using Apple Platform Info - Not Found
+00:000 00:000 OC: Starting OpenCore...
+00:000 00:000 OC: Booter path - EFI\OC\OpenCore.efi
+00:000 00:000 OCFS: Trying to locate filesystem on 62B1D698 61D48318
+00:000 00:000 OCFS: Filesystem DP - EFI\OC\OpenCore.efi
+00:000 00:000 OC: Absolute booter path - EFI\OC\OpenCore.efi
+00:000 00:000 OC: Storage root EFI\OC\OpenCore.efi
+00:000 00:000 OCST: Missing vault data, ignoring...
+00:000 00:000 OC: OcMiscEarlyInit...
+00:000 00:000 OC: Loaded configuration of 41110 bytes
+00:000 00:000 OC: Got 3 drivers
+00:000 00:000 OC: Watchdog status is 0
+00:019 00:019 OC: OpenCore DBG-108-2026-09-27 is loading in Optional mode (0/0)...
+00:027 00:007 OC: Boot timestamp - 2026.11.30 13:16:17
+00:035 00:007 OCCPU: MP services threads 24 (enabled 24) - Success
+00:042 00:007 OCCPU: MP services Pkg 1 Cores 16 Threads 2 - Success
+00:050 00:007 OCCPU: Found AMD Ryzen AI 9 HX 370 w/ Radeon 890M           
+00:058 00:007 OCCPU: Signature B20F40 Stepping 0 Model 24 Family F Type 0 ExtModel 2 ExtFamily B uCode 0 CPUID MAX (10/80000028)
+00:166 00:108 OCCPU: FID 208 DID 0 Divisor 0 MaxBR 208
+00:174 00:007 OCCPU: CPUFrequencyFromTSC  1996252034Hz  1996MHz
+00:181 00:007 OCCPU: CPUFrequency  1996252034Hz  1996MHz
+00:189 00:007 OCCPU: FSBFrequency     9597365Hz     9MHz
+00:197 00:007 OCCPU: Pkg 1 Cores 12 Threads 24
+00:204 00:007 OC: OcLoadNvramSupport...
+00:212 00:007 OCVAR: Locate emulated NVRAM protocol - Not Found
+00:220 00:007 OC: Not deleting NVRAM 4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14:DefaultBackgroundColor, matches add
+00:227 00:007 OC: Not deleting NVRAM 7C436110-AB2A-4BBB-A880-FE41995C9F82:boot-args, matches add
+00:235 00:007 OC: Not deleting NVRAM 7C436110-AB2A-4BBB-A880-FE41995C9F82:csr-active-config, matches add
+00:243 00:007 OC: Not deleting NVRAM 7C436110-AB2A-4BBB-A880-FE41995C9F82:prev-lang:kbd, matches add
+00:250 00:007 OC: Not deleting NVRAM 7C436110-AB2A-4BBB-A880-FE41995C9F82:run-efi-updater, matches add
+00:258 00:007 OCVAR: Setting NVRAM 4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14:DefaultBackgroundColor - ignored, exists
+00:265 00:007 OCVAR: Setting NVRAM 7C436110-AB2A-4BBB-A880-FE41995C9F82:boot-args - ignored, exists
+00:277 00:011 OCVAR: Setting NVRAM 7C436110-AB2A-4BBB-A880-FE41995C9F82:csr-active-config - ignored, exists
+00:285 00:007 OCVAR: Setting NVRAM 7C436110-AB2A-4BBB-A880-FE41995C9F82:prev-lang:kbd - ignored, exists
+00:292 00:007 OCVAR: Setting NVRAM 7C436110-AB2A-4BBB-A880-FE41995C9F82:run-efi-updater - ignored, exists
+00:300 00:007 OC: Current version is DBG-108-2026-09-27
+00:308 00:008 OC: OcMiscMiddleInit...
+00:316 00:007 OC: StorageHandle 62B1D698 with Disabled LauncherOption pointing to Default
+00:324 00:008 OC: OcLoadUefiSupport...
+00:332 00:007 OCAU: OcAudioInstallProtocols (0, 0)
+00:339 00:007 OCAU: 4B228577-6274-4A48-82AE-0713A1171987 protocol - Not Found
+00:347 00:007 OCAU: C32332DF-FC56-4FE1-9358-BA0D529B24CD protocol - Not Found
+00:354 00:007 OCAU: F4CB0B78-243B-11E7-A524-B8E8562CBAFA protocol - Not Found
+00:362 00:007 OCAU: 3224B169-EC34-46D2-B779-E1B1687F525F protocol - Not Found
+00:369 00:007 OCAE: Builtin installed
+00:377 00:007 OCRTC: Wake log is 0x50 0x18  32 0x10
+00:384 00:007 OC: Loading Apple Secure Boot with Disabled (level 0)
+00:393 00:008 OCII: AIFTimerBoostInit Current timer is 10000
+00:400 00:007 OC: Installing KeySupport...
+00:408 00:007 OCII: gST->ConIn 67D73080 vs found 67D73080
+00:415 00:007 AIK: Using 5 (50ms)
+00:423 00:007 OCABC: ALRBL 0 RTDFRG 1 DEVMMIO 0 NOSU 0 NOVRWR 0 NOSB 0 FBSIG 0 NOHBMAP 0 SMSLIDE 1 WRUNPROT 0 CLRTS 0
+00:430 00:007 OCABC: FEXITBS 0 PRMRG 0 CSLIDE 1 MSLIDE 0 PRSRV 0 RBMAP 1 VMAP 0 APPLOS 0 RTPERMS 1 ARBAR -1 RBIO 0
+00:438 00:007 OCABC: Firmware has 8110167 free pages (384727 in lower 4 GB)
+00:445 00:007 OCABC: Awaiting rendezvous with OpenRuntime r12
+00:453 00:007 OC: RequestBootVarRouting 1
+00:461 00:008 OCDM: Found 0x2005A/0x2005A UEFI version (376 bytes, 0 rebuilding to 376) gST 7827E018 gBS 78BEE210 gBS->CreateEventEx 78BDFE88 &gBS 5AB6D308
+00:469 00:007 OC: AVX enabled - 1
+00:478 00:008 OC: Got 3 drivers
+00:485 00:007 OC: Driver HfsPlus.efi at 0 (HfsPlus.efi) is being loaded...
+00:499 00:013 OCABC: EfiBootRt candidate - <nil>
+00:506 00:007 OCABC: IsEfiBootRt 0 (BP 1, Apple 0)
+00:513 00:007 OCB: Arch filtering 0(37892)->61D2E018(37892) caps 0 - Success
+00:522 00:009 OC: Driver HfsPlus.efi at 0 is successfully loaded!
+00:530 00:007 OC: Driver HfsPlus.efi at 0 needs connection.
+00:537 00:007 OC: Driver OpenRuntime.efi at 1 (OpenRuntime.efi) is being loaded...
+00:546 00:009 OCABC: EfiBootRt candidate - <nil>
+00:554 00:007 OCABC: IsEfiBootRt 0 (BP 1, Apple 0)
+00:561 00:007 OCB: Arch filtering 0(36864)->61D2E018(36864) caps 0 - Success
+00:571 00:009 OCABC: Got rendezvous with OpenRuntime r12
+00:578 00:007 OCABC: MAT support is 1
+00:586 00:007 OC: Driver OpenRuntime.efi at 1 is successfully loaded!
+00:593 00:007 OC: Driver ResetNvramEntry.efi at 2 (ResetNvramEntry.efi) is being loaded...
+00:603 00:009 OCABC: EfiBootRt candidate - <nil>
+00:610 00:007 OCABC: IsEfiBootRt 0 (BP 1, Apple 0)
+00:618 00:007 OCB: Arch filtering 0(57344)->61D29018(57344) caps 0 - Success
+00:627 00:009 OCCPU: Failed to get FSBFrequency data using Apple Platform Info - Not Found
+00:635 00:007 OC: Driver ResetNvramEntry.efi at 2 is successfully loaded!
+00:642 00:007 OC: Connecting drivers...
+00:689 00:047 OC: Connecting drivers done...
+00:697 00:007 OC: Found 2 pointer devices - Success
+00:705 00:007 OCJS: PartitionInfo is Success
+00:713 00:008 OCC: Installing GOP (Unsupported) on ConsoleOutHandle...
+00:720 00:007 OC: Requested resolution is 0x0@0 (max: 1, force: 0) from Max
+00:728 00:007 OCC: Requesting 0x0@0 (max: 1) resolution, curr 0, total 16
+00:735 00:007 OCC: Current FB at 0x7800000000 (0x1FA4000), format 1, res 3840x2160 scan 3840
+00:743 00:007 OCC: Mode 0 - 3840x2160:1
+00:750 00:007 OCC: Mode 1 - 800x600:1
+00:758 00:007 OCC: Mode 2 - 1024x768:1
+00:765 00:007 OCC: Mode 3 - 1280x720:1
+00:773 00:007 OCC: Mode 4 - 1280x960:1
+00:781 00:007 OCC: Mode 5 - 1280x1024:1
+00:788 00:007 OCC: Mode 6 - 1366x768:1
+00:796 00:007 OCC: Mode 7 - 1400x1050:1
+00:803 00:007 OCC: Mode 8 - 1600x1200:1
+00:811 00:007 OCC: Mode 9 - 1920x1080:1
+00:822 00:011 OCC: Mode 10 - 1920x1200:1
+00:830 00:007 OCC: Mode 11 - 1920x1440:1
+00:837 00:007 OCC: Mode 12 - 2560x1600:1
+00:845 00:007 OCC: Mode 13 - 640x480:1
+00:852 00:007 OCC: Mode 14 - 2560x1440:1
+00:859 00:007 OCC: Mode 15 - 2560x1440:1
+00:867 00:007 OCC: Current mode matches desired mode 0
+00:874 00:007 OC: Changed resolution to 0x0@0 (max: 1, force: 0) from Max - Already started
+00:882 00:007 OC: Selected UIScale 2 based on 3840x2160 resolution
+00:890 00:008 OC: Setting UIScale to 2 - Success
+00:898 00:007 OCC: Using builtin text renderer with 2 scale
+00:905 00:007 OCC: Install console control (5AB5AE38/78BD5350/0), current - Success
+00:969 00:064 OCC: Setup ASCII Output - Success
+00:977 00:007 OC: Requested console mode is 0x0 (max: 0) from 
+00:984 00:007 OC: Requested not to use audio
+00:992 00:007 OC: OcMiscLoadSystemReport...
+00:999 00:007 OC: OcLoadAcpiSupport...
+01:006 00:007 OCA: Found ACPI RSDT table 6E27D394 from RSDP 6E27E014
+01:014 00:007 OCA: Found ACPI XSDT table 6E27D728
+01:021 00:007 OCA: Found 44 ACPI tables
+01:028 00:007 OCA: Detected table FACP (50434146) (OEM 00002049204D2041) at 6E271000 of 276 bytes at index 0
+01:036 00:007 OCA: Detected DSDT at 6E268000 of 33320 bytes at index 0
+01:043 00:007 OCA: Detected table MSDM (4D44534D) (OEM 00002049204D2041) at 6E27C000 of 85 bytes at index 1
+01:051 00:007 OCA: Detected table SSDT (54445353) (OEM 656C626154646D41) at 6E273000 of 33790 bytes at index 2
+01:058 00:007 OCA: Detected table SSDT (54445353) (OEM 0054445353555043) at 6E272000 of 777 bytes at index 3
+01:065 00:007 OCA: Detected table FIDT (54444946) (OEM 00000049204D2041) at 6E267000 of 156 bytes at index 4
+01:073 00:007 OCA: Detected table MCFG (4746434D) (OEM 00000049204D2041) at 6E266000 of 60 bytes at index 5
+01:080 00:007 OCA: Detected table HPET (54455048) (OEM 00000049204D2041) at 6E265000 of 56 bytes at index 6
+01:088 00:007 OCA: Detected table UEFI (49464555) (OEM 00002049204D2041) at 6FA15000 of 72 bytes at index 7
+01:095 00:007 OCA: Detected table FPDT (54445046) (OEM 00002049204D2041) at 6E264000 of 68 bytes at index 8
+01:102 00:007 OCA: Detected table ABLT (544C4241) (OEM 0000000000000000) at 6E263000 of 706 bytes at index 9
+01:110 00:007 OCA: Detected table VFCT (54434656) (OEM 00002049204D2041) at 6E25E000 of 17540 bytes at index 10
+01:117 00:007 OCA: Detected table SSDT (54445353) (OEM 0055504320444D41) at 6E255000 of 32422 bytes at index 11
+01:125 00:007 OCA: Detected table BGRT (54524742) (OEM 00002049204D2041) at 6E25D000 of 56 bytes at index 12
+01:132 00:007 OCA: Detected table TPM2 (324D5054) (OEM 00002049204D2041) at 6E254000 of 80 bytes at index 13
+01:140 00:007 OCA: Detected table SSDT (54445353) (OEM 32474946444D5043) at 6E252000 of 5790 bytes at index 14
+01:147 00:007 OCA: Detected table SSDT (54445353) (OEM 3247494141464443) at 6E24F000 of 10918 bytes at index 15
+01:155 00:007 OCA: Detected table SSDT (54445353) (OEM 00005043414D454F) at 6E24E000 of 3723 bytes at index 16
+01:163 00:007 OCA: Detected table SSDT (54445353) (OEM 00004E4D434D5043) at 6E244000 of 39507 bytes at index 17
+01:171 00:007 OCA: Detected table WSMT (544D5357) (OEM 00002049204D2041) at 6E243000 of 40 bytes at index 18
+01:178 00:007 OCA: Detected table APIC (43495041) (OEM 00002049204D2041) at 6E242000 of 296 bytes at index 19
+01:186 00:007 OCA: Detected table SSDT (54445353) (OEM 000000005053484D) at 6E241000 of 269 bytes at index 20
+01:194 00:007 OCA: Detected table SSDT (54445353) (OEM 2020202020444F41) at 6E23F000 of 7044 bytes at index 21
+01:201 00:007 OCA: Detected table SSDT (54445353) (OEM 000000004D545244) at 6E23E000 of 81 bytes at index 22
+01:209 00:007 OCA: Detected table IVRS (53525649) (OEM 656C626154646D41) at 6E23D000 of 496 bytes at index 23
+01:217 00:007 OCA: Detected table SSDT (54445353) (OEM 43534F534D4D5043) at 6E23C000 of 2410 bytes at index 24
+01:224 00:007 OCA: Detected table SSDT (54445353) (OEM 38565043414D5043) at 6E23B000 of 3932 bytes at index 25
+01:232 00:007 OCA: Detected table SSDT (54445353) (OEM 304C4F4F544D454D) at 6E23A000 of 1280 bytes at index 26
+01:240 00:007 OCA: Detected table SSDT (54445353) (OEM 4C4E504843554F54) at 6E239000 of 1552 bytes at index 27
+01:247 00:007 OCA: Detected table SSDT (54445353) (OEM 4441504843554F54) at 6E238000 of 1553 bytes at index 28
+01:255 00:007 OCA: Detected table SSDT (54445353) (OEM 304C414D52454854) at 6E237000 of 2285 bytes at index 29
+01:263 00:007 OCA: Detected table SSDT (54445353) (OEM 5F454D505F505047) at 6E235000 of 4124 bytes at index 30
+01:270 00:007 OCA: Detected table SSDT (54445353) (OEM 5F43505047544E49) at 6E22B000 of 38699 bytes at index 31
+01:278 00:007 OCA: Detected table SSDT (54445353) (OEM 5F41505047544E49) at 6E226000 of 17928 bytes at index 32
+01:286 00:007 OCA: Detected table SSDT (54445353) (OEM 304F4950474D5043) at 6E225000 of 3396 bytes at index 33
+01:294 00:007 OCA: Detected table SSDT (54445353) (OEM 49504C534D4D5043) at 6E224000 of 141 bytes at index 34
+01:301 00:007 OCA: Detected table SSDT (54445353) (OEM 4C4D4146534D5043) at 6E223000 of 1289 bytes at index 35
+01:309 00:007 OCA: Detected table SSDT (54445353) (OEM 746473536E617757) at 6E222000 of 3321 bytes at index 36
+01:316 00:007 OCA: Detected table SSDT (54445353) (OEM 0000000052434453) at 6E221000 of 2687 bytes at index 37
+01:324 00:007 OCA: Detected table SSDT (54445353) (OEM 00000000004D4F4C) at 6E220000 of 2617 bytes at index 38
+01:332 00:007 OCA: Detected table SSDT (54445353) (OEM 000000004E414C57) at 6E21F000 of 3013 bytes at index 39
+01:339 00:007 OCA: Detected table SSDT (54445353) (OEM 00000000454D564E) at 6E21E000 of 3219 bytes at index 40
+01:347 00:007 OCA: Detected table SSDT (54445353) (OEM 74647353734D7047) at 6E21D000 of 2742 bytes at index 41
+01:355 00:007 OCA: Detected table SSDT (54445353) (OEM 0000000039505047) at 6E21C000 of 87 bytes at index 42
+01:367 00:011 OCA: Detected table SSDT (54445353) (OEM 0000000050455055) at 6E21A000 of 6350 bytes at index 43
+01:374 00:007 OCA: FACS signature is 0 (0)
+01:382 00:007 OCA: Allocated new table SSDT at 6FA13000
+01:389 00:007 OCA: Inserted table SSDT (54445353) (OEM 0000584253554345) of 302 bytes into ACPI at index 44
+01:397 00:007 OCA: Allocated new table SSDT at 6FA12000
+01:404 00:007 OCA: Inserted table SSDT (54445353) (OEM 0000000052555043) of 371 bytes into ACPI at index 45
+01:412 00:007 OCA: Exposing XSDT table table FACP (50434146) (OEM 00002049204D2041) at 6E271000 of 276 bytes at index 0
+01:419 00:007 OCA: Exposing XSDT table table MSDM (4D44534D) (OEM 00002049204D2041) at 6E27C000 of 85 bytes at index 1
+01:427 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 656C626154646D41) at 6E273000 of 33790 bytes at index 2
+01:434 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 0054445353555043) at 6E272000 of 777 bytes at index 3
+01:441 00:007 OCA: Exposing XSDT table table FIDT (54444946) (OEM 00000049204D2041) at 6E267000 of 156 bytes at index 4
+01:449 00:007 OCA: Exposing XSDT table table MCFG (4746434D) (OEM 00000049204D2041) at 6E266000 of 60 bytes at index 5
+01:457 00:007 OCA: Exposing XSDT table table HPET (54455048) (OEM 00000049204D2041) at 6E265000 of 56 bytes at index 6
+01:464 00:007 OCA: Exposing XSDT table table UEFI (49464555) (OEM 00002049204D2041) at 6FA15000 of 72 bytes at index 7
+01:471 00:007 OCA: Exposing XSDT table table FPDT (54445046) (OEM 00002049204D2041) at 6E264000 of 68 bytes at index 8
+01:479 00:007 OCA: Exposing XSDT table table ABLT (544C4241) (OEM 0000000000000000) at 6E263000 of 706 bytes at index 9
+01:486 00:007 OCA: Exposing XSDT table table VFCT (54434656) (OEM 00002049204D2041) at 6E25E000 of 17540 bytes at index 10
+01:494 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 0055504320444D41) at 6E255000 of 32422 bytes at index 11
+01:501 00:007 OCA: Exposing XSDT table table BGRT (54524742) (OEM 00002049204D2041) at 6E25D000 of 56 bytes at index 12
+01:509 00:007 OCA: Exposing XSDT table table TPM2 (324D5054) (OEM 00002049204D2041) at 6E254000 of 80 bytes at index 13
+01:516 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 32474946444D5043) at 6E252000 of 5790 bytes at index 14
+01:524 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 3247494141464443) at 6E24F000 of 10918 bytes at index 15
+01:531 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 00005043414D454F) at 6E24E000 of 3723 bytes at index 16
+01:539 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 00004E4D434D5043) at 6E244000 of 39507 bytes at index 17
+01:546 00:007 OCA: Exposing XSDT table table WSMT (544D5357) (OEM 00002049204D2041) at 6E243000 of 40 bytes at index 18
+01:554 00:007 OCA: Exposing XSDT table table APIC (43495041) (OEM 00002049204D2041) at 6E242000 of 296 bytes at index 19
+01:561 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 000000005053484D) at 6E241000 of 269 bytes at index 20
+01:569 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 2020202020444F41) at 6E23F000 of 7044 bytes at index 21
+01:580 00:011 OCA: Exposing XSDT table table SSDT (54445353) (OEM 000000004D545244) at 6E23E000 of 81 bytes at index 22
+01:588 00:007 OCA: Exposing XSDT table table IVRS (53525649) (OEM 656C626154646D41) at 6E23D000 of 496 bytes at index 23
+01:595 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 43534F534D4D5043) at 6E23C000 of 2410 bytes at index 24
+01:603 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 38565043414D5043) at 6E23B000 of 3932 bytes at index 25
+01:610 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 304C4F4F544D454D) at 6E23A000 of 1280 bytes at index 26
+01:617 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 4C4E504843554F54) at 6E239000 of 1552 bytes at index 27
+01:625 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 4441504843554F54) at 6E238000 of 1553 bytes at index 28
+01:632 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 304C414D52454854) at 6E237000 of 2285 bytes at index 29
+01:640 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 5F454D505F505047) at 6E235000 of 4124 bytes at index 30
+01:647 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 5F43505047544E49) at 6E22B000 of 38699 bytes at index 31
+01:655 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 5F41505047544E49) at 6E226000 of 17928 bytes at index 32
+01:662 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 304F4950474D5043) at 6E225000 of 3396 bytes at index 33
+01:670 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 49504C534D4D5043) at 6E224000 of 141 bytes at index 34
+01:678 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 4C4D4146534D5043) at 6E223000 of 1289 bytes at index 35
+01:685 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 746473536E617757) at 6E222000 of 3321 bytes at index 36
+01:693 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 0000000052434453) at 6E221000 of 2687 bytes at index 37
+01:700 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 00000000004D4F4C) at 6E220000 of 2617 bytes at index 38
+01:708 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 000000004E414C57) at 6E21F000 of 3013 bytes at index 39
+01:716 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 00000000454D564E) at 6E21E000 of 3219 bytes at index 40
+01:723 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 74647353734D7047) at 6E21D000 of 2742 bytes at index 41
+01:731 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 0000000039505047) at 6E21C000 of 87 bytes at index 42
+01:738 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 0000000050455055) at 6E21A000 of 6350 bytes at index 43
+01:746 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 0000584253554345) at 6FA13000 of 302 bytes at index 44
+01:753 00:007 OCA: Exposing XSDT table table SSDT (54445353) (OEM 0000000052555043) at 6FA12000 of 371 bytes at index 45
+01:761 00:007 OCA: Exposing RSDT table table FACP (50434146) (OEM 00002049204D2041) at 6E271000 of 276 bytes at index 0
+01:769 00:007 OCA: Exposing RSDT table table MSDM (4D44534D) (OEM 00002049204D2041) at 6E27C000 of 85 bytes at index 1
+01:776 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 656C626154646D41) at 6E273000 of 33790 bytes at index 2
+01:784 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 0054445353555043) at 6E272000 of 777 bytes at index 3
+01:791 00:007 OCA: Exposing RSDT table table FIDT (54444946) (OEM 00000049204D2041) at 6E267000 of 156 bytes at index 4
+01:799 00:007 OCA: Exposing RSDT table table MCFG (4746434D) (OEM 00000049204D2041) at 6E266000 of 60 bytes at index 5
+01:806 00:007 OCA: Exposing RSDT table table HPET (54455048) (OEM 00000049204D2041) at 6E265000 of 56 bytes at index 6
+01:814 00:007 OCA: Exposing RSDT table table UEFI (49464555) (OEM 00002049204D2041) at 6FA15000 of 72 bytes at index 7
+01:821 00:007 OCA: Exposing RSDT table table FPDT (54445046) (OEM 00002049204D2041) at 6E264000 of 68 bytes at index 8
+01:829 00:007 OCA: Exposing RSDT table table ABLT (544C4241) (OEM 0000000000000000) at 6E263000 of 706 bytes at index 9
+01:836 00:007 OCA: Exposing RSDT table table VFCT (54434656) (OEM 00002049204D2041) at 6E25E000 of 17540 bytes at index 10
+01:844 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 0055504320444D41) at 6E255000 of 32422 bytes at index 11
+01:856 00:011 OCA: Exposing RSDT table table BGRT (54524742) (OEM 00002049204D2041) at 6E25D000 of 56 bytes at index 12
+01:863 00:007 OCA: Exposing RSDT table table TPM2 (324D5054) (OEM 00002049204D2041) at 6E254000 of 80 bytes at index 13
+01:871 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 32474946444D5043) at 6E252000 of 5790 bytes at index 14
+01:878 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 3247494141464443) at 6E24F000 of 10918 bytes at index 15
+01:885 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 00005043414D454F) at 6E24E000 of 3723 bytes at index 16
+01:893 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 00004E4D434D5043) at 6E244000 of 39507 bytes at index 17
+01:900 00:007 OCA: Exposing RSDT table table WSMT (544D5357) (OEM 00002049204D2041) at 6E243000 of 40 bytes at index 18
+01:908 00:007 OCA: Exposing RSDT table table APIC (43495041) (OEM 00002049204D2041) at 6E242000 of 296 bytes at index 19
+01:915 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 000000005053484D) at 6E241000 of 269 bytes at index 20
+01:922 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 2020202020444F41) at 6E23F000 of 7044 bytes at index 21
+01:930 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 000000004D545244) at 6E23E000 of 81 bytes at index 22
+01:937 00:007 OCA: Exposing RSDT table table IVRS (53525649) (OEM 656C626154646D41) at 6E23D000 of 496 bytes at index 23
+01:944 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 43534F534D4D5043) at 6E23C000 of 2410 bytes at index 24
+01:952 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 38565043414D5043) at 6E23B000 of 3932 bytes at index 25
+01:959 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 304C4F4F544D454D) at 6E23A000 of 1280 bytes at index 26
+01:967 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 4C4E504843554F54) at 6E239000 of 1552 bytes at index 27
+01:974 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 4441504843554F54) at 6E238000 of 1553 bytes at index 28
+01:981 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 304C414D52454854) at 6E237000 of 2285 bytes at index 29
+01:989 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 5F454D505F505047) at 6E235000 of 4124 bytes at index 30
+01:996 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 5F43505047544E49) at 6E22B000 of 38699 bytes at index 31
+02:003 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 5F41505047544E49) at 6E226000 of 17928 bytes at index 32
+02:011 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 304F4950474D5043) at 6E225000 of 3396 bytes at index 33
+02:018 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 49504C534D4D5043) at 6E224000 of 141 bytes at index 34
+02:026 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 4C4D4146534D5043) at 6E223000 of 1289 bytes at index 35
+02:033 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 746473536E617757) at 6E222000 of 3321 bytes at index 36
+02:040 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 0000000052434453) at 6E221000 of 2687 bytes at index 37
+02:048 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 00000000004D4F4C) at 6E220000 of 2617 bytes at index 38
+02:055 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 000000004E414C57) at 6E21F000 of 3013 bytes at index 39
+02:062 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 00000000454D564E) at 6E21E000 of 3219 bytes at index 40
+02:070 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 74647353734D7047) at 6E21D000 of 2742 bytes at index 41
+02:077 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 0000000039505047) at 6E21C000 of 87 bytes at index 42
+02:085 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 0000000050455055) at 6E21A000 of 6350 bytes at index 43
+02:092 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 0000584253554345) at 6FA13000 of 302 bytes at index 44
+02:099 00:007 OCA: Exposing RSDT table table SSDT (54445353) (OEM 0000000052555043) at 6FA12000 of 371 bytes at index 45
+02:107 00:007 OC: OcLoadPlatformSupport...
+02:115 00:007 OCSMB: Found DMI Anchor 78053000 v3.7 Table Address 78050000 Length 09A2
+02:122 00:007 OCSMB: Found DMI Anchor 78052000 v3.7 Table Address 78050000 Length 09A2
+02:130 00:007 OCSMB: Current SMBIOS SER9 (SER9 made by AZW)
+02:138 00:007 OC: PlatformInfo auto 1 OEM SN 0 OEM UUID 0 OEM MLB 0 OEM ROM 0 - Success
+02:145 00:007 OC: New SMBIOS: Acidanthera model MacPro7,1
+02:153 00:007 OCSMB: Post-override BIOS vendor Acidanthera 0
+02:161 00:007 OCSMB: Number of CPU cache entries is 3
+02:168 00:007 OCSMB: Number of CPU cache entries is 3
+02:176 00:007 OCSMB: Number of CPU cache entries is 3
+02:184 00:007 OCSMB: CPU1 display frequency is 2000MHz
+02:192 00:007 OCSMB: Applying 1997 (1) prev 78053000 (2466/31), 78052000 (2466/24)
+02:199 00:007 OCSMB: Patched 6E15E000 v3.2 Table Address 6E15F000 Length 07CD 1A CF
+02:207 00:007 OCDH: Setting DataHub 64517CC8-6561-4051-B03C-5964B60F4C7A:name (9) - Success
+02:215 00:007 OCDH: Setting DataHub 64517CC8-6561-4051-B03C-5964B60F4C7A:Model (20) - Success
+02:222 00:007 OCDH: Setting DataHub 64517CC8-6561-4051-B03C-5964B60F4C7A:SystemSerialNumber (26) - Success
+02:230 00:007 OCDH: Setting DataHub 64517CC8-6561-4051-B03C-5964B60F4C7A:system-id (16) - Success
+02:238 00:007 OCDH: Setting DataHub 64517CC8-6561-4051-B03C-5964B60F4C7A:board-id (21) - Success
+02:245 00:007 OCDH: Setting DataHub 64517CC8-6561-4051-B03C-5964B60F4C7A:board-rev (1) - Success
+02:253 00:007 OCDH: Setting DataHub 64517CC8-6561-4051-B03C-5964B60F4C7A:StartupPowerEvents (8) - Success
+02:261 00:007 OCDH: Setting DataHub 64517CC8-6561-4051-B03C-5964B60F4C7A:InitialTSC (8) - Success
+02:268 00:007 OCDH: Setting DataHub 64517CC8-6561-4051-B03C-5964B60F4C7A:FSBFrequency (8) - Success
+02:276 00:007 OCDH: Setting DataHub 64517CC8-6561-4051-B03C-5964B60F4C7A:DevicePathsSupported (4) - Success
+02:284 00:007 OCDH: Setting DataHub 64517CC8-6561-4051-B03C-5964B60F4C7A:RPlt (8) - Success
+02:292 00:008 OC: Setting HW_BID Mac-27AD2F918AE68F61 - Success
+02:301 00:008 OC: Setting HW_ROM <MAC> - Success
+02:309 00:008 OC: Setting ROM <MAC> - Success
+02:318 00:008 OC: Setting HW_MLB <MLB> - Success
+02:326 00:008 OC: Setting MLB <MLB> - Success
+02:334 00:008 OC: Setting HW_SSN <SERIAL> - Success
+02:348 00:013 OC: Setting SSN <SERIAL> - Success
+02:356 00:008 OC: Setting system-id C77091FF-19F7-BB45-AF1F-10659F3D823A - Success
+02:364 00:008 OC: Setting FirmwareFeatures FDAFF066 - Success
+02:373 00:008 OC: Setting ExtendedFirmwareFeatures 00000008FDAFF066 - Success
+02:381 00:008 OC: Setting FirmwareFeaturesMask FFFFFF7F - Success
+02:389 00:008 OC: Setting ExtendedFirmwareFeaturesMask 00000008FFFFFF7F - Success
+02:397 00:007 OC: OcLoadDevPropsSupport...
+02:404 00:007 OC: Setting devprop PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x6):layout-id - Success
+02:411 00:007 OC: OcMiscLateInit...
+02:419 00:007 OC: Translated HibernateMode None to 0
+02:427 00:007 OC: Hibernation activation - Invalid Parameter, hibernation wake - no
+02:434 00:007 OC: Panic log does not exist
+02:441 00:007 OC: OcLoadKernelSupport...
+02:449 00:007 OC: All green, starting boot management...
+02:456 00:007 OC: Ready for takeoff in 0 us
+02:464 00:007 OCB: Adding fs 62B1D698 (E:1|L:1|P:Success) - PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)
+02:471 00:007 OCB: Adding fs 62A9FB98 (E:0|L:0|P:Success) - PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,B7-48-18-4E-01-75-A0-00)/HD(1,GPT,CC0BD799-8A7C-4B4B-944E-D7079CC47F4F,0x800,0x12C000)
+02:479 00:007 OCB: Found 2 potentially bootable filesystems
+02:486 00:007 OCB: BootOrder/BootNext are not present or unsupported 0 0
+02:494 00:007 OCB: Adding fs 2007C5F5 for 1 custom entries and BEP (aux hidden)
+02:501 00:007 OCB: Processing blessed list
+02:510 00:009 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)
+02:518 00:007 OCBP: Blessed file is missing
+02:525 00:007 OCBP: Blessed folder is missing
+02:533 00:007 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
+02:540 00:007 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi is missing - Not Found
+02:547 00:007 OCBP: Predefined <nil> \EFI\BOOT\BOOTX64.EFI was found
+02:555 00:007 OCB: Adding entry type (T:1|F:0|G:1) - PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)/\EFI\BOOT\BOOTX64.EFI
+02:567 00:011 OCB: Get visibility for boot entry - Success
+02:574 00:007 OCB: Discarding disabled entry by visibility
+02:582 00:007 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,B7-48-18-4E-01-75-A0-00)/HD(1,GPT,CC0BD799-8A7C-4B4B-944E-D7079CC47F4F,0x800,0x12C000)
+02:589 00:007 OCBP: Blessed file is missing
+02:596 00:007 OCBP: Blessed folder is missing
+02:604 00:007 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
+02:611 00:007 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi is missing - Not Found
+02:619 00:007 OCBP: Predefined <nil> \EFI\BOOT\BOOTX64.EFI was found
+02:627 00:007 OCB: Adding entry type (T:1|F:0|G:1) - PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,B7-48-18-4E-01-75-A0-00)/HD(1,GPT,CC0BD799-8A7C-4B4B-944E-D7079CC47F4F,0x800,0x12C000)/\EFI\BOOT\BOOTX64.EFI
+02:635 00:008 OCB: Get visibility for boot entry <null string> - Not Found
+02:643 00:008 OCB: Trying to detect Microsoft BCD
+02:651 00:007 OCB: Registering entry NO NAME [Auto] (T:1|F:0|G:1|E:0|B:0) - PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,B7-48-18-4E-01-75-A0-00)/HD(1,GPT,CC0BD799-8A7C-4B4B-944E-D7079CC47F4F,0x800,0x12C000)/\EFI\BOOT\BOOTX64.EFI
+02:658 00:007 OCB: Not adding hidden auxiliary entry UEFI Shell (tool|B:0) -> OpenShell.efi
+02:666 00:007 BEP: Reset NVRAM entry, preserve boot 0, apple 0
+02:673 00:007 OCB: Not adding hidden auxiliary entry Reset NVRAM (os|B:1) -> <null string>
+02:681 00:007 OCB: Showing menu... (polling hotkeys)
+02:689 00:008 OCHK: InitHotKeys
+02:697 00:007 OCKM: Allocated key repeat context 61D20F18 61D20D98 61D20898
+02:704 00:007 OCAE: Set screen resolution to 3840x2160 - Success
+02:712 00:007 OCTY: Registered handler
+02:823 00:111 OCHK: FreeHotKeys
+02:830 00:007 OCTY: Unregistered handler
+02:838 00:007 OCKM: Freeing key repeat context 61D20F18 61D20D98 61D20898
+02:846 00:007 OCB: Adding fs 62B1D698 (E:1|L:1|P:Success) - PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)
+02:853 00:007 OCB: Adding fs 62A9FB98 (E:0|L:0|P:Success) - PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,B7-48-18-4E-01-75-A0-00)/HD(1,GPT,CC0BD799-8A7C-4B4B-944E-D7079CC47F4F,0x800,0x12C000)
+02:861 00:007 OCB: Found 2 potentially bootable filesystems
+02:868 00:007 OCB: BootOrder/BootNext are not present or unsupported 0 0
+02:876 00:007 OCB: Adding fs 2007C5F5 for 1 custom entries and BEP (aux shown)
+02:883 00:007 OCB: Processing blessed list
+02:891 00:007 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)
+02:898 00:007 OCBP: Blessed file is missing
+02:906 00:007 OCBP: Blessed folder is missing
+02:913 00:007 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
+02:921 00:007 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi is missing - Not Found
+02:928 00:007 OCBP: Predefined <nil> \EFI\BOOT\BOOTX64.EFI was found
+02:936 00:007 OCB: Adding entry type (T:1|F:0|G:1) - PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)/\EFI\BOOT\BOOTX64.EFI
+02:948 00:011 OCB: Get visibility for boot entry - Success
+02:955 00:007 OCB: Discarding disabled entry by visibility
+02:962 00:007 OCBP: APFS recovery volume handle missing - \EFI\BOOT\
+02:970 00:007 OCB: APFS recovery is not present - Not Found
+02:977 00:007 OCB: Got recovery dp PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)/\com.apple.recovery.boot\
+02:985 00:007 OCB: Adding entry type (T:4|F:1|G:0) - PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)/\com.apple.recovery.boot\
+02:994 00:009 OCB: Get visibility for boot entry <null string> - Not Found
+03:001 00:007 OCB: Registering entry OPENCORE [AppleRecv:Apple] (T:4|F:1|G:0|E:1|B:0) - PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)/\com.apple.recovery.boot\
+03:008 00:007 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,B7-48-18-4E-01-75-A0-00)/HD(1,GPT,CC0BD799-8A7C-4B4B-944E-D7079CC47F4F,0x800,0x12C000)
+03:016 00:007 OCBP: Blessed file is missing
+03:023 00:007 OCBP: Blessed folder is missing
+03:031 00:007 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
+03:038 00:007 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi is missing - Not Found
+03:045 00:007 OCBP: Predefined <nil> \EFI\BOOT\BOOTX64.EFI was found
+03:053 00:007 OCB: Adding entry type (T:1|F:0|G:1) - PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,B7-48-18-4E-01-75-A0-00)/HD(1,GPT,CC0BD799-8A7C-4B4B-944E-D7079CC47F4F,0x800,0x12C000)/\EFI\BOOT\BOOTX64.EFI
+03:061 00:008 OCB: Get visibility for boot entry <null string> - Not Found
+03:069 00:007 OCB: Trying to detect Microsoft BCD
+03:077 00:007 OCB: Registering entry NO NAME [Auto] (T:1|F:0|G:1|E:0|B:0) - PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,B7-48-18-4E-01-75-A0-00)/HD(1,GPT,CC0BD799-8A7C-4B4B-944E-D7079CC47F4F,0x800,0x12C000)/\EFI\BOOT\BOOTX64.EFI
+03:084 00:007 OCBP: APFS recovery volume handle missing - \EFI\BOOT\
+03:091 00:007 OCB: APFS recovery is not present - Not Found
+03:099 00:007 OCB: Adding custom entry UEFI Shell (tool|B:0) -> OpenShell.efi
+03:106 00:007 OCB: Registering entry UEFI Shell [OpenShell:UEFIShell:Shell] (T:128|F:0|G:0|E:0|B:0) - <nil>
+03:114 00:007 BEP: Reset NVRAM entry, preserve boot 0, apple 0
+03:121 00:007 OCB: Adding custom entry Reset NVRAM (action|B:1) -> <null string>
+03:128 00:007 OCB: Registering entry Reset NVRAM [ResetNVRAM:NVRAMTool] (T:256|F:0|G:0|E:0|B:1) - <nil>
+03:136 00:007 OCB: Showing menu... (polling hotkeys)
+03:144 00:008 OCHK: InitHotKeys
+03:151 00:007 OCKM: Allocated key repeat context 61D10598 61D0A018 61D0AF18
+03:159 00:007 OCAE: Set screen resolution to 3840x2160 - Success
+03:166 00:007 OCTY: Registered handler
+46:515 43:348 OCHK: FreeHotKeys
+46:522 00:007 OCTY: Unregistered handler
+46:530 00:007 OCKM: Freeing key repeat context 61D10598 61D0A018 61D0AF18
+46:537 00:007 OCB: Should boot from 1. OPENCORE (T:4|F:1|G:0|E:1|DEF:0)
+46:545 00:007 OCB: Saved mode 0/0/0 - Success
+46:566 00:021 OCRAM: Extent allocation of 888615275 bytes (A) gave 100000000
+61:332 14:766 OCRAM: SHA-256 Digest is: C9FFF24B410AE134C6BE17EBD4194E0AD3D73BB839A65F8D94C93A20FE97CD1E
+61:340 00:008 OCB: Found chunklist BaseSystem.chunklist for DMG BaseSystem.dmg[10]
+64:951 03:610 OCDI: Built DMG DP: VenHw(957932CC-7E8E-433B-8F41-D391EA3C10F8,00000000)/MemoryMapped(0xA,0x100000000,0x100001000)/DMG_0000000034F7316B.dmg/VenMsg(004B07E8-0B9C-427E-B0D4-A466E6E57A62,6B31F73400000000)
+64:965 00:013 OCJS: Matched device path
+64:972 00:007 OCJS: Matched device path
+64:984 00:011 OCBP: BlessedFileHEX (1/4 256) - 01 04 18 00 CC 32 79 95 8E 7E 3B 43 8F 41 D3 91 EA 3C 10 F8 00 00 00 00 01 03 18 00 0A 00 00 00 00 00 00 00 01 00 00 00 00 10 00 00 01 00 00 00 04 04 36 00 44 00 4D 00 47 00 5F 00 30 00 30 00
+64:991 00:007 OCBP: BlessedFileHEX (2/4 256) - 30 00 30 00 30 00 30 00 30 00 30 00 33 00 34 00 46 00 37 00 33 00 31 00 36 00 42 00 2E 00 64 00 6D 00 67 00 00 00 03 0A 1C 00 E8 07 4B 00 9C 0B 7E 42 B0 D4 A4 66 E6 E5 7A 62 6B 31 F7 34 00 00
+64:999 00:007 OCBP: BlessedFileHEX (3/4 256) - 00 00 04 01 2A 00 01 00 00 00 28 40 06 00 00 00 00 00 18 BE 55 00 00 00 00 00 9D 7D E4 01 1A 8F 8F 45 9C 44 08 7F 38 B2 8F 68 02 02 04 04 50 00 5C 00 53 00 79 00 73 00 74 00 65 00 6D 00 5C 00
+65:006 00:007 OCBP: BlessedFileHEX (4/4 256) - 4C 00 69 00 62 00 72 00 61 00 72 00 79 00 5C 00 43 00 6F 00 72 00 65 00 53 00 65 00 72 00 76 00 69 00 63 00 65 00 73 00 5C 00 62 00 6F 00 6F 00 74 00 2E 00 65 00 66 00 69 00 00 00 7F FF 04 00
+65:014 00:007 OCBP: BlessedFileDP - VenHw(957932CC-7E8E-433B-8F41-D391EA3C10F8,00000000)/MemoryMapped(0xA,0x100000000,0x100001000)/DMG_0000000034F7316B.dmg/VenMsg(004B07E8-0B9C-427E-B0D4-A466E6E57A62,6B31F73400000000)/HD(1,GPT,01E47D9D-8F1A-458F-9C44-087F38B28F68,0x64028,0x55BE18)/\System\Library\CoreServices\boot.efi
+65:022 00:007 OCBP: Blessed file is valid
+65:029 00:007 OCSB: Disabling secure boot for Apple images
+65:037 00:007 OCB: Perform boot OPENCORE to dp VenHw(957932CC-7E8E-433B-8F41-D391EA3C10F8,00000000)/MemoryMapped(0xA,0x100000000,0x100001000)/DMG_0000000034F7316B.dmg/VenMsg(004B07E8-0B9C-427E-B0D4-A466E6E57A62,6B31F73400000000)/HD(1,GPT,01E47D9D-8F1A-458F-9C44-087F38B28F68,0x64028,0x55BE18)/\System\Library\CoreServices\boot.efi (0/0)
+65:045 00:007 OCABC: EfiBootRt candidate - VenHw(957932CC-7E8E-433B-8F41-D391EA3C10F8,00000000)/MemoryMapped(0xA,0x100000000,0x100001000)/DMG_0000000034F7316B.dmg/VenMsg(004B07E8-0B9C-427E-B0D4-A466E6E57A62,6B31F73400000000)/HD(1,GPT,01E47D9D-8F1A-458F-9C44-087F38B28F68,0x64028,0x55BE18)/\System\Library\CoreServices\boot.efi
+65:052 00:007 OCABC: IsEfiBootRt 0 (BP 1, Apple 0)
+65:066 00:013 OCSB: Direct booting for DMG image
+65:074 00:007 OCB: Arch filtering 61A82018(723512)->61A82018(723512) caps 0 - Success
+65:082 00:007 OCB: Matching <>/0[0] args on type 4
+65:089 00:007 OCABC: VMware Mac installed on 61D01918 - Success
+65:097 00:007 OCABC: Patching safe mode sur-2 at off 5FBA
+65:105 00:007 OCABC: Only 70/256 slide values are usable!
+65:112 00:007 OCABC: Valid slides - 81-150
+65:120 00:007 AAPL: #[EB.H.IS|!] Err(0xE) <- RT.GV boot-signature 7C436110-AB2A-4BBB-A880-FE41995C9F82
+65:128 00:007 AAPL: #[EB.H.IS|!] Err(0xE) <- RT.GV boot-image-key 7C436110-AB2A-4BBB-A880-FE41995C9F82
+65:135 00:007 AAPL: #[EB|H:IS] 0
+65:143 00:007 AAPL: #[EB|LOG:INIT] 2026-11-30T13:17:22
+65:150 00:007 AAPL: #[EB|VERSION] <"bootbase.efi 583~2210 (Official), built 2025-07-11T20:12:27-0700">
+65:158 00:007 AAPL: #[EB|BUILD] <"BUILD-INFO[401]:{"DisplayName":"bootbase.efi","DisplayVersion":"583~2210","RecordUuid":"5261D79C-94A9-46C9-A7AE-7517DCFE75C2","BuildTime":"2025-07-11T20:12:27-0700","ProjectName":"efiboot","ProductName":"bootbase.efi","SourceVersion":"583","BuildVersion":"2210","BuildConfiguration":"Release","BuildType":"Official","Compiler":"clang-1700.0.13.5","SdkVersion":"15.6","SdkBuild":"24G78","TargetArchitectures":"x86_64"}">
+65:170 00:011 AAPL: #[EB.CFG.DEV|!] Err(0xE) <- RT.GV booter-strict-xmlparser 7C436110-AB2A-4BBB-A880-FE41995C9F82
+65:177 00:007 AAPL: #[EB|CFG:DEV] r5 0x0 0x0
+65:185 00:007 AAPL: #[EB|H:IS] 0
+65:192 00:007 AAPL: #[EB|WL:MODE] 0
+65:200 00:007 AAPL: #[EB|CFG:ARG] boot-save-log 0x0000000000000002 (0x0000000000000002 < 0xFFFFFFFFFFFFFFFF) default
+65:207 00:007 AAPL: #[EB|CFG:ARG] wake-save-log 0x0000000000000002 (0x0000000000000002 < 0x0000000000000002) default
+65:215 00:007 AAPL: #[EB|CFG:ARG] console       0x0000000000000001 (0x0000000000000001 < 0x0000000000000001) default
+65:222 00:007 AAPL: #[EB|CFG:ARG] serial        0x0000000000000001 (0x0000000000000001 < 0x0000000000000000) default
+65:229 00:007 AAPL: #[EB|CFG:ARG] preoslog      0x0000000000000001 (0x0000000000000001 < 0xFFFFFFFFFFFFFFFF) default
+65:237 00:007 AAPL: #[EB|CFG:ARG] timestamps    0x0000000000000000 (0x0000000000000000 < 0xFFFFFFFFFFFFFFFF) default
+65:244 00:007 AAPL: #[EB|CFG:ARG] log-level     0x0000000000000001 (0x0000000000000001 & 0x0000000000000021) default
+65:252 00:007 AAPL: #[EB|CFG:ARG] breakpoint    0x0000000000000000 (0x0000000000000000 & 0x0000000000000000) default
+65:259 00:007 AAPL: #[EB|CFG:ARG] kc-read-size  0x0000000000100000 (0x0000000000100000 < 0xFFFFFFFFFFFFFFFF) default
+65:267 00:007 AAPL: #[EB|CFG:ARG] force-error   0x0000000000000000 (0x0000000000000000 & 0x0000000000000000) default
+65:274 00:007 AAPL: #[EB|H:IS] 0
+65:282 00:007 AAPL: #[EB|WL] 0 0 0x01 0x01   0 0x00
+65:289 00:007 AAPL: #[EB|BRD:NV] Mac-27AD2F918AE68F61
+65:297 00:007 OCOS: OS set: <null> macOS 11.0
+65:304 00:007 OCOS: OS set: Apple Inc. macOS 11.0
+65:312 00:007 AAPL: #[EB|B:VAw]
+65:319 00:007 AAPL: #[EB|B:IAw]
+65:326 00:007 AAPL: #[EB|WL] 0 0 0x01 0x01   2 0x00
+65:334 00:007 AAPL: #[EB.BST.IDT|+]
+65:342 00:008 AAPL: #[EB.BST.IDT|-]
+65:349 00:007 AAPL: #[EB|WL] 0 0 0x01 0x01   3 0x00
+65:357 00:007 AAPL: #[EB|WL] 0 0 0x01 0x01   4 0x00
+65:364 00:007 AAPL: #[EB|BRD:NV] Mac-27AD2F918AE68F61
+65:372 00:007 AAPL: #[EB|WL] 0 0 0x01 0x01   5 0x00
+65:383 00:011 AAPL: #[EB.H.CHK|BM] 0x0000000000000000
+65:391 00:007 AAPL: #[EB.H.LV|!] Err(0xE) <- RT.GV boot-signature 7C436110-AB2A-4BBB-A880-FE41995C9F82
+65:398 00:007 AAPL: #[EB|WL] 0 0 0x01 0x01  23 0x0E
+65:405 00:007 AAPL: #[EB.H.LV|!] Err(0xE) <- RT.GV boot-image-key 7C436110-AB2A-4BBB-A880-FE41995C9F82
+65:413 00:007 AAPL: #[EB|WL] 0 0 0x01 0x01  24 0x0E
+65:420 00:007 AAPL: #[EB.H.LV|!] Err(0xE) <- RT.GV boot-image 7C436110-AB2A-4BBB-A880-FE41995C9F82
+65:428 00:007 AAPL: #[EB.H.LV|!] Err(0xE) <- RT.SV- boot-signature 7C436110-AB2A-4BBB-A880-FE41995C9F82
+65:435 00:007 AAPL: #[EB.H.LV|!] Err(0xE) <- RT.SV- boot-image-key 7C436110-AB2A-4BBB-A880-FE41995C9F82
+65:443 00:007 AAPL: #[EB.H.LV|!] Err(0xE) <- RT.SV- boot-image 7C436110-AB2A-4BBB-A880-FE41995C9F82
+65:450 00:007 AAPL: #[EB|H:NOT]
+65:458 00:007 AAPL: #[EB|SB:P] 0x0
+65:477 00:019 AAPL: #[EB|LIMG:DP] VenMedia(957932CC-7E8E-433B-8F41-D391EA3C10F8)/MemMap(10:100000000-100001000)/DMG_0000000034F7316B.dmg/VenMedia(004B07E8-0B9C-427E-B0D4-A466E6E57A62)/HD(Part1,Sig01E47D9D-8F1A-458F-9C44-087F38B28F68)
+65:484 00:007 AAPL: #[EB|LIMG:FP] \System\Library\CoreServices\boot.efi
+65:492 00:007 AAPL: #[EB|LIMG:OPT] 
+65:500 00:007 AAPL: #[EB.B.OBV|BM:+DMG]
+65:507 00:007 AAPL: #[EB.B.OBV|BM:+ROS]
+65:515 00:007 AAPL: #[EB|RPS] 0 0 0
+65:522 00:007 AAPL: #[EB.OPT.LXF|F] <"\\System\\Library\\CoreServices\\com.apple.Boot.plist">
+65:530 00:007 AAPL: #[EB.LD.LF|IN] 0 1 <"\\System\\Library\\CoreServices\\com.apple.Boot.plist"> <"0">
+65:538 00:007 AAPL: #[EB.LD.OFS|OPEN!] Err(0xE) <"\\System\\Library\\CoreServices\\com.apple.Boot.plist">
+65:545 00:007 AAPL: #[EB.OPT.LXF|LF!] Err(0xE)
+65:553 00:007 AAPL: #[EB.OPT.LXF|F] <"Library\\Preferences\\SystemConfiguration\\com.apple.Boot.plist">
+65:560 00:007 AAPL: #[EB.LD.LF|IN] 0 1 <"Library\\Preferences\\SystemConfiguration\\com.apple.Boot.plist"> <"0">
+65:573 00:013 AAPL: #[EB|KF] <"">
+65:581 00:007 AAPL: #[EB|MBA:CL] <"">
+65:588 00:007 AAPL: #[EB|MBA:NV] <"keepsyms=1 debug=0x100 -v slide=144">
+65:596 00:007 AAPL: #[EB|MBA:KF] <"">
+65:603 00:007 AAPL: #[EB|MBA:OUT] <"keepsyms=1 debug=0x100 -v slide=144">
+65:611 00:007 AAPL: #[EB|LOG:VERBOSE] 2026-11-30T13:17:23
+65:618 00:007 AAPL: #[EB.CSR.S|VAR] 0x00000040
+65:626 00:007 AAPL: #[EB|OPT:BM] 0x821082
+65:633 00:007 AAPL: #[EB.OPT.LXF|F] <"\\System\\Library\\CoreServices\\PlatformSupport.plist">
+65:641 00:007 AAPL: #[EB.LD.LF|IN] 0 1 <"\\System\\Library\\CoreServices\\PlatformSupport.plist"> <"0">
+65:653 00:012 AAPL: #[EB.B.MN|BM:ROS]
+65:660 00:007 AAPL: #[EB|WL] 0 0 0x01 0x01  19 0x0E
+65:668 00:007 AAPL: #[EB.OPT.RKS|!] Err(0xE) <- BS.LocP EDB4A040-6D8A-11EC-8FAD-3E22FB93ADCF
+65:680 00:011 AAPL: #[EB.CS.CSKSD|+]
+65:687 00:007 AAPL: #[EB.G.CS|-?] Ok(0)
+65:695 00:007 AAPL: #[EB.LD.LF|IN] 0 1 <"<null string>"> <"1">
+65:706 00:011 AAPL: #[EB.B.SBS|SZ] 723512
+65:717 00:010 AAPL: #[EB|B:SHA] <5b838cbd574c9cc6b54510efa8522130810a758e>
+65:725 00:008 AAPL: #[EB.WL.PWLFNV|!] Err(0xE) <- RT.GV wake-failure 7C436110-AB2A-4BBB-A880-FE41995C9F82
+65:732 00:007 AAPL: #[EB.WL.DT|!] Err(0xE) <- EB.WL.PWLFNV
+65:740 00:007 AAPL: #[EB|WL:DT] 0x50182010
+65:748 00:008 AAPL: #[EB.LD.LKC|R.1] <"System\Library\KernelCollections\BootKernelExtensions.kc">
+66:191 00:442 OC: Kext reservation size info 57A000 exe 1D39000
+66:200 00:009 OC: Trying 64-bit XNU hook on System\Library\KernelCollections\BootKernelExtensions.kc
+66:462 00:261 OC: Result of 64-bit XNU hook on System\Library\KernelCollections\BootKernelExtensions.kc (00000000) is Success
+66:472 00:010 OCAK: Read kernel version 24.6.0 (240600)
+66:488 00:016 OCAK: 64-bit PanicKextDump replace count - 1
+66:496 00:007 OCAK: [OK] Patch success kext dump
+66:503 00:007 OCAK: 64-bit PowerStateTimeout replace count - 0
+66:511 00:007 OCAK: No inline power state patch - Not Found, trying fallback
+66:521 00:010 OCAK: 64-bit PowerStateTimeout replace count - 1
+66:528 00:007 OCAK: [OK] Patch success power state
+66:536 00:007 OCAK: [OK] Found jettisoning fileset
+66:544 00:007 OCAK: 64-bit Set core count to thread count replace count - 2
+66:551 00:007 OCAK: Patching MSR 35h to 000C0018 - Success
+66:562 00:010 OCAK: Setting FSB and TSC for Family 0xF and ExtFamily 0xB
+66:569 00:007 OCAK: BusFreq = 9597365Hz, BusFCvtt2n = 447515260282, BusFCvtn2t = 9597365
+66:576 00:007 OCAK: TscFreq = 1996252034Hz, TscFCvtt2n = 2151515551, TscFCvtn2t = 1996252034
+66:584 00:007 OCAK: 64-bit ProvideCurrentCpuInfoZeroMsrThreadCoreCount replace count - 2
+66:592 00:007 OC: Kernel patcher skips kernel (algrey | Force cpuid_cores_per_package to constant (user-specified) | 10.13-10.14) patch at 0 due to version 170000 <= 240600 <= 189999
+66:599 00:007 OC: Kernel patcher skips kernel (algrey | Force cpuid_cores_per_package to constant (user-specified) | 10.15-11.0) patch at 1 due to version 190000 <= 240600 <= 209999
+66:606 00:007 OC: Kernel patcher skips kernel (algrey | Force cpuid_cores_per_package to constant (user-specified) | 12.0-13.2) patch at 2 due to version 210000 <= 240600 <= 220399
+66:614 00:007 OCAK: 64-bit algrey | Force cpuid_cores_per_package to constant (user-specified) | 13.3+ replace count - 1
+66:621 00:007 OC: Kernel patcher result 3 for kernel (algrey | Force cpuid_cores_per_package to constant (user-specified) | 13.3+) - Success
+66:629 00:008 OCAK: 64-bit algrey | _commpage_populate | Remove rdmsr | 10.13+ replace count - 1
+66:637 00:007 OC: Kernel patcher result 4 for kernel (algrey | _commpage_populate | Remove rdmsr | 10.13+) - Success
+66:645 00:008 OCAK: 64-bit algrey | _cpuid_set_cache_info | Set CPUID proper instead of 4 | 10.13+ replace count - 1
+66:652 00:007 OC: Kernel patcher result 5 for kernel (algrey | _cpuid_set_cache_info | Set CPUID proper instead of 4 | 10.13+) - Success
+66:661 00:008 OCAK: 64-bit algrey | _cpuid_set_generic_info | Remove wrmsr(0x8B) | 10.13+ replace count - 1
+66:668 00:007 OC: Kernel patcher result 6 for kernel (algrey | _cpuid_set_generic_info | Remove wrmsr(0x8B) | 10.13+) - Success
+66:677 00:008 OCAK: 64-bit algrey | _cpuid_set_generic_info | Replace rdmsr(0x8B) with constant 186 | 10.13+ replace count - 1
+66:684 00:007 OC: Kernel patcher result 7 for kernel (algrey | _cpuid_set_generic_info | Replace rdmsr(0x8B) with constant 186 | 10.13+) - Success
+66:693 00:008 OCAK: 64-bit algrey | _cpuid_set_generic_info | Set flag=1 | 10.13+ replace count - 1
+66:700 00:007 OC: Kernel patcher result 8 for kernel (algrey | _cpuid_set_generic_info | Set flag=1 | 10.13+) - Success
+66:708 00:007 OC: Kernel patcher skips kernel (algrey | _cpuid_set_generic_info | Disable check to allow leaf7 | 10.13+) patch at 9 due to version 170000 <= 240600 <= 239999
+66:718 00:009 OCAK: 64-bit algrey | _cpuid_set_generic_info | Disable check to allow leaf7 | 15.0+ replace count - 1
+66:725 00:007 OC: Kernel patcher result 10 for kernel (algrey | _cpuid_set_generic_info | Disable check to allow leaf7 | 15.0+) - Success
+66:733 00:007 OC: Kernel patcher skips kernel (algrey | _cpuid_set_info | GenuineIntel to AuthenticAMD | 10.13-11.0) patch at 11 due to version 170000 <= 240600 <= 209999
+66:741 00:007 OCAK: 64-bit Goldfish64, algrey | Bypass GenuineIntel check panic | 12.0+ replace count - 1
+66:749 00:007 OC: Kernel patcher result 12 for kernel (Goldfish64, algrey | Bypass GenuineIntel check panic | 12.0+) - Success
+66:756 00:007 OC: Kernel patcher skips kernel (algrey | _cpuid_set_cpufamily | Force CPUFAMILY_INTEL_PENRYN | 10.13-11.2) patch at 13 due to version 170000 <= 240600 <= 200300
+66:764 00:007 OCAK: 64-bit algrey | _cpuid_set_cpufamily | Force CPUFAMILY_INTEL_PENRYN | 11.3+ replace count - 1
+66:772 00:007 OC: Kernel patcher result 14 for kernel (algrey | _cpuid_set_cpufamily | Force CPUFAMILY_INTEL_PENRYN | 11.3+) - Success
+66:796 00:024 OCAK: 64-bit algrey | _i386_init | Remove 3 rdmsr calls | 10.13+ replace count - 3
+66:804 00:007 OC: Kernel patcher result 15 for kernel (algrey | _i386_init | Remove 3 rdmsr calls | 10.13+) - Success
+66:812 00:008 OCAK: 64-bit algrey, XLNC | Remove version check and panic | 10.13+ replace count - 1
+66:820 00:007 OC: Kernel patcher result 16 for kernel (algrey, XLNC | Remove version check and panic | 10.13+) - Success
+66:829 00:008 OCAK: 64-bit Visual | thread_quantum_expire, thread_unblock, thread_invoke | Remove non-monotonic time panic | 12.0+ replace count - 3
+66:836 00:007 OC: Kernel patcher result 19 for kernel (Visual | thread_quantum_expire, thread_unblock, thread_invoke | Remove non-monotonic time panic | 12.0+) - Success
+66:847 00:010 OCAK: 64-bit Visual | thread_invoke, thread_dispatch | Remove non-monotonic time panic | 12.0+ replace count - 2
+66:854 00:007 OC: Kernel patcher result 20 for kernel (Visual | thread_invoke, thread_dispatch | Remove non-monotonic time panic | 12.0+) - Success
+66:862 00:007 OC: Kernel patcher skips kernel (algrey | _mtrr_update_action | fix PAT | 10.13+) patch at 21 due to version 170000 <= 240600 <= 239999
+66:904 00:041 OCAK: 64-bit Algrey / Zormeister | _mtrr_update_action | Fix PAT | 15.0+ replace count - 2
+66:911 00:007 OC: Kernel patcher result 23 for kernel (Algrey / Zormeister | _mtrr_update_action | Fix PAT | 15.0+) - Success
+66:940 00:028 OCAK: com.apple.driver.AppleMCEReporter not in Boot KC, using kernel stub for symbol-only deps
+66:948 00:007 OC: Prelinked blocker (Exclude) result 0 for com.apple.driver.AppleMCEReporter (AppleMCEReporter panics on AMD with MacPro7,1) - Unsupported
+66:968 00:019 OCAK: Local relocs 689 on FFFFFF800400C000
+66:980 00:012 OC: Prelinked injection Lilu.kext (Patch engine for the other kexts) - Success
+66:988 00:007 OC: Prelinked injection Lilu.kext v1.7.2
+66:997 00:008 OCAK: Patching invalid size 2000 with 1C06000 for com.apple.iokit.IOACPIFamily
+67:007 00:010 OCAK: Local relocs 496 on FFFFFF800403D000
+67:015 00:007 OC: Prelinked injection VirtualSMC.kext (SMC emulation) - Success
+67:023 00:007 OC: Prelinked injection VirtualSMC.kext v1.3.8
+67:034 00:010 OCAK: Patching invalid size 35000 with 1787000 for com.apple.iokit.IOPCIFamily
+67:046 00:012 OCAK: Local relocs 5956 on FFFFFF8004058000
+67:062 00:015 OC: Prelinked injection AppleALC.kext (Audio: Conexant CX20632 on AMD HDA 0x15E3) - Success
+67:069 00:007 OC: Prelinked injection AppleALC.kext v1.9.8
+67:079 00:009 OCAK: Local relocs 315 on FFFFFF800422B000
+67:087 00:007 OC: Prelinked injection RestrictEvents.kext (Hides MacPro7,1 memory/PCI warnings) - Success
+67:094 00:007 OC: Prelinked injection RestrictEvents.kext v1.1.6
+67:104 00:009 OCAK: Local relocs 625 on FFFFFF8004238000
+67:112 00:007 OC: Prelinked injection NVMeFix.kext (NVMe power management) - Success
+67:119 00:007 OC: Prelinked injection NVMeFix.kext v1.1.3
+67:128 00:008 OCAK: Patching invalid size 15FF4 with 19E9000 for com.apple.iokit.IONetworkingFamily
+67:142 00:013 OCAK: Local relocs 540 on FFFFFF8004245000
+67:149 00:007 OC: Prelinked injection LucyRTL8125Ethernet.kext (Realtek RTL8125 2.5GbE) - Success
+67:157 00:007 OC: Prelinked injection LucyRTL8125Ethernet.kext v1.2.400
+67:172 00:015 OCAK: Local relocs 2102 on FFFFFF80042A9000
+67:181 00:008 OC: Prelinked injection itlwm.kext (Intel AX200 Wi-Fi (use with the HeliPort app)) - Success
+67:188 00:007 OC: Prelinked injection itlwm.kext v2.3.0
+67:198 00:009 OCAK: Local relocs 314 on FFFFFF800522E000
+67:205 00:007 OC: Prelinked injection BlueToolFixup.kext (Bluetooth stack fix, macOS 12+) - Success
+67:213 00:007 OC: Prelinked injection BlueToolFixup.kext v2.7.2
+67:222 00:009 OCAK: Patching invalid size 74FF4 with 1355000 for com.apple.iokit.IOUSBHostFamily
+67:230 00:007 OCAK: Patching invalid size 4000 with 2853000 for com.apple.driver.AppleBusPowerController
+67:242 00:012 OCAK: Patching invalid size 19FFE with 2442000 for com.apple.driver.AppleSMC
+67:251 00:009 OCAK: Patching invalid size 2FFF with D5E000 for com.apple.driver.watchdog
+67:261 00:009 OCAK: Patching invalid size 3AFF1 with 2537000 for com.apple.driver.AppleMobileFileIntegrity
+67:269 00:008 OCAK: Patching invalid size AFF7 with 2117000 for com.apple.iokit.CoreAnalyticsFamily
+67:279 00:010 OCAK: Patching invalid size 81FE0 with E26000 for com.apple.kec.corecrypto
+67:287 00:008 OCAK: Patching invalid size AFF7 with 203B000 for com.apple.kext.CoreTrust
+67:295 00:007 OCAK: Patching invalid size 24FF1 with 26AD000 for com.apple.security.AppleImage4
+67:305 00:009 OCAK: Patching invalid size 3FFC with 2224000 for com.apple.driver.usb.AppleUSBCommon
+67:314 00:009 OCAK: com.apple.driver.usb.AppleUSBHostPlatformProperties not in Boot KC, using kernel stub for symbol-only deps
+67:359 00:044 OCAK: Local relocs 741 on FFFFFF8005239000
+67:367 00:008 OC: Prelinked injection IntelBluetoothFirmware.kext (Intel AX200 Bluetooth firmware) - Success
+67:374 00:007 OC: Prelinked injection IntelBluetoothFirmware.kext v2.4.0
+67:385 00:010 OCAK: Local relocs 324 on FFFFFF8005D36000
+67:392 00:007 OC: Prelinked injection IntelBTPatcher.kext (Intel Bluetooth fixes) - Success
+67:400 00:007 OC: Prelinked injection IntelBTPatcher.kext v2.4.0
+67:407 00:007 OC: Prelink size 96751616 kext offset 66109440 reserved 30642176
+67:415 00:007 OCAK: KC TEXT is 65536 bytes with 61808 Mach-O headers need 832
+67:435 00:019 OCAK: com.apple.driver.AppleIntelCPUPowerManagement not in Boot KC, using kernel stub for symbol-only deps
+67:442 00:007 OCAK: [OK] Skipping dummy AppleIntelCPUPowerManagement patch on 240600
+67:450 00:007 OCAK: 64-bit CaseySJ | probeBusGated | Disable 10 bit tags | 12.0+ replace count - 1
+67:457 00:007 OC: Prelinked patcher result 17 for com.apple.iokit.IOPCIFamily (CaseySJ | probeBusGated | Disable 10 bit tags | 12.0+) - Success
+67:503 00:046 OC: Prelinked status - Success
+67:519 00:015 AAPL: #[EB.LD.LKFS|-?] Ok(0)
+67:526 00:007 AAPL: #[EB.LD.LKC|-?] Ok(0)
+67:537 00:011 AAPL: #[EB|BST:REV1]
+67:545 00:007 AAPL: #[EB|CSR:OUT] 0x00000040
+67:553 00:008 AAPL: #[EB.BST.FBS|+]
+67:561 00:007 AAPL: #[EB.BST.FBS|ADSZ] 0
+67:568 00:007 AAPL: #[EB.BST.FBS|KSSZ] 0
+67:576 00:007 AAPL: #[EB|SB:SBGMFNS] x86legacyap.im4m
+67:584 00:007 AAPL: #[EB|RH:PF] usr\standalone\OS.dmg.root_hash
+67:592 00:008 AAPL: #[EB|RH:MF] <"usr\\standalone\\OS.dmg.root_hash.x86legacyap.im4m">
+67:600 00:007 AAPL: #[EB.LD.LF|IN] 0 1 <"usr\\standalone\\OS.dmg.root_hash"> <"0">
+67:611 00:010 AAPL: #[EB.LD.OFS|OPEN!] Err(0xE) <"usr\\standalone\\OS.dmg.root_hash">
+67:618 00:007 AAPL: #[EB.RH.LRH|P!] Err(0xE) <- EB.LD.LF
+67:626 00:007 AAPL: #[EB.BST.FBS|!] Err(0xE) <- EB.RH.LRH
+67:638 00:011 OCSMC: SmcReadValue Key 4D535463 Size 1
+67:645 00:007 OCSMC: SmcReadValue Key 4D534163 Size 2
+67:653 00:007 AAPL: #[EB|LOG:DT] 2026-11-30T13:17:25
+67:660 00:007 AAPL: #[EB.MM.AKM|!] Err(0xE) <- EB.MM.MKP
+67:668 00:007 AAPL: #[EB.BST.FBS|MM!] 0 <- EB.MM.AKMr2 0x1400 0x0
+67:676 00:007 AAPL: #[EB|SMO] 2 0x12000000
+67:683 00:007 AAPL: #[EB|KMA:V] 0xffffff8012100000 0xffffff80534c0000
+67:691 00:007 AAPL: #[EB|KMA:P] 0x0000000012100000 0x00000000534c0000
+67:699 00:007 AAPL: #[EB|KMA:R] 0x0000000000000000 0x0000000000000000
+67:706 00:007 AAPL: @[EB|MMD]<------
+67:714 00:007 AAPL: @[EB|MMD][,] 2688 48 0x1
+67:722 00:008 AAPL: @[EB|MMD][']    T          PS                 VS                 NP                 A                 
+67:730 00:008 AAPL: @[EB|MMD][#  0] 0x00000007 0x0000000000000000 0x0000000000000000 0x00000000000000A0 0x000000000000000F
+67:738 00:008 AAPL: @[EB|MMD][#  1] 0x00000000 0x00000000000A0000 0x0000000000000000 0x0000000000000060 0x000000000000000F
+67:746 00:008 AAPL: @[EB|MMD][#  2] 0x00000007 0x0000000000100000 0x0000000000000000 0x000000000000997F 0x000000000000000F
+67:755 00:008 AAPL: @[EB|MMD][#  3] 0x00000000 0x0000000009A7F000 0x0000000000000000 0x0000000000000581 0x000000000000000F
+67:763 00:008 AAPL: @[EB|MMD][#  4] 0x00000007 0x000000000A000000 0x0000000000000000 0x0000000000000200 0x000000000000000F
+67:771 00:008 AAPL: @[EB|MMD][#  5] 0x0000000A 0x000000000A200000 0x0000000000000000 0x0000000000000038 0x000000000000000F
+67:779 00:008 AAPL: @[EB|MMD][#  6] 0x00000007 0x000000000A238000 0x0000000000000000 0x000000000005DF47 0x000000000000000F
+67:787 00:008 AAPL: @[EB|MMD][#  7] 0x00000000 0x000000006817F000 0x0000000000000000 0x0000000000006000 0x000000000000000F
+67:796 00:008 AAPL: @[EB|MMD][#  8] 0x00000009 0x000000006E17F000 0x0000000000000000 0x0000000000000100 0x000000000000000F
+67:804 00:008 AAPL: @[EB|MMD][#  9] 0x0000000A 0x000000006E27F000 0x0000000000000000 0x0000000000002000 0x000000000000000F
+67:812 00:008 AAPL: @[EB|MMD][# 10] 0x00000006 0x000000007027F000 0x0000000000000000 0x0000000000008000 0x000000000000000F
+67:820 00:008 AAPL: @[EB|MMD][# 11] 0x00000005 0x000000007827F000 0x0000000000000000 0x0000000000000109 0x000000000000000F
+67:828 00:008 AAPL: @[EB|MMD][# 12] 0x00000006 0x0000000078388000 0x0000000000000000 0x0000000000000001 0x000000000000000F
+67:837 00:008 AAPL: @[EB|MMD][# 13] 0x00000005 0x0000000078389000 0x0000000000000000 0x0000000000000003 0x000000000000000F
+67:845 00:008 AAPL: @[EB|MMD][# 14] 0x00000006 0x000000007838C000 0x0000000000000000 0x0000000000000005 0x000000000000000F
+67:853 00:008 AAPL: @[EB|MMD][# 15] 0x00000005 0x0000000078391000 0x0000000000000000 0x0000000000000002 0x000000000000000F
+67:861 00:008 AAPL: @[EB|MMD][# 16] 0x00000006 0x0000000078393000 0x0000000000000000 0x0000000000000005 0x000000000000000F
+67:869 00:008 AAPL: @[EB|MMD][# 17] 0x00000005 0x0000000078398000 0x0000000000000000 0x0000000000000001 0x000000000000000F
+67:878 00:008 AAPL: @[EB|MMD][# 18] 0x00000006 0x0000000078399000 0x0000000000000000 0x0000000000000004 0x000000000000000F
+67:886 00:008 AAPL: @[EB|MMD][# 19] 0x00000005 0x000000007839D000 0x0000000000000000 0x000000000000000D 0x000000000000000F
+67:894 00:008 AAPL: @[EB|MMD][# 20] 0x00000006 0x00000000783AA000 0x0000000000000000 0x0000000000000005 0x000000000000000F
+67:902 00:008 AAPL: @[EB|MMD][# 21] 0x00000005 0x00000000783AF000 0x0000000000000000 0x0000000000000001 0x000000000000000F
+67:911 00:008 AAPL: @[EB|MMD][# 22] 0x00000006 0x00000000783B0000 0x0000000000000000 0x0000000000000004 0x000000000000000F
+67:919 00:008 AAPL: @[EB|MMD][# 23] 0x00000005 0x00000000783B4000 0x0000000000000000 0x0000000000000003 0x000000000000000F
+67:981 00:061 AAPL: @[EB|MMD][# 24] 0x00000006 0x00000000783B7000 0x0000000000000000 0x0000000000000005 0x000000000000000F
+68:042 00:061 AAPL: @[EB|MMD][# 25] 0x00000005 0x00000000783BC000 0x0000000000000000 0x0000000000000002 0x000000000000000F
+68:103 00:061 AAPL: @[EB|MMD][# 26] 0x00000006 0x00000000783BE000 0x0000000000000000 0x0000000000000005 0x000000000000000F
+68:164 00:061 AAPL: @[EB|MMD][# 27] 0x00000005 0x00000000783C3000 0x0000000000000000 0x0000000000000001 0x000000000000000F
+68:226 00:061 AAPL: @[EB|MMD][# 28] 0x00000006 0x00000000783C4000 0x0000000000000000 0x0000000000000005 0x000000000000000F
+68:287 00:061 AAPL: @[EB|MMD][# 29] 0x00000005 0x00000000783C9000 0x0000000000000000 0x0000000000000001 0x000000000000000F
+68:348 00:061 AAPL: @[EB|MMD][# 30] 0x00000006 0x00000000783CA000 0x0000000000000000 0x0000000000000005 0x000000000000000F
+68:409 00:061 AAPL: @[EB|MMD][# 31] 0x00000005 0x00000000783CF000 0x0000000000000000 0x0000000000000001 0x000000000000000F
+68:470 00:061 AAPL: @[EB|MMD][# 32] 0x00000006 0x00000000783D0000 0x0000000000000000 0x0000000000000004 0x000000000000000F
+68:531 00:061 AAPL: @[EB|MMD][# 33] 0x00000005 0x00000000783D4000 0x0000000000000000 0x0000000000000010 0x000000000000000F
+68:592 00:061 AAPL: @[EB|MMD][# 34] 0x00000006 0x00000000783E4000 0x0000000000000000 0x0000000000000007 0x000000000000000F
+68:654 00:061 AAPL: @[EB|MMD][# 35] 0x00000005 0x00000000783EB000 0x0000000000000000 0x0000000000000006 0x000000000000000F
+68:715 00:061 AAPL: @[EB|MMD][# 36] 0x00000006 0x00000000783F1000 0x0000000000000000 0x0000000000000005 0x000000000000000F
+68:776 00:061 AAPL: @[EB|MMD][# 37] 0x00000005 0x00000000783F6000 0x0000000000000000 0x0000000000000004 0x000000000000000F
+68:837 00:061 AAPL: @[EB|MMD][# 38] 0x00000006 0x00000000783FA000 0x0000000000000000 0x0000000000000005 0x000000000000000F
+68:898 00:061 AAPL: @[EB|MMD][# 39] 0x00000007 0x00000000783FF000 0x0000000000000000 0x000000000000112D 0x000000000000000F
+68:959 00:061 AAPL: @[EB|MMD][# 40] 0x00000006 0x000000007952C000 0x0000000000000000 0x0000000000000001 0x000000000000000F
+69:021 00:061 AAPL: @[EB|MMD][# 41] 0x00000007 0x000000007952D000 0x0000000000000000 0x0000000000000ACA 0x000000000000000F
+69:082 00:061 AAPL: @[EB|MMD][# 42] 0x00000006 0x0000000079FF7000 0x0000000000000000 0x0000000000000006 0x000000000000000F
+69:143 00:061 AAPL: @[EB|MMD][# 43] 0x00000004 0x0000000079FFD000 0x0000000000000000 0x0000000000000002 0x000000000000000F
+69:204 00:061 AAPL: @[EB|MMD][# 44] 0x00000006 0x0000000079FFF000 0x0000000000000000 0x0000000000000001 0x000000000000000F
+69:265 00:061 AAPL: @[EB|MMD][# 45] 0x00000000 0x000000007A000000 0x0000000000000000 0x0000000000002000 0x000000000000000F
+69:326 00:061 AAPL: @[EB|MMD][# 46] 0x00000000 0x000000007D675000 0x0000000000000000 0x000000000000008B 0x000000000000000F
+69:387 00:061 AAPL: @[EB|MMD][# 47] 0x00000000 0x000000007D800000 0x0000000000000000 0x0000000000002800 0x000000000000000F
+69:448 00:061 AAPL: @[EB|MMD][# 48] 0x0000000B 0x00000000E0000000 0x0000000000000000 0x0000000000010000 0x000000000000100D
+69:509 00:061 AAPL: @[EB|MMD][# 49] 0x0000000B 0x00000000FD000000 0x0000000000000000 0x0000000000001E00 0x000000000000100D
+69:570 00:061 AAPL: @[EB|MMD][# 50] 0x0000000B 0x00000000FEE00000 0x0000000000000000 0x0000000000000001 0x0000000000000001
+69:632 00:061 AAPL: @[EB|MMD][# 51] 0x0000000B 0x00000000FEE01000 0x0000000000000000 0x00000000000011FF 0x000000000000100D
+69:697 00:065 AAPL: @[EB|MMD][# 52] 0x0000000A 0x0000000100000000 0x0000000000000000 0x0000000000034F75 0x000000000000000F
+69:758 00:060 AAPL: @[EB|MMD][# 53] 0x00000007 0x0000000134F75000 0x0000000000000000 0x000000000072920B 0x000000000000000F
+69:819 00:060 AAPL: @[EB|MMD][# 54] 0x00000000 0x000000085F1C0000 0x0000000000000000 0x0000000000020E40 0x000000000000000F
+69:880 00:060 AAPL: @[EB|MMD][# 55] 0x0000000B 0x0000000880000000 0x0000000000000000 0x0000000000020200 0x000000000000100D
+69:940 00:060 AAPL: @[EB|MMD]>------
+70:001 00:060 AAPL: #[EB|STOP] 0x16
+70:064 00:063 AAPL: #[EB|H:IS] 0
+70:124 00:060 AAPL: #[EB.G.CS|-?] Ok(0)
+70:215 00:090 AAPL: Displaying boot failure graphic for 10 seconds...
+80:295 10:080 AAPL: Displaying text console for 10 seconds...
+90:321 10:026 AAPL: #[EB|WL] 0 0 0x01 0x03  19 0x0E
+90:329 00:007 AAPL: #[EB|EXIT]
+90:336 00:007 AAPL: #[EB|LOG:EXIT] 2026-11-30T13:17:47
+90:345 00:008 OC: Boot failed - Aborted
+90:352 00:007 OCB: StartImage failed - Aborted
+90:413 00:060 OCSB: Reenabling secure boot after Apple images
+93:426 03:012 OCB: Restored mode 0/0/0(0) - Success
+93:433 00:007 OCB: Adding fs 62B1D698 (E:1|L:1|P:Success) - PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)
+93:441 00:007 OCB: Adding fs 62A9FB98 (E:0|L:0|P:Success) - PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,B7-48-18-4E-01-75-A0-00)/HD(1,GPT,CC0BD799-8A7C-4B4B-944E-D7079CC47F4F,0x800,0x12C000)
+93:448 00:007 OCB: Found 2 potentially bootable filesystems
+93:456 00:007 OCB: BootOrder/BootNext are not present or unsupported 0 0
+93:463 00:007 OCB: Adding fs 2007C5F5 for 1 custom entries and BEP (aux shown)
+93:470 00:007 OCB: Processing blessed list
+93:478 00:007 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)
+93:485 00:007 OCBP: Blessed file is missing
+93:493 00:007 OCBP: Blessed folder is missing
+93:500 00:007 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
+93:508 00:007 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi is missing - Not Found
+93:519 00:011 OCBP: Predefined <nil> \EFI\BOOT\BOOTX64.EFI was found
+93:527 00:007 OCB: Adding entry type (T:1|F:0|G:1) - PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)/\EFI\BOOT\BOOTX64.EFI
+93:534 00:007 OCB: Get visibility for boot entry - Success
+93:541 00:007 OCB: Discarding disabled entry by visibility
+93:549 00:007 OCBP: APFS recovery volume handle missing - \EFI\BOOT\
+93:556 00:007 OCB: APFS recovery is not present - Not Found
+93:564 00:007 OCB: Got recovery dp PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)/\com.apple.recovery.boot\
+93:571 00:007 OCB: Adding entry type (T:4|F:1|G:0) - PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)/\com.apple.recovery.boot\
+93:579 00:007 OCB: Get visibility for boot entry <null string> - Not Found
+93:586 00:007 OCB: Registering entry OPENCORE [AppleRecv:Apple] (T:4|F:1|G:0|E:1|B:0) - PciRoot(0x0)/Pci(0x8,0x3)/Pci(0x0,0x0)/USB(0x6,0x0)/HD(1,GPT,2488F4A3-2E2D-433C-A65E-4F4351FD0F9B,0x800,0x1DC2000)/\com.apple.recovery.boot\
+93:594 00:007 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,B7-48-18-4E-01-75-A0-00)/HD(1,GPT,CC0BD799-8A7C-4B4B-944E-D7079CC47F4F,0x800,0x12C000)
+93:602 00:007 OCBP: Blessed file is missing
+93:609 00:007 OCBP: Blessed folder is missing
+93:617 00:007 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
+93:625 00:007 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi is missing - Not Found
+93:633 00:008 OCBP: Predefined <nil> \EFI\BOOT\BOOTX64.EFI was found
+93:641 00:007 OCB: Adding entry type (T:1|F:0|G:1) - PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,B7-48-18-4E-01-75-A0-00)/HD(1,GPT,CC0BD799-8A7C-4B4B-944E-D7079CC47F4F,0x800,0x12C000)/\EFI\BOOT\BOOTX64.EFI
+93:649 00:008 OCB: Get visibility for boot entry <null string> - Not Found
+93:658 00:008 OCB: Trying to detect Microsoft BCD
+93:667 00:009 OCB: Registering entry NO NAME [Auto] (T:1|F:0|G:1|E:0|B:0) - PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,B7-48-18-4E-01-75-A0-00)/HD(1,GPT,CC0BD799-8A7C-4B4B-944E-D7079CC47F4F,0x800,0x12C000)/\EFI\BOOT\BOOTX64.EFI
+93:674 00:007 OCBP: APFS recovery volume handle missing - \EFI\BOOT\
+93:682 00:007 OCB: APFS recovery is not present - Not Found
+93:690 00:008 OCB: Adding custom entry UEFI Shell (tool|B:0) -> OpenShell.efi
+93:698 00:007 OCB: Registering entry UEFI Shell [OpenShell:UEFIShell:Shell] (T:128|F:0|G:0|E:0|B:0) - <nil>
+93:705 00:007 BEP: Reset NVRAM entry, preserve boot 0, apple 0
+93:713 00:007 OCB: Adding custom entry Reset NVRAM (action|B:1) -> <null string>
+93:720 00:007 OCB: Registering entry Reset NVRAM [ResetNVRAM:NVRAMTool] (T:256|F:0|G:0|E:0|B:1) - <nil>
+93:728 00:007 OCB: Showing menu... (polling hotkeys)
+93:736 00:008 OCHK: InitHotKeys
+93:744 00:007 OCKM: Allocated key repeat context 61D0A398 61D0AE18 61D0A598
+93:752 00:007 OCAE: Set screen resolution to 3840x2160 - Success
+93:759 00:007 OCTY: Registered handler

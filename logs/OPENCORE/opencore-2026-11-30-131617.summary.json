@@ -1,0 +1,34 @@
+{
+  "log": "opencore-2026-11-30-131617.txt",
+  "partition": "OPENCORE",
+  "when": "2026-11-30 19:16:17 UTC+6",
+  "variant": "",
+  "quirks": {
+    "DEVMMIO": "0",
+    "VMAP": "0",
+    "ALRBL": "0",
+    "RBMAP": "1",
+    "RTPERMS": "1",
+    "CSLIDE": "1",
+    "WRUNPROT": "0"
+  },
+  "slides": "OCABC: Only 70/256 slide values are usable!",
+  "valid_slides": "81-150",
+  "mmio_devirt": [],
+  "kernel": "24.6.0 (240600)",
+  "bootefi": "bootbase.efi 583~2210 (Official), built 2025-07-11T20:12:27-0700",
+  "boot_args": "keepsyms=1 debug=0x100 -v slide=144",
+  "patch_problems": [
+    "OC: Prelinked blocker (Exclude) result 0 for com.apple.driver.AppleMCEReporter (AppleMCEReporter panics on AMD with MacPro7,1) - Unsupported"
+  ],
+  "bootefi_errors": [
+    "AAPL: #[EB.MM.AKM|!] Err(0xE) <- EB.MM.MKP",
+    "AAPL: #[EB.BST.FBS|MM!] 0 <- EB.MM.AKMr2 0x1400 0x0"
+  ],
+  "outcome": "boot.efi STOP 0x16",
+  "oc_errors": [
+    "OC: Boot failed - Aborted",
+    "OCB: StartImage failed - Aborted"
+  ],
+  "lines": 743
+}

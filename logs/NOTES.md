@@ -1,0 +1,36 @@
+# Boot attempts: findings and decisions
+
+Every boot leaves an `opencore-*.txt` on the stick partition it started from. `tools/collect-logs.sh` copies them here (one folder per partition label), writes a `*.summary.md` next to each and rebuilds [INDEX.md](INDEX.md). This file records what each round taught and what changed because of it. Newest first.
+
+## Round 2: four Booter variants on one stick (written 2026-11-30 19:27 UTC+6, not yet booted)
+
+Partitions (pick with F7; the OpenCore you start decides the config, whichever dmg entry you then choose; its picker shows `UEFI Shell [config <label>]`):
+
+| Partition | DevirtualiseMmio | SetupVirtualMap | AllowRelocationBlock | Why |
+|---|---|---|---|---|
+| A-DMMIO-VM | ✅ | ✅ | | fix reported for this exact error on AM5 / Z690 ([nullmoth/1401#9](https://github.com/nullmoth/1401/issues/9), [#95](https://github.com/nullmoth/1401/issues/95)) |
+| B-DMMIO | ✅ | | | isolates DevirtualiseMmio |
+| C-DMMIO-RB | ✅ | ✅ | ✅ | if A still can't fit the kernel in low memory |
+| D-VMAP | | ✅ | | control |
+
+Also changed for every variant:
+- `AppleMCEReporterDisabler.kext` added. Round 1's log showed the `Kernel → Block` for `com.apple.driver.AppleMCEReporter` was `Unsupported` (that kext is in the System KC, which OpenCore can't edit), so it would have panicked the kernel later on MacPro7,1.
+- Logging: `DisplayLevel` 0x80000042 (adds INFO: memory map, MMIO devirtualisation, slide details) and `SysReport` (ACPI/SMBIOS/audio dump to `SysReport/` on the partition).
+
+## Round 1: base config, single partition `OPENCORE` (2026-11-30 19:12–19:17 UTC+6)
+
+- 19:12: picked "NO NAME" (Fedora's unlabeled ESP, shim fallback). Not a macOS attempt. The installer entry was hidden by `HideAuxiliary`; now off.
+- 19:16: picked `OPENCORE (external) (dmg)`. OpenCore did everything right: Sequoia 15.6 kernel (24.6.0), all AMD patches applied (core count 12), all kexts injected. Then Apple's `boot.efi` failed to allocate kernel memory:
+
+  ```
+  #[EB.MM.AKM|!] Err(0xE) <- EB.MM.MKP
+  #[EB.BST.FBS|MM!] 0 <- EB.MM.AKMr2 0x1400 0x0
+  #[EB|STOP] 0x16          -> 🚫 support.apple.com/mac/startup
+  ```
+
+  Only 70/256 KASLR slides usable (81–150). Firmware map: ~800 MB of runtime MMIO (PCIe config space at 0xE0000000, 514 MB at 0x880000000, regions just below 4 GB) and a 128 MB runtime-data block at 0x7027F000. With `DevirtualiseMmio` off, boot.efi has to map all of that MMIO itself; the same error chain on Ryzen 9000 / Z690 went away with `DevirtualiseMmio` on. The one Strix Point report ([nullmoth/1401#164](https://github.com/nullmoth/1401/issues/164), HX 375) is still unsolved, so this is not proven for this chip yet.
+
+## Open items
+
+- **IOMMU:** BIOS shows it greyed out at Auto (AMD CBS → NBIO Common Options); it is active (Linux sees IVHD and 31 groups). The menu's lock comes from the CBS driver at runtime, not from a setting we can reach. macOS has no AMD-Vi driver and ignores IVRS, so it doesn't matter for boot.efi. If a later round shows USB/NVMe DMA failures after the kernel starts, revisit (dropping IVRS via `ACPI → Delete` is the first thing to try; writing `AmdSetup` from Linux is possible but risky).
+- `OS.dmg.root_hash` "not found" in boot.efi is normal for a recovery image (summaries filter it).

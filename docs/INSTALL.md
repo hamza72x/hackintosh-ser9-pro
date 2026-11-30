@@ -22,11 +22,10 @@ Checked against this board's own BIOS image and its current settings; evidence i
 
 | Change | Menu path | Now | Set to |
 |---|---|---|---|
-| **IOMMU** | Advanced → AMD CBS → NBIO Common Options | Auto (active) | **Disabled** |
 | **Fast Boot** (check) | Boot | can't be read from Linux; default Disabled | **Disabled** |
 | UMA Frame buffer Size (optional) | Advanced → AMD CBS → NBIO Common Options → GFX Configuration | 4G | 512M (frees ~3.5 GB for macOS) |
 
-Already right, leave alone: Secure Boot (off), Above 4G Decoding (on), Boot mode UEFI, XHCI Hand-off (on), SVM, AMD PBS. There is **no CSM option**: this firmware has no CSM at all. Never set iGPU Configuration to "iGPU Disabled": that removes the only display.
+IOMMU shows greyed out at Auto on this board and can't be changed; that's fine for macOS. Already right, leave alone: Secure Boot (off), Above 4G Decoding (on), Boot mode UEFI, XHCI Hand-off (on), SVM, AMD PBS. There is **no CSM option**: this firmware has no CSM at all. Never set iGPU Configuration to "iGPU Disabled": that removes the only display.
 
 ## 2. Build everything (on any Linux box)
 
@@ -58,10 +57,18 @@ The first `build.py` creates `local/smbios.json` (serial, MLB, UUID; ROM = the R
 
 ## Troubleshooting
 
-OpenCore writes `opencore-*.txt` to the root of the EFI partition on every DEBUG boot. Check it first.
+Every DEBUG boot writes `opencore-*.txt` (OpenCore + Apple boot.efi log) to the root of the partition it started from; a kernel panic is saved as `panic-*.txt` at the next boot. After a failed boot, start Fedora (F7 → the NVMe entry) with the stick still in and run:
 
-| Symptom (last thing on screen) | Try |
+```bash
+tools/collect-logs.sh     # copies every log off every stick partition into logs/<label>/,
+                          # writes a .summary.md per boot and rebuilds logs/INDEX.md
+```
+
+Findings and decisions per round go in `logs/NOTES.md`. To test several configs in one session, add a variant to `variants.json`, then `tools/build.py --variants` and `sudo tools/make-usb.sh --variants /dev/sdX`: each variant gets its own stick partition (pick it with F7; its picker shows `UEFI Shell [config <label>]`).
+
+| Symptom | Try |
 |---|---|
+| 🚫 + `support.apple.com/mac/startup`, log shows `EB.MM.AKM ... STOP 0x16` | boot.efi couldn't allocate kernel memory: `DevirtualiseMmio` (+ `SetupVirtualMap`), see `variants.json` / `logs/NOTES.md` |
 | Stops at `EXITBS:START` or `Couldn't allocate runtime area` | `Booter → Quirks → SetupVirtualMap = true`; then also `DevirtualiseMmio = true` |
 | Stops at `[PCI configuration begin]` | add `npci=0x3000` to boot-args; check Above 4G is on |
 | Reboots instantly right after OpenCore hands over (no kernel text) | the kernel panicked before the console came up: rebuild with `-v debug=0x100 keepsyms=1` (already the default) and photograph the panic; this is where Zen 5-specific CPU patch problems would show |

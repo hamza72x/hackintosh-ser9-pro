@@ -1,0 +1,36 @@
+{
+  "_comment": "Config variants for A/B testing on the real machine. tools/build.py --variants builds each into build/variants/<KEY>/EFI (base config + these overrides); tools/make-usb.sh --variants puts each on its own stick partition, labelled <label>, so one reboot session tests them all. Pick the partition with F7: the OpenCore you start decides the config, whichever dmg entry you then choose. Labels are FAT volume labels: at most 11 ASCII characters.",
+  "variants": {
+    "A": {
+      "label": "A-DMMIO-VM",
+      "desc": "DevirtualiseMmio + SetupVirtualMap: the fix reported for EB.MM.AKM / STOP 0x16 on AM5 (nullmoth/1401 #9, #95)",
+      "set": {
+        "Booter.Quirks.DevirtualiseMmio": true,
+        "Booter.Quirks.SetupVirtualMap": true
+      }
+    },
+    "B": {
+      "label": "B-DMMIO",
+      "desc": "DevirtualiseMmio only (SetupVirtualMap stays off)",
+      "set": {
+        "Booter.Quirks.DevirtualiseMmio": true
+      }
+    },
+    "C": {
+      "label": "C-DMMIO-RB",
+      "desc": "A + AllowRelocationBlock: lets the kernel load through a relocation block when low memory is tight",
+      "set": {
+        "Booter.Quirks.DevirtualiseMmio": true,
+        "Booter.Quirks.SetupVirtualMap": true,
+        "Booter.Quirks.AllowRelocationBlock": true
+      }
+    },
+    "D": {
+      "label": "D-VMAP",
+      "desc": "SetupVirtualMap only (control: shows whether DevirtualiseMmio is what matters)",
+      "set": {
+        "Booter.Quirks.SetupVirtualMap": true
+      }
+    }
+  }
+}

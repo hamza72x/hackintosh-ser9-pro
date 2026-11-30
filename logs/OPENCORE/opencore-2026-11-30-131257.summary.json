@@ -1,0 +1,33 @@
+{
+  "log": "opencore-2026-11-30-131257.txt",
+  "partition": "OPENCORE",
+  "when": "2026-11-30 19:12:57 UTC+6",
+  "variant": "",
+  "quirks": {
+    "DEVMMIO": "0",
+    "VMAP": "0",
+    "ALRBL": "0",
+    "RBMAP": "1",
+    "RTPERMS": "1",
+    "CSLIDE": "1",
+    "WRUNPROT": "0"
+  },
+  "slides": "",
+  "valid_slides": "",
+  "mmio_devirt": [],
+  "kernel": "",
+  "bootefi": "",
+  "boot_args": "",
+  "patch_problems": [],
+  "bootefi_errors": [],
+  "outcome": "no macOS boot attempted (picker only, or another entry chosen)",
+  "oc_errors": [
+    "OC: Boot failed - Invalid Parameter",
+    "OCB: StartImage failed - Invalid Parameter",
+    "OC: Boot failed - Invalid Parameter",
+    "OCB: StartImage failed - Invalid Parameter",
+    "OC: Boot failed - Invalid Parameter",
+    "OCB: StartImage failed - Invalid Parameter"
+  ],
+  "lines": 491
+}

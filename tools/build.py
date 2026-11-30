@@ -54,6 +54,9 @@ KEXTS = [
     ("AppleALC", "AppleALC", "", "", "Audio: Conexant CX20632 on AMD HDA 0x15E3"),
     ("RestrictEvents", "RestrictEvents", "", "", "Hides MacPro7,1 memory/PCI warnings"),
     ("NVMeFix", "NVMeFix", "", "", "NVMe power management"),
+    # AppleMCEReporter (System KC, so Kernel->Block can't remove it) panics on AMD with
+    # MacPro7,1; this plist-only kext out-matches it for the MacPro7,1/iMacPro1,1 board IDs.
+    ("AppleMCEReporterDisabler", "AppleMCEReporterDisabler", "19.0.0", "", "Stops AppleMCEReporter panics on AMD"),
     ("LucyRTL8125Ethernet", "LucyRTL8125Ethernet", "", "", "Realtek RTL8125 2.5GbE"),
     ("itlwm", "itlwm", "", "", "Intel AX200 Wi-Fi (use with the HeliPort app)"),
     ("BlueToolFixup", "BrcmPatchRAM", "21.0.0", "", "Bluetooth stack fix, macOS 12+"),
@@ -139,7 +142,8 @@ def extract(key: str, zpath: Path) -> Path:
 
 
 def find_kext(tree: Path, name: str) -> Path:
-    hits = [p for p in tree.rglob(f"{name}.kext") if p.is_dir() and ".kext/" not in str(p.relative_to(tree))]
+    hits = [p for p in tree.rglob(f"{name}.kext") if p.is_dir()
+            and ".kext/" not in str(p.relative_to(tree)) and "__MACOSX" not in p.parts]
     if not hits:
         die(f"{name}.kext not found in {tree}")
     return min(hits, key=lambda p: len(p.parts))
@@ -274,15 +278,7 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
     # --- Kernel -------------------------------------------------------------
     k = c["Kernel"]
     k["Add"] = [kext_entry(EFI / "OC" / "Kexts", *row[:1], *row[2:]) for row in KEXTS]
-    k["Block"] = [{
-        "Arch": "Any",
-        "Comment": "AppleMCEReporter panics on AMD with MacPro7,1",
-        "Enabled": True,
-        "Identifier": "com.apple.driver.AppleMCEReporter",
-        "MaxKernel": "",
-        "MinKernel": "20.0.0",   # Exclude needs a kernel collection (macOS 11+)
-        "Strategy": "Exclude",
-    }]
+    k["Block"] = []   # AppleMCEReporter is handled by AppleMCEReporterDisabler.kext
     k["Force"] = []
     k["Patch"] = amd_patches(patches_plist)
     k["Emulate"]["DummyPowerManagement"] = True
@@ -315,10 +311,15 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
         "Timeout": 10,
     })
     m["Debug"].update({
-        "AppleDebug": not release,
-        "ApplePanic": True,
+        "AppleDebug": not release,      # boot.efi's own log goes into the OpenCore log file
+        "ApplePanic": True,             # a kernel panic is saved as panic-*.txt on the EFI partition at next boot
         "DisableWatchDog": True,
-        "Target": 3 if release else 67,   # 67 = console + file log on the EFI partition
+        "Target": 3 if release else 67,   # 67 = console + file log (opencore-*.txt) on the EFI partition
+        # 0x80000042 = ERROR | WARN | INFO: INFO carries the memory map, MMIO devirtualisation
+        # and slide details needed to debug boot.efi failures. Release keeps errors/warnings only.
+        "DisplayLevel": 0x80000002 if release else 0x80000042,
+        # DEBUG builds only: dump ACPI, SMBIOS, audio and CPU info into SysReport/ on the EFI partition.
+        "SysReport": not release,
     })
     m["Security"].update({
         "AllowSetDefault": True,
@@ -404,24 +405,35 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--release", action="store_true", help="RELEASE OpenCore, no verbose boot or file log")
-    ap.add_argument("--lock", action="store_true", help="record sha256 for deps that have none")
-    args = ap.parse_args()
+def apply_overrides(cfg: dict, sets: dict) -> None:
+    """Set dotted config paths, e.g. {"Booter.Quirks.DevirtualiseMmio": true}.
 
-    deps = json.loads((ROOT / "deps.json").read_text())
-    files = fetch(deps, args.lock)
+    Only existing keys with the same value type can be set, so a typo in
+    variants.json fails the build instead of silently changing nothing.
+    """
+    for path, value in sets.items():
+        node = cfg
+        parts = path.split(".")
+        for p in parts[:-1]:
+            node = node[int(p)] if isinstance(node, list) else node.get(p)
+            if node is None:
+                die(f"override {path}: no such key {p!r}")
+        last = parts[-1]
+        if last not in node:
+            die(f"override {path}: no such key {last!r}")
+        if type(node[last]) is not type(value):
+            die(f"override {path}: expected {type(node[last]).__name__}, got {type(value).__name__}")
+        node[last] = value
 
-    oc_key = "OpenCore-RELEASE" if args.release else "OpenCore-DEBUG"
-    oc = extract(oc_key, files[oc_key])
-    trees = {key: extract(key, files[key]) for key in {row[1] for row in KEXTS}}
 
-    log(f"assemble {EFI.relative_to(ROOT)} ({'RELEASE' if args.release else 'DEBUG'})")
+def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
+              variant: dict | None = None) -> None:
+    log(f"assemble {efi.relative_to(ROOT)} ({'RELEASE' if release else 'DEBUG'}"
+        f"{', variant ' + variant['label'] if variant else ''})")
     # Only replace the EFI: build/ also holds the recovery image from tools/fetch-recovery.sh.
-    shutil.rmtree(EFI, ignore_errors=True)
-    shutil.copytree(oc / "X64" / "EFI" / "BOOT", EFI / "BOOT")
-    ocdir = EFI / "OC"
+    shutil.rmtree(efi, ignore_errors=True)
+    shutil.copytree(oc / "X64" / "EFI" / "BOOT", efi / "BOOT")
+    ocdir = efi / "OC"
     ocdir.mkdir(parents=True)
     shutil.copy2(oc / "X64" / "EFI" / "OC" / "OpenCore.efi", ocdir)
     for sub in ("ACPI", "Drivers", "Kexts", "Tools", "Resources"):
@@ -438,18 +450,51 @@ def main() -> None:
     compile_ssdts(ocdir / "ACPI")
 
     smbios = load_smbios(oc)
-    cfg = make_config(oc / "Docs" / "Sample.plist", files["AMD_Vanilla-patches.plist"], smbios, args.release)
+    cfg = make_config(oc / "Docs" / "Sample.plist", files["AMD_Vanilla-patches.plist"], smbios, release)
+    if variant:
+        apply_overrides(cfg, variant["set"])
+        # Make the running variant visible in the OpenCore picker.
+        cfg["Misc"]["Tools"][0]["Name"] = f"UEFI Shell [config {variant['label']}]"
     with (ocdir / "config.plist").open("wb") as f:
         plistlib.dump(cfg, f, sort_keys=True)
+    if variant:
+        (efi.parent / "VARIANT.txt").write_text(
+            f"{variant['label']}: {variant['desc']}\n" + json.dumps(variant["set"], indent=2) + "\n")
 
     ocvalidate = oc / "Utilities" / "ocvalidate" / "ocvalidate.linux"
     r = subprocess.run([str(ocvalidate), str(ocdir / "config.plist")], capture_output=True, text=True)
-    print(r.stdout.strip())
+    print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "")
     if r.returncode != 0:
+        print(r.stdout)
         die("ocvalidate reported problems (see above)")
 
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--release", action="store_true", help="RELEASE OpenCore, no verbose boot or file log")
+    ap.add_argument("--lock", action="store_true", help="record sha256 for deps that have none")
+    ap.add_argument("--variants", action="store_true",
+                    help="also build every variant in variants.json into build/variants/<KEY>/EFI")
+    args = ap.parse_args()
+
+    deps = json.loads((ROOT / "deps.json").read_text())
+    files = fetch(deps, args.lock)
+
+    oc_key = "OpenCore-RELEASE" if args.release else "OpenCore-DEBUG"
+    oc = extract(oc_key, files[oc_key])
+    trees = {key: extract(key, files[key]) for key in {row[1] for row in KEXTS}}
+
+    build_efi(EFI, oc, files, trees, args.release)
+    if args.variants:
+        variants = json.loads((ROOT / "variants.json").read_text())["variants"]
+        shutil.rmtree(BUILD / "variants", ignore_errors=True)
+        for key, v in variants.items():
+            if len(v["label"]) > 11 or not v["label"].isascii():
+                die(f"variant {key}: label {v['label']!r} must be <= 11 ASCII chars (FAT volume label)")
+            build_efi(BUILD / "variants" / key / "EFI", oc, files, trees, args.release, v)
+
     shutil.copy2(files["HeliPort.dmg"], BUILD / "HeliPort.dmg")
-    log(f"done: {EFI}  (+ build/HeliPort.dmg to install inside macOS for Wi-Fi)")
+    log(f"done: {EFI}{' + build/variants/*' if args.variants else ''}  (+ build/HeliPort.dmg for Wi-Fi in macOS)")
 
 
 if __name__ == "__main__":
