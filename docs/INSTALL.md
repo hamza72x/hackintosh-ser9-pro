@@ -16,17 +16,17 @@ Fedora uses the whole 1 TB NVMe, with XFS on LVM. **XFS cannot be shrunk**, so t
 | B. A USB SSD | Works; macOS boots from it through OpenCore on the stick or the SSD's own ESP. Slower. |
 | C. Wipe and repartition the internal disk | Reinstall Fedora with a smaller root, give the rest to macOS. |
 
-## 1. BIOS settings (`Del` at power-on; boot menu is `F7`)
+## 1. BIOS settings (`Del` at power-on; boot menu `F7`)
 
-| Setting | Value | Why |
-|---|---|---|
-| Secure Boot | Disabled (already) | OpenCore isn't signed |
-| CSM | Disabled | UEFI GOP framebuffer is the only display macOS gets |
-| Above 4G Decoding | Enabled (already, per BAR layout) | |
-| Resizable BAR | either (`ResizeAppleGpuBars = -1`) | |
-| IOMMU (AMD CBS → NBIO) | Disabled if the option exists | macOS has no AMD-Vi support |
-| Fast Boot | Disabled | so the USB stick is seen |
-| SVM | either | |
+Checked against this board's own BIOS image and its current settings; evidence in [hardware/BIOS.md](../hardware/BIOS.md). Only these need attention:
+
+| Change | Menu path | Now | Set to |
+|---|---|---|---|
+| **IOMMU** | Advanced → AMD CBS → NBIO Common Options | Auto (active) | **Disabled** |
+| **Fast Boot** (check) | Boot | can't be read from Linux; default Disabled | **Disabled** |
+| UMA Frame buffer Size (optional) | Advanced → AMD CBS → NBIO Common Options → GFX Configuration | 4G | 512M (frees ~3.5 GB for macOS) |
+
+Already right, leave alone: Secure Boot (off), Above 4G Decoding (on), Boot mode UEFI, XHCI Hand-off (on), SVM, AMD PBS. There is **no CSM option**: this firmware has no CSM at all. Never set iGPU Configuration to "iGPU Disabled": that removes the only display.
 
 ## 2. Build everything (on any Linux box)
 
@@ -41,7 +41,7 @@ The first `build.py` creates `local/smbios.json` (serial, MLB, UUID; ROM = the R
 
 ## 3. Boot the installer
 
-1. Plug the stick into a **rear USB-A port** (XHC0) and a monitor into HDMI.
+1. Leave the stick in the port it was written in (on 2026-11-30 it enumerated on controller XHC0 at USB 3 speed, which macOS drives natively). Connect a monitor to whichever output shows the BIOS logo: macOS reuses exactly that framebuffer.
 2. `F7` → pick the stick (UEFI entry).
 3. In OpenCore's menu pick **macOS Base System** (press Space if it's hidden).
 4. Verbose text scrolls. If it stops, photograph the last screen and see Troubleshooting.

@@ -1,0 +1,114 @@
+Program version: 1.6.1, Extraction mode: UEFI, SHA256: 08e4eea7a10317467d9c7084e789af8725056e2f3b584c9f6ca9eeecebf41b15
+0x8D58: FormSet Guid: ACA9F304-21E2-4852-9875-7FF4881D67A5, Title: "PCI Subsystem Settings", Help: "" { 0E A7 04 F3 A9 AC E2 21 52 48 98 75 7F F4 88 1D 67 A5 06 00 02 00 01 71 99 03 93 45 85 04 4B B4 5E 32 EB 83 26 04 0E }
+0x8D7F: 	Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Class, Class: 0x88 { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 03 88 00 }
+0x8D94: 	Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: SubClass, SubClass: 0x0 { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 04 00 00 }
+0x8DA9: 	DefaultStore DefaultId: 0x0, Name: "" { 5C 06 00 00 00 00 }
+0x8DAF: 	DefaultStore DefaultId: 0x1, Name: "" { 5C 06 00 00 01 00 }
+0x8DB5: 	VarStore Guid: ACA9F304-21E2-4852-9875-7FF4881D67A5, VarStoreId: 0xCCCC, Size: 0x6, Name: "PCI_COMMON" { 24 21 04 F3 A9 AC E2 21 52 48 98 75 7F F4 88 1D 67 A5 CC CC 06 00 50 43 49 5F 43 4F 4D 4D 4F 4E 00 }
+0x8DD6: 	Form FormId: 0x1, Title: "PCI Subsystem Settings" { 01 86 01 00 06 00 }
+0x8DDC: 		Subtitle Prompt: "00.00", Help: "", Flags: 0x0 { 02 87 43 00 00 00 00 }
+0x8DE3: 		End  { 29 02 }
+0x8DE5: 		Subtitle Prompt: "", Help: "", Flags: 0x0 { 02 87 02 00 00 00 00 }
+0x8DEC: 		End  { 29 02 }
+0x8DEE: 		Subtitle Prompt: "PCI Settings Common for all Devices:", Help: "", Flags: 0x0 { 02 87 07 00 00 00 00 }
+0x8DF5: 		End  { 29 02 }
+0x8DF7: 		SuppressIf  { 0A 82 }
+0x8DF9: 			Uint64 Value: 0x1 { 45 8A 01 00 00 00 00 00 00 00 }
+0x8E03: 				Uint64 Value: 0x0 { 45 0A 00 00 00 00 00 00 00 00 }
+0x8E0D: 				Equal  { 2F 02 }
+0x8E0F: 			End  { 29 02 }
+0x8E11: 			CheckBox Prompt: "Above 4G Decoding", Help: "Globally Enables or Disables 64bit capable Devices to be Decoded in Above 4G Address Space (Only if System Supports 64 bit PCI Decoding).", QuestionFlags: 0x10, QuestionId: 0x7006, VarStoreId: 0xCCCC, VarOffset: 0x1, Flags: 0x0, Default: Disabled, MfgDefault: Disabled { 06 8E 0C 00 0D 00 06 70 CC CC 01 00 10 00 }
+0x8E1F: 				Default DefaultId: 0x0 Value: 1 { 5B 06 00 00 00 01 }
+0x8E25: 			End  { 29 02 }
+0x8E27: 		End  { 29 02 }
+0x8E29: 		CheckBox Prompt: "Re-Size BAR Support", Help: "If system has Resizable BAR capable PCIe Devices, this option Enables or Disables Resizable BAR Support.", QuestionFlags: 0x10, QuestionId: 0x702B, VarStoreId: 0xCCCC, VarOffset: 0x2, Flags: 0x0, Default: Disabled, MfgDefault: Disabled { 06 8E 10 00 11 00 2B 70 CC CC 02 00 10 00 }
+0x8E37: 			Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x8E3D: 		End  { 29 02 }
+0x8E3F: 		SuppressIf  { 0A 82 }
+0x8E41: 			Uint64 Value: 0x1 { 45 8A 01 00 00 00 00 00 00 00 }
+0x8E4B: 				Uint64 Value: 0x0 { 45 0A 00 00 00 00 00 00 00 00 }
+0x8E55: 				Equal  { 2F 02 }
+0x8E57: 			End  { 29 02 }
+0x8E59: 			CheckBox Prompt: "SR-IOV Support", Help: "If system has SR-IOV capable PCIe Devices, this option Enables or Disables Single Root IO Virtualization Support.", QuestionFlags: 0x10, QuestionId: 0x7007, VarStoreId: 0xCCCC, VarOffset: 0x3, Flags: 0x0, Default: Disabled, MfgDefault: Disabled { 06 8E 12 00 13 00 07 70 CC CC 03 00 10 00 }
+0x8E67: 				Default DefaultId: 0x0 Value: 1 { 5B 06 00 00 00 01 }
+0x8E6D: 			End  { 29 02 }
+0x8E6F: 		End  { 29 02 }
+0x8E71: 		SuppressIf  { 0A 82 }
+0x8E73: 			Uint64 Value: 0x1 { 45 8A 01 00 00 00 00 00 00 00 }
+0x8E7D: 				Uint64 Value: 0x0 { 45 0A 00 00 00 00 00 00 00 00 }
+0x8E87: 				Equal  { 2F 02 }
+0x8E89: 			End  { 29 02 }
+0x8E8B: 			CheckBox Prompt: "BME DMA Mitigation", Help: "Re-enable Bus Master Attribute disabled during Pci enumeration for PCI Bridges after SMM Locked ", QuestionFlags: 0x10, QuestionId: 0x702A, VarStoreId: 0xCCCC, VarOffset: 0x4, Flags: 0x0, Default: Disabled, MfgDefault: Disabled { 06 8E 14 00 15 00 2A 70 CC CC 04 00 10 00 }
+0x8E99: 				Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x8E9F: 			End  { 29 02 }
+0x8EA1: 		End  { 29 02 }
+0x8EA3: 		SuppressIf  { 0A 82 }
+0x8EA5: 			Uint64 Value: 0x1 { 45 8A 01 00 00 00 00 00 00 00 }
+0x8EAF: 				Uint64 Value: 0x0 { 45 0A 00 00 00 00 00 00 00 00 }
+0x8EB9: 				Equal  { 2F 02 }
+0x8EBB: 			End  { 29 02 }
+0x8EBD: 			CheckBox Prompt: "Hot-Plug Support", Help: "Globally Enables or Disables Hot-Plug support for the entire System. If System has Hot-Plug capable Slots and this option set to Enabled, it provides a Setup screen for selecting PCI resource padding for Hot-Plug.", QuestionFlags: 0x10, QuestionId: 0x7008, VarStoreId: 0xCCCC, VarOffset: 0x0, Flags: 0x0, Default: Disabled, MfgDefault: Disabled { 06 8E 16 00 17 00 08 70 CC CC 00 00 10 00 }
+0x8ECB: 				Default DefaultId: 0x0 Value: 1 { 5B 06 00 00 00 01 }
+0x8ED1: 			End  { 29 02 }
+0x8ED3: 		End  { 29 02 }
+0x8ED5: 		SuppressIf  { 0A 82 }
+0x8ED7: 			Uint64 Value: 0x0 { 45 8A 00 00 00 00 00 00 00 00 }
+0x8EE1: 				Uint64 Value: 0x0 { 45 0A 00 00 00 00 00 00 00 00 }
+0x8EEB: 				Equal  { 2F 02 }
+0x8EED: 			End  { 29 02 }
+0x8EEF: 			CheckBox Prompt: "Don't Reset VC-TC Mapping", Help: "If system has Virtual Channels, Software can reset Traffic Class mapping through the Virtual Channels to it's default state. Setting this option to Enabled will not modify VC Resources.", QuestionFlags: 0x10, QuestionId: 0x7029, VarStoreId: 0xCCCC, VarOffset: 0x5, Flags: 0x0, Default: Disabled, MfgDefault: Disabled { 06 8E 18 00 19 00 29 70 CC CC 05 00 10 00 }
+0x8EFD: 				Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x8F03: 			End  { 29 02 }
+0x8F05: 		End  { 29 02 }
+0x8F07: 		Subtitle Prompt: "", Help: "", Flags: 0x0 { 02 87 02 00 00 00 00 }
+0x8F0E: 		End  { 29 02 }
+0x8F10: 		Subtitle Prompt: "Change Settings of the Following PCI Devices:", Help: "", Flags: 0x0 { 02 87 08 00 00 00 00 }
+0x8F17: 		End  { 29 02 }
+0x8F19: 		Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Label, LabelNumber: 0x65 { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 00 01 01 }
+0x8F2E: 		Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Label, LabelNumber: 0x66 { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 00 02 01 }
+0x8F43: 		Subtitle Prompt: "", Help: "", Flags: 0x0 { 02 87 02 00 00 00 00 }
+0x8F4A: 		End  { 29 02 }
+0x8F4C: 		Subtitle Prompt: "WARNING: Changing PCI Device(s) settings may", Help: "", Flags: 0x0 { 02 87 09 00 00 00 00 }
+0x8F53: 		End  { 29 02 }
+0x8F55: 		Subtitle Prompt: "have unwanted side effects! System may HANG!", Help: "", Flags: 0x0 { 02 87 0A 00 00 00 00 }
+0x8F5C: 		End  { 29 02 }
+0x8F5E: 		Subtitle Prompt: "PROCEED WITH CAUTION.", Help: "", Flags: 0x0 { 02 87 0B 00 00 00 00 }
+0x8F65: 		End  { 29 02 }
+0x8F67: 	End  { 29 02 }
+0x8F69: 	Form FormId: 0x2, Title: "PCI Device Settings" { 01 86 02 00 1A 00 }
+0x8F6F: 		Subtitle Prompt: "n/a", Help: "", Flags: 0x0 { 02 87 21 00 00 00 00 }
+0x8F76: 		End  { 29 02 }
+0x8F78: 		Subtitle Prompt: "n/a", Help: "", Flags: 0x0 { 02 87 22 00 00 00 00 }
+0x8F7F: 		End  { 29 02 }
+0x8F81: 		Subtitle Prompt: "n/a", Help: "", Flags: 0x0 { 02 87 23 00 00 00 00 }
+0x8F88: 		End  { 29 02 }
+0x8F8A: 		Subtitle Prompt: "", Help: "", Flags: 0x0 { 02 87 02 00 00 00 00 }
+0x8F91: 		End  { 29 02 }
+0x8F93: 		Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Label, LabelNumber: 0xC9 { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 00 01 02 }
+0x8FA8: 		Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Label, LabelNumber: 0xCA { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 00 02 02 }
+0x8FBD: 	End  { 29 02 }
+0x8FBF: 	Form FormId: 0x3, Title: "PCI Express GEN 1 Settings" { 01 86 03 00 1B 00 }
+0x8FC5: 		Subtitle Prompt: "PCI Express GEN 1 Settings", Help: "", Flags: 0x0 { 02 87 1B 00 00 00 00 }
+0x8FCC: 		End  { 29 02 }
+0x8FCE: 		Subtitle Prompt: "", Help: "", Flags: 0x0 { 02 87 02 00 00 00 00 }
+0x8FD5: 		End  { 29 02 }
+0x8FD7: 		Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Label, LabelNumber: 0x12D { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 00 01 03 }
+0x8FEC: 		Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Label, LabelNumber: 0x12E { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 00 02 03 }
+0x9001: 	End  { 29 02 }
+0x9003: 	Form FormId: 0x4, Title: "PCI Express GEN 2 Settings" { 01 86 04 00 1C 00 }
+0x9009: 		Subtitle Prompt: "PCI Express GEN 2 Settings", Help: "", Flags: 0x0 { 02 87 1C 00 00 00 00 }
+0x9010: 		End  { 29 02 }
+0x9012: 		Subtitle Prompt: "", Help: "", Flags: 0x0 { 02 87 02 00 00 00 00 }
+0x9019: 		End  { 29 02 }
+0x901B: 		Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Label, LabelNumber: 0x191 { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 00 01 04 }
+0x9030: 		Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Label, LabelNumber: 0x192 { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 00 02 04 }
+0x9045: 	End  { 29 02 }
+0x9047: 	Form FormId: 0x5, Title: "PCI Hot-Plug Settings" { 01 86 05 00 1D 00 }
+0x904D: 		Subtitle Prompt: "PCI Hot-Plug Settings", Help: "", Flags: 0x0 { 02 87 1D 00 00 00 00 }
+0x9054: 		End  { 29 02 }
+0x9056: 		Subtitle Prompt: "", Help: "", Flags: 0x0 { 02 87 02 00 00 00 00 }
+0x905D: 		End  { 29 02 }
+0x905F: 		Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Label, LabelNumber: 0x1F5 { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 00 01 05 }
+0x9074: 		Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Label, LabelNumber: 0x1F6 { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 00 02 05 }
+0x9089: 	End  { 29 02 }
+0x908B: End  { 29 02 }

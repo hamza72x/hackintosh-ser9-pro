@@ -1,0 +1,1459 @@
+Program version: 1.6.1, Extraction mode: UEFI, SHA256: f0cc428be20ce8578b0cc38d68eda901025eced21d73574acbdd0a04d9da53eb
+0x65B8: FormSet Guid: B863B959-0EC6-4033-99C1-8FD89F040222, Title: "AMD PBS", Help: "AMD PBS Setup Page" { 0E A7 59 B9 63 B8 C6 0E 33 40 99 C1 8F D8 9F 04 02 22 02 00 03 00 01 71 99 03 93 45 85 04 4B B4 5E 32 EB 83 26 04 0E }
+0x65DF: 	Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Class, Class: 0x1 { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 03 01 00 }
+0x65F4: 	Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: SubClass, SubClass: 0x0 { 5F 15 35 17 0B 0F A0 87 93 41 B2 66 53 8C 38 AF 48 CE 04 00 00 }
+0x6609: 	DefaultStore DefaultId: 0x0, Name: "" { 5C 06 00 00 00 00 }
+0x660F: 	DefaultStore DefaultId: 0x1, Name: "" { 5C 06 00 00 01 00 }
+0x6615: 	VarStore Guid: A339D746-F678-49B3-9FC7-54CE0F9DF226, VarStoreId: 0x1, Size: 0x180, Name: "AMD_PBS_SETUP" { 24 24 46 D7 39 A3 78 F6 B3 49 9F C7 54 CE 0F 9D F2 26 01 00 80 01 41 4D 44 5F 50 42 53 5F 53 45 54 55 50 00 }
+0x6639: 	Form FormId: 0xB, Title: "AMD PBS Option" { 01 86 0B 00 04 00 }
+0x663F: 		OneOf Prompt: "NVMe RAID mode", Help: "Enable or disable NVMe RAID mode. Please setting the 'PCIe/GFX Lanes Configuration' item according to the RAID configuration", QuestionFlags: 0x10, QuestionId: 0x1, VarStoreId: 0x1, VarOffset: 0x45, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 AD 01 AF 01 01 00 01 00 45 00 10 10 00 01 00 }
+0x6650: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6657: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x665E: 		End  { 29 02 }
+0x6660: 		SuppressIf  { 0A 82 }
+0x6662: 			Uint64 Value: 0x1 { 45 0A 01 00 00 00 00 00 00 00 }
+0x666C: 			Ref Prompt: "AMD Firmware Version", Help: "Show all of AMD Firmware Version", QuestionFlags: 0x0, QuestionId: 0x2, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0xC { 0F 0F 4A 01 4B 01 02 00 00 00 FF FF 00 0C 00 }
+0x667B: 			Ref Prompt: "PCI Express Configurations", Help: "PCI Express Configurations", QuestionFlags: 0x0, QuestionId: 0x3, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0xD { 0F 0F 6B 02 6C 02 03 00 00 00 FF FF 00 0D 00 }
+0x668A: 			Ref Prompt: "Power Saving Configurations", Help: "Power Saving Configurations", QuestionFlags: 0x0, QuestionId: 0x4, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0xE { 0F 0F 6D 02 6E 02 04 00 00 00 FF FF 00 0E 00 }
+0x6699: 			Ref Prompt: "Graphics Configurations", Help: "Graphics Configurations", QuestionFlags: 0x0, QuestionId: 0x5, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0xF { 0F 0F 6F 02 70 02 05 00 00 00 FF FF 00 0F 00 }
+0x66A8: 			Ref Prompt: "Display Configurations", Help: "Display Configurations", QuestionFlags: 0x0, QuestionId: 0x6, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x10 { 0F 0F 71 02 72 02 06 00 00 00 FF FF 00 10 00 }
+0x66B7: 			Ref Prompt: "USB/Thunderbolt Configurations", Help: "USB/Thunderbolt Configurations", QuestionFlags: 0x0, QuestionId: 0x7, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x17 { 0F 0F 7F 02 80 02 07 00 00 00 FF FF 00 17 00 }
+0x66C6: 			Ref Prompt: "USB TypeC Security Mode Configurations", Help: "USB TypeC Security Mode Configurations", QuestionFlags: 0x0, QuestionId: 0x8, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x18 { 0F 0F 81 02 82 02 08 00 00 00 FF FF 00 18 00 }
+0x66D5: 			Ref Prompt: "Audio Configurations", Help: "Audio Configurations", QuestionFlags: 0x0, QuestionId: 0x9, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11 { 0F 0F 73 02 74 02 09 00 00 00 FF FF 00 11 00 }
+0x66E4: 			Ref Prompt: "I2C Configurations", Help: "I2C Configurations", QuestionFlags: 0x0, QuestionId: 0xA, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x12 { 0F 0F 75 02 76 02 0A 00 00 00 FF FF 00 12 00 }
+0x66F3: 			Ref Prompt: "Thermal Configurations", Help: "Thermal Configurations", QuestionFlags: 0x0, QuestionId: 0xB, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x13 { 0F 0F 77 02 78 02 0B 00 00 00 FF FF 00 13 00 }
+0x6702: 			Ref Prompt: "MP2 Configurations", Help: "MP2 Configurations", QuestionFlags: 0x0, QuestionId: 0xC, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x14 { 0F 0F 79 02 7A 02 0C 00 00 00 FF FF 00 14 00 }
+0x6711: 			Ref Prompt: "EC/PD Configurations", Help: "EC/PD Configurations", QuestionFlags: 0x0, QuestionId: 0xD, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x15 { 0F 0F 7B 02 7C 02 0D 00 00 00 FF FF 00 15 00 }
+0x6720: 			Ref Prompt: "Debug Configurations", Help: "Debug Configurations", QuestionFlags: 0x0, QuestionId: 0xE, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x16 { 0F 0F 7D 02 7E 02 0E 00 00 00 FF FF 00 16 00 }
+0x672F: 			SuppressIf  { 0A 82 }
+0x6731: 				EqIdVal QuestionId: 0xBC, Value: 0x31 { 12 86 BC 00 31 00 }
+0x6737: 					Not  { 17 02 }
+0x6739: 					EqIdVal QuestionId: 0xBC, Value: 0x20 { 12 06 BC 00 20 00 }
+0x673F: 					Not  { 17 02 }
+0x6741: 					And  { 15 02 }
+0x6743: 					EqIdVal QuestionId: 0xBC, Value: 0x45 { 12 06 BC 00 45 00 }
+0x6749: 					Not  { 17 02 }
+0x674B: 					And  { 15 02 }
+0x674D: 					EqIdVal QuestionId: 0xBC, Value: 0x46 { 12 06 BC 00 46 00 }
+0x6753: 					Not  { 17 02 }
+0x6755: 					And  { 15 02 }
+0x6757: 				End  { 29 02 }
+0x6759: 				OneOf Prompt: "Enable SLT check", Help: "Enable SLT check", QuestionFlags: 0x14, QuestionId: 0xF, VarStoreId: 0x1, VarOffset: 0x61, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x2, Step: 0x0 { 05 91 F5 01 F5 01 0F 00 01 00 61 00 14 10 00 02 00 }
+0x676A: 					OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6771: 					OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x6778: 					OneOfOption Option: "Force SLT check halt" Value: 2 { 09 07 F6 01 00 00 02 }
+0x677F: 				End  { 29 02 }
+0x6781: 			End  { 29 02 }
+0x6783: 			OneOf Prompt: "Above 4GB MMIO Limit", Help: "Select Above 4GB MMIO Limit to 35~48bits limit.", QuestionFlags: 0x14, QuestionId: 0x10, VarStoreId: 0x1, VarOffset: 0x31, Flags: 0x10, Size: 8, Min: 0x23, Max: 0x30, Step: 0x0 { 05 91 8E 01 8F 01 10 00 01 00 31 00 14 10 23 30 00 }
+0x6794: 				OneOfOption Option: "35bit (32GB)" Value: 35 { 09 07 90 01 00 00 23 }
+0x679B: 				OneOfOption Option: "36bit (64GB)" Value: 36 { 09 07 91 01 00 00 24 }
+0x67A2: 				OneOfOption Option: "37bit (128GB)" Value: 37 { 09 07 92 01 00 00 25 }
+0x67A9: 				OneOfOption Option: "38bit (256GB)" Value: 38 { 09 07 93 01 00 00 26 }
+0x67B0: 				OneOfOption Option: "39bit (512GB)" Value: 39 { 09 07 94 01 00 00 27 }
+0x67B7: 				OneOfOption Option: "40bit (1TB)" Value: 40, Default { 09 07 95 01 10 00 28 }
+0x67BE: 				OneOfOption Option: "41bit (2TB)" Value: 41 { 09 07 96 01 00 00 29 }
+0x67C5: 				OneOfOption Option: "42bit (4TB)" Value: 42 { 09 07 97 01 00 00 2A }
+0x67CC: 				OneOfOption Option: "43bit (8TB)" Value: 43 { 09 07 98 01 00 00 2B }
+0x67D3: 				OneOfOption Option: "44bit (16TB)" Value: 44 { 09 07 99 01 00 00 2C }
+0x67DA: 				OneOfOption Option: "45bit (32TB)" Value: 45 { 09 07 9A 01 00 00 2D }
+0x67E1: 				OneOfOption Option: "46bit (64TB)" Value: 46 { 09 07 9B 01 00 00 2E }
+0x67E8: 				OneOfOption Option: "47bit (128TB)" Value: 47 { 09 07 9C 01 00 00 2F }
+0x67EF: 				OneOfOption Option: "48bit (256TB)" Value: 48 { 09 07 9D 01 00 00 30 }
+0x67F6: 			End  { 29 02 }
+0x67F8: 			OneOf Prompt: "Wireless LAN Recovery", Help: "Wireless LAN Recovery suppport Enable/Disable", QuestionFlags: 0x14, QuestionId: 0x11, VarStoreId: 0x1, VarOffset: 0x3E, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x2, Step: 0x0 { 05 91 B0 00 B1 00 11 00 01 00 3E 00 14 10 00 02 00 }
+0x6809: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6810: 				OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x6817: 				OneOfOption Option: "Dummy reset" Value: 2 { 09 07 B8 00 00 00 02 }
+0x681E: 			End  { 29 02 }
+0x6820: 			OneOf Prompt: "Wireless LAN Country Code", Help: "Wireless LAN Country Code set", QuestionFlags: 0x14, QuestionId: 0x12, VarStoreId: 0x1, VarOffset: 0xF4, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x2, Step: 0x0 { 05 91 B2 00 B3 00 12 00 01 00 F4 00 14 10 00 02 00 }
+0x6831: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6838: 				OneOfOption Option: "Country Code USA" Value: 1 { 09 07 B4 00 00 00 01 }
+0x683F: 				OneOfOption Option: "Country Code China" Value: 2 { 09 07 B5 00 00 00 02 }
+0x6846: 			End  { 29 02 }
+0x6848: 			OneOf Prompt: "Bluetooth PLDR", Help: "Bluetooth PLDR suppport Enable/Disable", QuestionFlags: 0x14, QuestionId: 0x13, VarStoreId: 0x1, VarOffset: 0x73, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x2, Step: 0x0 { 05 91 B6 00 B7 00 13 00 01 00 73 00 14 10 00 02 00 }
+0x6859: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6860: 				OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x6867: 				OneOfOption Option: "Dummy reset" Value: 2 { 09 07 B8 00 00 00 02 }
+0x686E: 			End  { 29 02 }
+0x6870: 			OneOf Prompt: "Wireless Button", Help: "Enable/Disable Wireless Button", QuestionFlags: 0x14, QuestionId: 0x14, VarStoreId: 0x1, VarOffset: 0x75, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x3, Step: 0x0 { 05 91 25 02 26 02 14 00 01 00 75 00 14 10 00 03 00 }
+0x6881: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6888: 				OneOfOption Option: "HID Based" Value: 3 { 09 07 27 02 00 00 03 }
+0x688F: 			End  { 29 02 }
+0x6891: 			OneOf Prompt: "Processor Aggregator Device", Help: "Enable/Disable Processor Aggregator Device", QuestionFlags: 0x14, QuestionId: 0x15, VarStoreId: 0x1, VarOffset: 0x62, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 F7 01 F8 01 15 00 01 00 62 00 14 10 00 01 00 }
+0x68A2: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x68A9: 				OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x68B0: 			End  { 29 02 }
+0x68B2: 			SuppressIf  { 0A 82 }
+0x68B4: 				EqIdVal QuestionId: 0x15, Value: 0x0 { 12 06 15 00 00 00 }
+0x68BA: 				OneOf Prompt: " Core Count Control", Help: "Enable/Disable Core Count Control", QuestionFlags: 0x14, QuestionId: 0x16, VarStoreId: 0x1, VarOffset: 0x63, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 FB 01 FC 01 16 00 01 00 63 00 14 10 00 01 00 }
+0x68CB: 					OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x68D2: 					OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x68D9: 				End  { 29 02 }
+0x68DB: 			End  { 29 02 }
+0x68DD: 			SuppressIf  { 0A 82 }
+0x68DF: 				EqIdVal QuestionId: 0x15, Value: 0x0 { 12 86 15 00 00 00 }
+0x68E5: 					EqIdVal QuestionId: 0x16, Value: 0x0 { 12 06 16 00 00 00 }
+0x68EB: 					Or  { 16 02 }
+0x68ED: 				End  { 29 02 }
+0x68EF: 				Numeric Prompt: "  Core Count SW_SCI_GPE_ID", Help: "Select Core Count SW_SCI_GPE_ID range:0 ~ 31, default:25", QuestionFlags: 0x0, QuestionId: 0x17, VarStoreId: 0x1, VarOffset: 0x74, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1F, Step: 0x0 { 07 91 FD 01 FE 01 17 00 01 00 74 00 00 10 00 1F 00 }
+0x6900: 					Default DefaultId: 0x0 Value: 25 { 5B 06 00 00 00 19 }
+0x6906: 				End  { 29 02 }
+0x6908: 			End  { 29 02 }
+0x690A: 			OneOf Prompt: "APIC Software Enable", Help: "Enable/Disable APIC Software Enable", QuestionFlags: 0x14, QuestionId: 0x18, VarStoreId: 0x1, VarOffset: 0x85, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 F9 01 FA 01 18 00 01 00 85 00 14 10 00 01 00 }
+0x691B: 				OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6922: 				OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x6929: 			End  { 29 02 }
+0x692B: 			OneOf Prompt: "Dynamic P3T limit", Help: "Set PEAK_PACKAGE_POWER_LIMIT dynamically at runtime by considering system overall power limit", QuestionFlags: 0x14, QuestionId: 0x19, VarStoreId: 0x1, VarOffset: 0xA9, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x2, Step: 0x0 { 05 91 8D 02 8E 02 19 00 01 00 A9 00 14 10 00 02 00 }
+0x693C: 				OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6943: 				OneOfOption Option: "Enable for DC-only case (include fake DC)" Value: 1, Default { 09 07 8F 02 10 00 01 }
+0x694A: 				OneOfOption Option: "Enabled " Value: 2 { 09 07 07 00 00 00 02 }
+0x6951: 			End  { 29 02 }
+0x6953: 			OneOf Prompt: "Dynamic LID", Help: "Dynamic LID", QuestionFlags: 0x14, QuestionId: 0x1A, VarStoreId: 0x1, VarOffset: 0xDF, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 90 02 91 02 1A 00 01 00 DF 00 14 10 00 01 00 }
+0x6964: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x696B: 				OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x6972: 			End  { 29 02 }
+0x6974: 			OneOf Prompt: "HDMI 3.0G Tx SLEW", Help: "HDMI 3.0G Tx SLEW", QuestionFlags: 0x14, QuestionId: 0x1B, VarStoreId: 0x1, VarOffset: 0xE4, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 94 02 95 02 1B 00 01 00 E4 00 14 10 00 01 00 }
+0x6985: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x698C: 				OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x6993: 			End  { 29 02 }
+0x6995: 			GrayOutIf  { 19 82 }
+0x6997: 				EqIdVal QuestionId: 0x1B, Value: 0x0 { 12 06 1B 00 00 00 }
+0x699D: 				Numeric Prompt: "HDMI 3.0G Tx Slew Control Value", Help: "HDMI 3.0G Tx Slew Control Value (0 ~ 255)", QuestionFlags: 0x0, QuestionId: 0x1C, VarStoreId: 0x1, VarOffset: 0xE5, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0 { 07 91 96 02 97 02 1C 00 01 00 E5 00 00 10 00 FF 00 }
+0x69AE: 					Default DefaultId: 0x0 Value: 20 { 5B 06 00 00 00 14 }
+0x69B4: 				End  { 29 02 }
+0x69B6: 			End  { 29 02 }
+0x69B8: 			OneOf Prompt: "Control Method Button Support", Help: "Select Button programming model", QuestionFlags: 0x14, QuestionId: 0x1D, VarStoreId: 0x1, VarOffset: 0xED, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 A7 02 A8 02 1D 00 01 00 ED 00 14 10 00 01 00 }
+0x69C9: 				OneOfOption Option: "Legacy Power Button (PNP0C0C)" Value: 0 { 09 07 A9 02 00 00 00 }
+0x69D0: 				OneOfOption Option: "Generic Button (ACPI0011)" Value: 1, Default { 09 07 AA 02 10 00 01 }
+0x69D7: 			End  { 29 02 }
+0x69D9: 		End  { 29 02 }
+0x69DB: 	End  { 29 02 }
+0x69DD: 	Form FormId: 0xC, Title: "AMD Firmware Version" { 01 86 0C 00 4A 01 }
+0x69E3: 		Subtitle Prompt: "AMD Firmware Version", Help: "", Flags: 0x0 { 02 87 4A 01 00 00 00 }
+0x69EA: 		End  { 29 02 }
+0x69EC: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x69F3: 		End  { 29 02 }
+0x69F5: 		Text Prompt: "AGESA Version", Help: " ", Text: "0" { 03 08 4C 01 05 00 4D 01 }
+0x69FD: 		Text Prompt: "PSP BootLoader Version", Help: " ", Text: "0" { 03 08 4E 01 05 00 4F 01 }
+0x6A05: 		Text Prompt: "PSP SecureOS Version", Help: " ", Text: "0" { 03 08 50 01 05 00 51 01 }
+0x6A0D: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x6A14: 		End  { 29 02 }
+0x6A16: 		Text Prompt: "ABL Version", Help: " ", Text: "0" { 03 08 52 01 05 00 53 01 }
+0x6A1E: 		Text Prompt: "APCB Version", Help: " ", Text: "0" { 03 08 54 01 05 00 55 01 }
+0x6A26: 		Text Prompt: "APOB Version", Help: " ", Text: "0" { 03 08 56 01 05 00 57 01 }
+0x6A2E: 		Text Prompt: "DF Rib Version", Help: " ", Text: "0" { 03 08 58 01 05 00 59 01 }
+0x6A36: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x6A3D: 		End  { 29 02 }
+0x6A3F: 		Text Prompt: "Ucode Patch Version", Help: " ", Text: "0" { 03 08 5A 01 05 00 5B 01 }
+0x6A47: 		Text Prompt: "S3 Image ID", Help: " ", Text: "0" { 03 08 5C 01 05 00 5D 01 }
+0x6A4F: 		Text Prompt: "SMU FW Version", Help: " ", Text: "0" { 03 08 5E 01 05 00 5F 01 }
+0x6A57: 		Text Prompt: "ZSC FW Version", Help: " ", Text: "0" { 03 08 60 01 05 00 61 01 }
+0x6A5F: 		Text Prompt: "MPIO FW Version", Help: " ", Text: "0" { 03 08 62 01 05 00 63 01 }
+0x6A67: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x6A6E: 		End  { 29 02 }
+0x6A70: 		Text Prompt: "MP2 FW Version", Help: " ", Text: "0" { 03 08 64 01 05 00 65 01 }
+0x6A78: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x6A7F: 		End  { 29 02 }
+0x6A81: 		Text Prompt: "XHCI FW Version", Help: " ", Text: "0" { 03 08 66 01 05 00 67 01 }
+0x6A89: 		Text Prompt: "", Help: " ", Text: "0" { 03 08 68 01 05 00 69 01 }
+0x6A91: 		Text Prompt: "", Help: " ", Text: "0" { 03 08 6A 01 05 00 6B 01 }
+0x6A99: 		Text Prompt: "IMU FW Version", Help: " ", Text: "0" { 03 08 6C 01 05 00 6D 01 }
+0x6AA1: 		Text Prompt: "VBIOS FW Version", Help: " ", Text: "0" { 03 08 6E 01 05 00 6F 01 }
+0x6AA9: 		Text Prompt: "GOP Driver Version", Help: " ", Text: "0" { 03 08 70 01 05 00 71 01 }
+0x6AB1: 		SuppressIf  { 0A 82 }
+0x6AB3: 			Uint64 Value: 0x1 { 45 0A 01 00 00 00 00 00 00 00 }
+0x6ABD: 			Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x6AC4: 			End  { 29 02 }
+0x6AC6: 			Text Prompt: "EC FW Version", Help: " ", Text: "0" { 03 08 72 01 05 00 73 01 }
+0x6ACE: 			Text Prompt: "EDKII Version", Help: " ", Text: "0" { 03 08 74 01 05 00 75 01 }
+0x6AD6: 			Text Prompt: "PD0 FW Version", Help: " ", Text: "0" { 03 08 76 01 05 00 77 01 }
+0x6ADE: 			Text Prompt: "PD0 Custom", Help: " ", Text: "0" { 03 08 78 01 05 00 79 01 }
+0x6AE6: 			Text Prompt: "PD0 SKU", Help: " ", Text: "0" { 03 08 7A 01 05 00 7B 01 }
+0x6AEE: 			Text Prompt: "PD0 Mini Type", Help: " ", Text: "0" { 03 08 7C 01 05 00 7D 01 }
+0x6AF6: 			Text Prompt: "Re-timer", Help: " ", Text: "0" { 03 08 7E 01 05 00 7F 01 }
+0x6AFE: 			Text Prompt: "PD1 FW Version", Help: " ", Text: "0" { 03 08 80 01 05 00 81 01 }
+0x6B06: 			Text Prompt: "PD1 Custom", Help: " ", Text: "0" { 03 08 82 01 05 00 83 01 }
+0x6B0E: 			Text Prompt: "PD1 SKU", Help: " ", Text: "0" { 03 08 84 01 05 00 85 01 }
+0x6B16: 			Text Prompt: "PD1 Mini Type", Help: " ", Text: "0" { 03 08 86 01 05 00 87 01 }
+0x6B1E: 			Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x6B25: 			End  { 29 02 }
+0x6B27: 			Text Prompt: "AIM-T(MPM) Part1 FW Version", Help: " ", Text: "0" { 03 08 8A 01 05 00 8B 01 }
+0x6B2F: 			Text Prompt: "AIM-T(MPM) Part2 FW Version", Help: " ", Text: "0" { 03 08 8C 01 05 00 8D 01 }
+0x6B37: 		End  { 29 02 }
+0x6B39: 	End  { 29 02 }
+0x6B3B: 	Form FormId: 0xD, Title: "PCI Express Configurations" { 01 86 0D 00 6B 02 }
+0x6B41: 		Subtitle Prompt: "PCI Express Configurations", Help: "", Flags: 0x0 { 02 87 6B 02 00 00 00 }
+0x6B48: 		End  { 29 02 }
+0x6B4A: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x6B51: 		End  { 29 02 }
+0x6B53: 		OneOf Prompt: "Pcie Dxio Timing ControlEnable", Help: "Pcie Dxio Timing Control Enable
+  Custom: Customize timing
+  Disabled: DXIO default ", QuestionFlags: 0x10, QuestionId: 0x1E, VarStoreId: 0x1, VarOffset: 0x9C, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xF, Step: 0x0 { 05 91 83 02 84 02 1E 00 01 00 9C 00 10 10 00 0F 00 }
+0x6B64: 			OneOfOption Option: "Auto" Value: 15, Default { 09 07 09 00 10 00 0F }
+0x6B6B: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x6B72: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6B79: 		End  { 29 02 }
+0x6B7B: 		SuppressIf  { 0A 82 }
+0x6B7D: 			EqIdVal QuestionId: 0x1E, Value: 0x1 { 12 86 1E 00 01 00 }
+0x6B83: 				Not  { 17 02 }
+0x6B85: 			End  { 29 02 }
+0x6B87: 			Numeric Prompt: "PCIE Link Receiver Detection Polling", Help: "ex; 200000 micro second ", QuestionFlags: 0x10, QuestionId: 0x1F, VarStoreId: 0x1, VarOffset: 0x9D, Flags: 0x22, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0 { 07 9A 85 02 86 02 1F 00 01 00 9D 00 10 22 00 00 00 00 FF FF FF FF 00 00 00 00 }
+0x6BA1: 				Default DefaultId: 0x0 Value: 0 { 5B 09 00 00 02 00 00 00 00 }
+0x6BAA: 			End  { 29 02 }
+0x6BAC: 		End  { 29 02 }
+0x6BAE: 		SuppressIf  { 0A 82 }
+0x6BB0: 			EqIdVal QuestionId: 0x1E, Value: 0x1 { 12 86 1E 00 01 00 }
+0x6BB6: 				Not  { 17 02 }
+0x6BB8: 			End  { 29 02 }
+0x6BBA: 			Numeric Prompt: "PCIE Link L0 Polling", Help: "ex; 200000 micro second ", QuestionFlags: 0x10, QuestionId: 0x20, VarStoreId: 0x1, VarOffset: 0xA1, Flags: 0x22, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0 { 07 9A 87 02 88 02 20 00 01 00 A1 00 10 22 00 00 00 00 FF FF FF FF 00 00 00 00 }
+0x6BD4: 				Default DefaultId: 0x0 Value: 0 { 5B 09 00 00 02 00 00 00 00 }
+0x6BDD: 			End  { 29 02 }
+0x6BDF: 		End  { 29 02 }
+0x6BE1: 		OneOf Prompt: "Enable power sequence of WWAN Fibocom L860 R+ support", Help: "To enable/disable power sequence of WWAN Fibocom L860 R+ support", QuestionFlags: 0x14, QuestionId: 0x21, VarStoreId: 0x1, VarOffset: 0xA5, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x2, Step: 0x0 { 05 91 89 02 8A 02 21 00 01 00 A5 00 14 10 00 02 00 }
+0x6BF2: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6BF9: 			OneOfOption Option: "Support Device1(Fibocom)" Value: 1 { 09 07 8B 02 00 00 01 }
+0x6C00: 			OneOfOption Option: "Support Device2(Quectel)" Value: 2 { 09 07 8C 02 00 00 02 }
+0x6C07: 		End  { 29 02 }
+0x6C09: 		SuppressIf  { 0A 82 }
+0x6C0B: 			EqIdVal QuestionId: 0xA8, Value: 0x1 { 12 06 A8 00 01 00 }
+0x6C11: 			OneOf Prompt: "PCIE x4 DT Slot Power Enable", Help: "Enable or disable the power of PCIE x4 DT Slot Power Enable
+
+Mutually exclusive with M.2 SSD1 Power Enable", QuestionFlags: 0x14, QuestionId: 0x7DD, VarStoreId: 0x1, VarOffset: 0xC, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 D3 00 D4 00 DD 07 01 00 0C 00 14 10 00 01 00 }
+0x6C22: 				OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6C29: 				OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x6C30: 			End  { 29 02 }
+0x6C32: 		End  { 29 02 }
+0x6C34: 		OneOf Prompt: "M.2 SSD1 Power Enable", Help: "Enable or disable the power of M.2 SSD1
+
+Mutually exclusive with DT Slot Power Enable", QuestionFlags: 0x14, QuestionId: 0x7E8, VarStoreId: 0x1, VarOffset: 0x5C, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 D8 00 D9 00 E8 07 01 00 5C 00 14 10 00 01 00 }
+0x6C45: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6C4C: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x6C53: 		End  { 29 02 }
+0x6C55: 		OneOf Prompt: "WLAN Power Enable", Help: "Enable or disable the power of WLAN
+
+Mutually exclusive with WWAN Power Enable when WLAN is x2 lanes", QuestionFlags: 0x14, QuestionId: 0x7FF, VarStoreId: 0x1, VarOffset: 0xD, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x2, Step: 0x0 { 05 91 DA 00 DB 00 FF 07 01 00 0D 00 14 10 00 02 00 }
+0x6C66: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6C6D: 			OneOfOption Option: "x1" Value: 1, Default { 09 07 92 02 10 00 01 }
+0x6C74: 			OneOfOption Option: "x2" Value: 2 { 09 07 93 02 00 00 02 }
+0x6C7B: 		End  { 29 02 }
+0x6C7D: 		OneOf Prompt: "WWAN Power Enable", Help: "Enable or disable the power of WWAN
+
+Mutually exclusive with WLAN Power Enable when WWAN is x2 lanes", QuestionFlags: 0x14, QuestionId: 0x7FB, VarStoreId: 0x1, VarOffset: 0xF, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x2, Step: 0x0 { 05 91 DC 00 DD 00 FB 07 01 00 0F 00 14 10 00 02 00 }
+0x6C8E: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6C95: 			OneOfOption Option: "x1" Value: 1, Default { 09 07 92 02 10 00 01 }
+0x6C9C: 			OneOfOption Option: "x2" Value: 2 { 09 07 93 02 00 00 02 }
+0x6CA3: 		End  { 29 02 }
+0x6CA5: 		OneOf Prompt: "SD Card Reader Power Enable", Help: "Enable or disable the power of SD", QuestionFlags: 0x14, QuestionId: 0x22, VarStoreId: 0x1, VarOffset: 0x5E, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 C1 00 C2 00 22 00 01 00 5E 00 14 10 00 01 00 }
+0x6CB6: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6CBD: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x6CC4: 		End  { 29 02 }
+0x6CC6: 		OneOf Prompt: "GbE Power Enable", Help: "Enable or disable the power of GbE Power", QuestionFlags: 0x14, QuestionId: 0x23, VarStoreId: 0x1, VarOffset: 0xE, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 BD 00 BE 00 23 00 01 00 0E 00 14 10 00 01 00 }
+0x6CD7: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6CDE: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x6CE5: 		End  { 29 02 }
+0x6CE7: 		OneOf Prompt: "M.2 SSD0 Power Enable", Help: "Enable or disable the power of M.2 SSD0", QuestionFlags: 0x14, QuestionId: 0x24, VarStoreId: 0x1, VarOffset: 0x5B, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 D5 00 D6 00 24 00 01 00 5B 00 14 10 00 01 00 }
+0x6CF8: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6CFF: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x6D06: 		End  { 29 02 }
+0x6D08: 		OneOf Prompt: "Save Restore DXIO Feature", Help: "Enabled/Disabled Save Restore DXIO Feature. Auto will use PCD default setting.", QuestionFlags: 0x14, QuestionId: 0x25, VarStoreId: 0x1, VarOffset: 0x22, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xF, Step: 0x0 { 05 91 AB 02 AC 02 25 00 01 00 22 00 14 10 00 0F 00 }
+0x6D19: 			OneOfOption Option: "Auto" Value: 15, Default { 09 07 09 00 10 00 0F }
+0x6D20: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6D27: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x6D2E: 		End  { 29 02 }
+0x6D30: 	End  { 29 02 }
+0x6D32: 	Form FormId: 0xE, Title: "Power Saving Configurations" { 01 86 0E 00 6D 02 }
+0x6D38: 		Subtitle Prompt: "Power Saving Configurations", Help: "", Flags: 0x0 { 02 87 6D 02 00 00 00 }
+0x6D3F: 		End  { 29 02 }
+0x6D41: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x6D48: 		End  { 29 02 }
+0x6D4A: 		OneOf Prompt: "NVME D3Cold", Help: "Enabled/Disabled NVME D3Cold", QuestionFlags: 0x14, QuestionId: 0x26, VarStoreId: 0x1, VarOffset: 0x7E, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 FF 01 00 02 26 00 01 00 7E 00 14 10 00 01 00 }
+0x6D5B: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6D62: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x6D69: 		End  { 29 02 }
+0x6D6B: 		SuppressIf  { 0A 82 }
+0x6D6D: 			EqIdVal QuestionId: 0x26, Value: 0x0 { 12 06 26 00 00 00 }
+0x6D73: 			Numeric Prompt: "  M.2 NVME Tpvperl", Help: "Minimum time from powerrails within specifiedtoleranceto PERST# inactive. Default is 50ms", QuestionFlags: 0x0, QuestionId: 0x27, VarStoreId: 0x1, VarOffset: 0x6B, Flags: 0x11, Size: 16, Min: 0x32, Max: 0x3E8, Step: 0x0 { 07 94 09 02 0A 02 27 00 01 00 6B 00 00 11 32 00 E8 03 00 00 }
+0x6D87: 				Default DefaultId: 0x0 Value: 50 { 5B 07 00 00 01 32 00 }
+0x6D8E: 			End  { 29 02 }
+0x6D90: 			Numeric Prompt: "  M.2 NVME Trst-cfg", Help: "Minimum period following the end of a Conventional Reset of device before it is permitted to issue Configuration Requests to the device. Default is 0ms", QuestionFlags: 0x0, QuestionId: 0x28, VarStoreId: 0x1, VarOffset: 0x6D, Flags: 0x11, Size: 16, Min: 0x64, Max: 0x3E8, Step: 0x0 { 07 94 0B 02 0C 02 28 00 01 00 6D 00 00 11 64 00 E8 03 00 00 }
+0x6DA4: 				Default DefaultId: 0x0 Value: 100 { 5B 07 00 00 01 64 00 }
+0x6DAB: 			End  { 29 02 }
+0x6DAD: 		End  { 29 02 }
+0x6DAF: 		GrayOutIf  { 19 82 }
+0x6DB1: 			EqIdVal QuestionId: 0x26, Value: 0x1 { 12 06 26 00 01 00 }
+0x6DB7: 			OneOf Prompt: "One NVME D3Hot", Help: "Enabled/Disabled One NVME D3Hot", QuestionFlags: 0x14, QuestionId: 0x29, VarStoreId: 0x1, VarOffset: 0xF7, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 01 02 02 02 29 00 01 00 F7 00 14 10 00 01 00 }
+0x6DC8: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6DCF: 				OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x6DD6: 			End  { 29 02 }
+0x6DD8: 		End  { 29 02 }
+0x6DDA: 		OneOf Prompt: "WLAN D3Cold", Help: "Enabled/Disabled WLAN D3Cold", QuestionFlags: 0x14, QuestionId: 0x2A, VarStoreId: 0x1, VarOffset: 0xCF, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 03 02 04 02 2A 00 01 00 CF 00 14 10 00 01 00 }
+0x6DEB: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6DF2: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x6DF9: 		End  { 29 02 }
+0x6DFB: 		OneOf Prompt: "LOM D3Cold", Help: "Enabled/Disabled LOM D3Cold", QuestionFlags: 0x14, QuestionId: 0x2B, VarStoreId: 0x1, VarOffset: 0xF5, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 05 02 06 02 2B 00 01 00 F5 00 14 10 00 01 00 }
+0x6E0C: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6E13: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x6E1A: 		End  { 29 02 }
+0x6E1C: 		OneOf Prompt: "SD Card Reader D3Cold", Help: "Enabled/Disabled SD Card Reader D3Cold", QuestionFlags: 0x14, QuestionId: 0x2C, VarStoreId: 0x1, VarOffset: 0xF6, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 07 02 08 02 2C 00 01 00 F6 00 14 10 00 01 00 }
+0x6E2D: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6E34: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x6E3B: 		End  { 29 02 }
+0x6E3D: 		OneOf Prompt: "USB4 D3 Eanble", Help: "Enabled/Disabled USB4 D3", QuestionFlags: 0x14, QuestionId: 0x2D, VarStoreId: 0x1, VarOffset: 0x84, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 0D 02 0E 02 2D 00 01 00 84 00 14 10 00 01 00 }
+0x6E4E: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6E55: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x6E5C: 		End  { 29 02 }
+0x6E5E: 		OneOf Prompt: "Internal PCIe GPP 0 D3", Help: "Enabled Internal PCIe GPP Bridge 0 D3", QuestionFlags: 0x14, QuestionId: 0x2E, VarStoreId: 0x1, VarOffset: 0xAB, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 0F 02 10 02 2E 00 01 00 AB 00 14 10 00 04 00 }
+0x6E6F: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6E76: 			OneOfOption Option: "Enabled " Value: 4 { 09 07 07 00 00 00 04 }
+0x6E7D: 		End  { 29 02 }
+0x6E7F: 		OneOf Prompt: "  SOC GPU D3", Help: "Enabled SOC GPU D3", QuestionFlags: 0x14, QuestionId: 0x2F, VarStoreId: 0x1, VarOffset: 0xAC, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 11 02 12 02 2F 00 01 00 AC 00 14 10 00 04 00 }
+0x6E90: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6E97: 			OneOfOption Option: "Enabled " Value: 4, Default { 09 07 07 00 10 00 04 }
+0x6E9E: 		End  { 29 02 }
+0x6EA0: 		OneOf Prompt: "  SOC HD Audio D3", Help: "Enabled SOC HD Audio D3", QuestionFlags: 0x14, QuestionId: 0x30, VarStoreId: 0x1, VarOffset: 0xAD, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 13 02 14 02 30 00 01 00 AD 00 14 10 00 04 00 }
+0x6EB1: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6EB8: 			OneOfOption Option: "Enabled " Value: 4, Default { 09 07 07 00 10 00 04 }
+0x6EBF: 		End  { 29 02 }
+0x6EC1: 		OneOf Prompt: "  SOC USB3.1 D3", Help: "Enabled SOC USB3.1 0 D3", QuestionFlags: 0x14, QuestionId: 0x31, VarStoreId: 0x1, VarOffset: 0xAE, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 15 02 16 02 31 00 01 00 AE 00 14 10 00 04 00 }
+0x6ED2: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6ED9: 			OneOfOption Option: "Enabled " Value: 4, Default { 09 07 07 00 10 00 04 }
+0x6EE0: 		End  { 29 02 }
+0x6EE2: 		OneOf Prompt: "  SOC ACP D3", Help: "Enabled SOC ACP D3", QuestionFlags: 0x14, QuestionId: 0x32, VarStoreId: 0x1, VarOffset: 0xAF, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 17 02 18 02 32 00 01 00 AF 00 14 10 00 04 00 }
+0x6EF3: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6EFA: 			OneOfOption Option: "Enabled " Value: 4, Default { 09 07 07 00 10 00 04 }
+0x6F01: 		End  { 29 02 }
+0x6F03: 		OneOf Prompt: "  SOC Azalia D3", Help: "Enabled SOC Azalia D3", QuestionFlags: 0x14, QuestionId: 0x33, VarStoreId: 0x1, VarOffset: 0xB0, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 19 02 1A 02 33 00 01 00 B0 00 14 10 00 04 00 }
+0x6F14: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6F1B: 			OneOfOption Option: "Enabled " Value: 4, Default { 09 07 07 00 10 00 04 }
+0x6F22: 		End  { 29 02 }
+0x6F24: 		OneOf Prompt: "Internal PCIe GPP 2 D3", Help: "Enabled Internal PCIe GPP Bridge 2 D3", QuestionFlags: 0x14, QuestionId: 0x34, VarStoreId: 0x1, VarOffset: 0xB1, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 1B 02 1C 02 34 00 01 00 B1 00 14 10 00 04 00 }
+0x6F35: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6F3C: 			OneOfOption Option: "Enabled " Value: 4 { 09 07 07 00 00 00 04 }
+0x6F43: 		End  { 29 02 }
+0x6F45: 		OneOf Prompt: "  SOC USB3.1 for USB4 D3", Help: "Enabled SOC USB3.1 for USB4 D3", QuestionFlags: 0x14, QuestionId: 0x35, VarStoreId: 0x1, VarOffset: 0xB2, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 1D 02 1E 02 35 00 01 00 B2 00 14 10 00 04 00 }
+0x6F56: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6F5D: 			OneOfOption Option: "Enabled " Value: 4, Default { 09 07 07 00 10 00 04 }
+0x6F64: 		End  { 29 02 }
+0x6F66: 		OneOf Prompt: "  SOC USB4 D3", Help: "Enabled SOC USB4 D3", QuestionFlags: 0x14, QuestionId: 0x36, VarStoreId: 0x1, VarOffset: 0xB3, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 1F 02 20 02 36 00 01 00 B3 00 14 10 00 04 00 }
+0x6F77: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6F7E: 			OneOfOption Option: "Enabled " Value: 4, Default { 09 07 07 00 10 00 04 }
+0x6F85: 		End  { 29 02 }
+0x6F87: 		OneOf Prompt: "Internal USB4 PCIe Tunneling D3", Help: "Enabled Internal USB4 PCIe Tunneling D3 and add into PEP Device Dependency List", QuestionFlags: 0x14, QuestionId: 0x37, VarStoreId: 0x1, VarOffset: 0xB4, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 21 02 22 02 37 00 01 00 B4 00 14 10 00 04 00 }
+0x6F98: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6F9F: 			OneOfOption Option: "Enabled " Value: 4, Default { 09 07 07 00 10 00 04 }
+0x6FA6: 		End  { 29 02 }
+0x6FA8: 		OneOf Prompt: "  SOC USB4 PCIe Endpoint D3", Help: "Enabled SOC USB4 PCIe Endpoint D3", QuestionFlags: 0x14, QuestionId: 0x38, VarStoreId: 0x1, VarOffset: 0xB5, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 23 02 24 02 38 00 01 00 B5 00 14 10 00 04 00 }
+0x6FB9: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x6FC0: 			OneOfOption Option: "Enabled " Value: 4, Default { 09 07 07 00 10 00 04 }
+0x6FC7: 		End  { 29 02 }
+0x6FC9: 		OneOf Prompt: "Keep Wlan Power In S3/S4 state", Help: "Enable or disable the Wlan Power In S3/S4 state", QuestionFlags: 0x14, QuestionId: 0x39, VarStoreId: 0x1, VarOffset: 0x6A, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x3, Step: 0x0 { 05 91 DE 00 DF 00 39 00 01 00 6A 00 14 10 00 03 00 }
+0x6FDA: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x6FE1: 			OneOfOption Option: "Enable Wlan Power In S3 And S4" Value: 3 { 09 07 E0 00 00 00 03 }
+0x6FE8: 		End  { 29 02 }
+0x6FEA: 		OneOf Prompt: "Unused GPP Clocks Off", Help: "Turn Unused GPP Clocks Off", QuestionFlags: 0x14, QuestionId: 0x3A, VarStoreId: 0x1, VarOffset: 0x15, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 A7 00 A8 00 3A 00 01 00 15 00 14 10 00 01 00 }
+0x6FFB: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7002: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x7009: 		End  { 29 02 }
+0x700B: 		OneOf Prompt: "Clock PM: CLK_REQ0", Help: "Clock PM: CLK_REQ0", QuestionFlags: 0x14, QuestionId: 0x3B, VarStoreId: 0x1, VarOffset: 0x16, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 A9 00 A9 00 3B 00 01 00 16 00 14 10 00 01 00 }
+0x701C: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x7023: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x702A: 		End  { 29 02 }
+0x702C: 		OneOf Prompt: "Clock PM: CLK_REQ1", Help: "Clock PM: CLK_REQ1", QuestionFlags: 0x14, QuestionId: 0x3C, VarStoreId: 0x1, VarOffset: 0x17, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 AA 00 AA 00 3C 00 01 00 17 00 14 10 00 01 00 }
+0x703D: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x7044: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x704B: 		End  { 29 02 }
+0x704D: 		OneOf Prompt: "Clock PM: CLK_REQ2", Help: "Clock PM: CLK_REQ2", QuestionFlags: 0x14, QuestionId: 0x3D, VarStoreId: 0x1, VarOffset: 0x18, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 AB 00 AB 00 3D 00 01 00 18 00 14 10 00 01 00 }
+0x705E: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x7065: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x706C: 		End  { 29 02 }
+0x706E: 		OneOf Prompt: "Clock PM: CLK_REQ3", Help: "Clock PM: CLK_REQ3", QuestionFlags: 0x14, QuestionId: 0x3E, VarStoreId: 0x1, VarOffset: 0x19, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 AC 00 AC 00 3E 00 01 00 19 00 14 10 00 01 00 }
+0x707F: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x7086: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x708D: 		End  { 29 02 }
+0x708F: 		OneOf Prompt: "Clock PM: CLK_REQ4", Help: "Clock PM: CLK_REQ4", QuestionFlags: 0x14, QuestionId: 0x3F, VarStoreId: 0x1, VarOffset: 0x1A, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 AD 00 AD 00 3F 00 01 00 1A 00 14 10 00 01 00 }
+0x70A0: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x70A7: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x70AE: 		End  { 29 02 }
+0x70B0: 		OneOf Prompt: "Clock PM: CLK_REQ5", Help: "Clock PM: CLK_REQ5", QuestionFlags: 0x14, QuestionId: 0x40, VarStoreId: 0x1, VarOffset: 0x1B, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 AE 00 AE 00 40 00 01 00 1B 00 14 10 00 01 00 }
+0x70C1: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x70C8: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x70CF: 		End  { 29 02 }
+0x70D1: 		OneOf Prompt: "Clock PM: CLK_REQ6", Help: "Clock PM: CLK_REQ6", QuestionFlags: 0x14, QuestionId: 0x41, VarStoreId: 0x1, VarOffset: 0x1C, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 AF 00 AF 00 41 00 01 00 1C 00 14 10 00 01 00 }
+0x70E2: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x70E9: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x70F0: 		End  { 29 02 }
+0x70F2: 		GrayOutIf  { 19 82 }
+0x70F4: 			EqIdVal QuestionId: 0x7DD, Value: 0x0 { 12 06 DD 07 00 00 }
+0x70FA: 			OneOf Prompt: "PCIe x4 Slot D3 Cold", Help: "Enabled/Disabled PCIe x4 Slot D3 Cold", QuestionFlags: 0x14, QuestionId: 0x42, VarStoreId: 0x1, VarOffset: 0xB8, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x2, Step: 0x0 { 05 91 98 02 99 02 42 00 01 00 B8 00 14 10 00 02 00 }
+0x710B: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7112: 				OneOfOption Option: "Renesas XHCI" Value: 1 { 09 07 9A 02 00 00 01 }
+0x7119: 				OneOfOption Option: "Realtek SD Card Reader" Value: 2 { 09 07 9B 02 00 00 02 }
+0x7120: 			End  { 29 02 }
+0x7122: 		End  { 29 02 }
+0x7124: 	End  { 29 02 }
+0x7126: 	Form FormId: 0x17, Title: "USB/Thunderbolt Configurations" { 01 86 17 00 7F 02 }
+0x712C: 		Subtitle Prompt: "USB/Thunderbolt Configurations", Help: "", Flags: 0x0 { 02 87 7F 02 00 00 00 }
+0x7133: 		End  { 29 02 }
+0x7135: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x713C: 		End  { 29 02 }
+0x713E: 		OneOf Prompt: "PD USB4 Control Enable/Disable", Help: "Enable or disable the PD control of USB4", QuestionFlags: 0x14, QuestionId: 0x43, VarStoreId: 0x1, VarOffset: 0x80, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 2A 02 2B 02 43 00 01 00 80 00 14 10 00 01 00 }
+0x714F: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x7156: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x715D: 		End  { 29 02 }
+0x715F: 		Numeric Prompt: "USB4 Bus Reserved", Help: "Reserve USB4 Bus Reserved (0 ~ 255)", QuestionFlags: 0x0, QuestionId: 0x44, VarStoreId: 0x1, VarOffset: 0x8F, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0 { 07 91 2C 02 2F 02 44 00 01 00 8F 00 00 10 00 FF 00 }
+0x7170: 			Default DefaultId: 0x0 Value: 96 { 5B 06 00 00 00 60 }
+0x7176: 		End  { 29 02 }
+0x7178: 		Numeric Prompt: "USB4 IO Reserved (KB)", Help: "USB4 IO Reserved", QuestionFlags: 0x0, QuestionId: 0x45, VarStoreId: 0x1, VarOffset: 0xCD, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0 { 07 91 2D 02 2E 02 45 00 01 00 CD 00 00 10 00 FF 00 }
+0x7189: 			Default DefaultId: 0x0 Value: 16 { 5B 06 00 00 00 10 }
+0x718F: 		End  { 29 02 }
+0x7191: 		Numeric Prompt: "USB4 Non-Prefetch Memory Reserved", Help: "Reserve USB4 Non-Prefetch Memory (0 ~ 65534 MB)", QuestionFlags: 0x0, QuestionId: 0x46, VarStoreId: 0x1, VarOffset: 0x90, Flags: 0x11, Size: 16, Min: 0x0, Max: 0xFFFF, Step: 0x0 { 07 94 30 02 31 02 46 00 01 00 90 00 00 11 00 00 FF FF 00 00 }
+0x71A5: 			Default DefaultId: 0x0 Value: 384 { 5B 07 00 00 01 80 01 }
+0x71AC: 		End  { 29 02 }
+0x71AE: 		Numeric Prompt: "USB4 non-Prefetch MMIO align (0 ~ 65534 MB)", Help: "USB4 non-Prefetch MMIO align (0 ~ 65534 MB)", QuestionFlags: 0x0, QuestionId: 0x47, VarStoreId: 0x1, VarOffset: 0x96, Flags: 0x11, Size: 16, Min: 0x0, Max: 0xFFFF, Step: 0x0 { 07 94 34 02 34 02 47 00 01 00 96 00 00 11 00 00 FF FF 00 00 }
+0x71C2: 			Default DefaultId: 0x0 Value: 64 { 5B 07 00 00 01 40 00 }
+0x71C9: 		End  { 29 02 }
+0x71CB: 		OneOf Prompt: "USB4 Prefetch Memory Reserved", Help: "Reserve USB4 Prefetch Memory", QuestionFlags: 0x14, QuestionId: 0x48, VarStoreId: 0x1, VarOffset: 0x92, Flags: 0x12, Size: 32, Min: 0x2, Max: 0x20000, Step: 0x0 { 05 9A 32 02 33 02 48 00 01 00 92 00 14 12 02 00 00 00 00 00 02 00 00 00 00 00 }
+0x71E5: 			OneOfOption Option: "2MB" Value: 2 { 09 0A 36 02 02 02 02 00 00 00 }
+0x71EF: 			OneOfOption Option: "4MB" Value: 4 { 09 0A 37 02 02 02 04 00 00 00 }
+0x71F9: 			OneOfOption Option: "8MB" Value: 8 { 09 0A 38 02 02 02 08 00 00 00 }
+0x7203: 			OneOfOption Option: "16MB" Value: 16 { 09 0A 39 02 02 02 10 00 00 00 }
+0x720D: 			OneOfOption Option: "32MB" Value: 32 { 09 0A 3A 02 02 02 20 00 00 00 }
+0x7217: 			OneOfOption Option: "64MB" Value: 64 { 09 0A 3B 02 02 02 40 00 00 00 }
+0x7221: 			OneOfOption Option: "128MB" Value: 128 { 09 0A 3C 02 02 02 80 00 00 00 }
+0x722B: 			OneOfOption Option: "256MB" Value: 256 { 09 0A 3D 02 02 02 00 01 00 00 }
+0x7235: 			OneOfOption Option: "512MB" Value: 512 { 09 0A 3E 02 02 02 00 02 00 00 }
+0x723F: 			OneOfOption Option: "1GB" Value: 1024 { 09 0A 3F 02 02 02 00 04 00 00 }
+0x7249: 			OneOfOption Option: "2GB" Value: 2048 { 09 0A 40 02 02 02 00 08 00 00 }
+0x7253: 			OneOfOption Option: "4GB" Value: 4096 { 09 0A 41 02 02 02 00 10 00 00 }
+0x725D: 			OneOfOption Option: "8GB" Value: 8192 { 09 0A 42 02 02 02 00 20 00 00 }
+0x7267: 			OneOfOption Option: "16GB" Value: 16384 { 09 0A 43 02 02 02 00 40 00 00 }
+0x7271: 			OneOfOption Option: "32GB" Value: 32768 { 09 0A 44 02 02 02 00 80 00 00 }
+0x727B: 			OneOfOption Option: "64GB" Value: 65536 { 09 0A 45 02 02 02 00 00 01 00 }
+0x7285: 			OneOfOption Option: "128GB" Value: 131072, Default { 09 0A 46 02 12 02 00 00 02 00 }
+0x728F: 		End  { 29 02 }
+0x7291: 		OneOf Prompt: "USB4 Prefetch MMIO align", Help: "USB4 Prefetch MMIO align", QuestionFlags: 0x14, QuestionId: 0x49, VarStoreId: 0x1, VarOffset: 0x98, Flags: 0x12, Size: 32, Min: 0x2, Max: 0x10000, Step: 0x0 { 05 9A 35 02 35 02 49 00 01 00 98 00 14 12 02 00 00 00 00 00 01 00 00 00 00 00 }
+0x72AB: 			OneOfOption Option: "2MB" Value: 2 { 09 0A 36 02 02 02 02 00 00 00 }
+0x72B5: 			OneOfOption Option: "4MB" Value: 4 { 09 0A 37 02 02 02 04 00 00 00 }
+0x72BF: 			OneOfOption Option: "8MB" Value: 8 { 09 0A 38 02 02 02 08 00 00 00 }
+0x72C9: 			OneOfOption Option: "16MB" Value: 16 { 09 0A 39 02 02 02 10 00 00 00 }
+0x72D3: 			OneOfOption Option: "32MB" Value: 32 { 09 0A 3A 02 02 02 20 00 00 00 }
+0x72DD: 			OneOfOption Option: "64MB" Value: 64 { 09 0A 3B 02 02 02 40 00 00 00 }
+0x72E7: 			OneOfOption Option: "128MB" Value: 128 { 09 0A 3C 02 02 02 80 00 00 00 }
+0x72F1: 			OneOfOption Option: "256MB" Value: 256 { 09 0A 3D 02 02 02 00 01 00 00 }
+0x72FB: 			OneOfOption Option: "512MB" Value: 512 { 09 0A 3E 02 02 02 00 02 00 00 }
+0x7305: 			OneOfOption Option: "1GB" Value: 1024 { 09 0A 3F 02 02 02 00 04 00 00 }
+0x730F: 			OneOfOption Option: "2GB" Value: 2048 { 09 0A 40 02 02 02 00 08 00 00 }
+0x7319: 			OneOfOption Option: "4GB" Value: 4096 { 09 0A 41 02 02 02 00 10 00 00 }
+0x7323: 			OneOfOption Option: "8GB" Value: 8192 { 09 0A 42 02 02 02 00 20 00 00 }
+0x732D: 			OneOfOption Option: "16GB" Value: 16384 { 09 0A 43 02 02 02 00 40 00 00 }
+0x7337: 			OneOfOption Option: "32GB" Value: 32768, Default { 09 0A 44 02 12 02 00 80 00 00 }
+0x7341: 			OneOfOption Option: "64GB" Value: 65536 { 09 0A 45 02 02 02 00 00 01 00 }
+0x734B: 		End  { 29 02 }
+0x734D: 		OneOf Prompt: "USB Camera Enable", Help: "Enable or disable the power of USB CAMERA", QuestionFlags: 0x14, QuestionId: 0x4A, VarStoreId: 0x1, VarOffset: 0x3F, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 C3 00 C4 00 4A 00 01 00 3F 00 14 10 00 01 00 }
+0x735E: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x7365: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x736C: 		End  { 29 02 }
+0x736E: 		OneOf Prompt: "USB Fingerprint or GBE MUX", Help: "USB Fingerprint or GBE MUX: 0: Fingerprint, 1: GbE", QuestionFlags: 0x14, QuestionId: 0x4B, VarStoreId: 0x1, VarOffset: 0xA8, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 C5 00 C6 00 4B 00 01 00 A8 00 14 10 00 01 00 }
+0x737F: 			OneOfOption Option: "Fingerprint" Value: 0 { 09 07 C7 00 00 00 00 }
+0x7386: 			OneOfOption Option: "GBE" Value: 1, Default { 09 07 C8 00 10 00 01 }
+0x738D: 		End  { 29 02 }
+0x738F: 		OneOf Prompt: "USB Fingerprint Enable", Help: "Enable or disable the power of USB Fingerprint
+
+Mutually exclusive with GbE Power Enable", QuestionFlags: 0x14, QuestionId: 0x4C, VarStoreId: 0x1, VarOffset: 0x5D, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 C9 00 CA 00 4C 00 01 00 5D 00 14 10 00 01 00 }
+0x73A0: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x73A7: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x73AE: 		End  { 29 02 }
+0x73B0: 		OneOf Prompt: "UCSI Support", Help: "Enable/Disable UCSI (USB Type-C Connector System Software Interface)", QuestionFlags: 0x14, QuestionId: 0x4D, VarStoreId: 0x1, VarOffset: 0x11, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 95 00 96 00 4D 00 01 00 11 00 14 10 00 01 00 }
+0x73C1: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x73C8: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x73CF: 		End  { 29 02 }
+0x73D1: 		SuppressIf  { 0A 82 }
+0x73D3: 			EqIdVal QuestionId: 0x4D, Value: 0x0 { 12 06 4D 00 00 00 }
+0x73D9: 			OneOf Prompt: "  UCSI tunnel location", Help: "UCSI tunnel can be put on ECRAM or MMIO space, this option specify which one is selected.", QuestionFlags: 0x14, QuestionId: 0x4E, VarStoreId: 0x1, VarOffset: 0x12, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 97 00 98 00 4E 00 01 00 12 00 14 10 00 01 00 }
+0x73EA: 				OneOfOption Option: "UCSI tunnel at EC RAM" Value: 0 { 09 07 99 00 00 00 00 }
+0x73F1: 				OneOfOption Option: "UCSI tunnel at MMIO 0xFEC20200" Value: 1, Default { 09 07 9A 00 10 00 01 }
+0x73F8: 			End  { 29 02 }
+0x73FA: 		End  { 29 02 }
+0x73FC: 		OneOf Prompt: "USBC Port Harware Disable Support", Help: "Enable/Disable USBC Port ", QuestionFlags: 0x14, QuestionId: 0x4F, VarStoreId: 0x1, VarOffset: 0xA6, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 9B 00 9C 00 4F 00 01 00 A6 00 14 10 00 01 00 }
+0x740D: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7414: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x741B: 		End  { 29 02 }
+0x741D: 		OneOf Prompt: "Reconfig Rebalance Resources by OS", Help: "Reconfigure / Rebalance the PCI resources by OS", QuestionFlags: 0x14, QuestionId: 0x50, VarStoreId: 0x1, VarOffset: 0xA7, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 CB 00 CC 00 50 00 01 00 A7 00 14 10 00 01 00 }
+0x742E: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7435: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x743C: 		End  { 29 02 }
+0x743E: 		OneOf Prompt: "PD Thunderbolt3 Alt Mode", Help: "Control PD Thunderbolt3 Alt Mode Enable/Disable", QuestionFlags: 0x14, QuestionId: 0x51, VarStoreId: 0x1, VarOffset: 0x3D, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 3D 01 3E 01 51 00 01 00 3D 00 14 10 00 01 00 }
+0x744F: 			OneOfOption Option: "Enabled " Value: 0, Default { 09 07 07 00 10 00 00 }
+0x7456: 			OneOfOption Option: "Disabled" Value: 1 { 09 07 08 00 00 00 01 }
+0x745D: 		End  { 29 02 }
+0x745F: 		OneOf Prompt: "USB4 ACPI _DEP Support", Help: "Recommend users set it to Disabled before installing OS image or before installing AMD USB4 CM driver. This option will be auto updated to Enabled once AMD USB4 CM driver is installed.", QuestionFlags: 0x14, QuestionId: 0x52, VarStoreId: 0x1, VarOffset: 0xBA, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 47 02 48 02 52 00 01 00 BA 00 14 10 00 01 00 }
+0x7470: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7477: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x747E: 		End  { 29 02 }
+0x7480: 		Numeric Prompt: "USB4 LTR Snoop/NonSnoop Scale", Help: "USB4 LTR Snoop/NonSnoop Scale from 0 to 7.", QuestionFlags: 0x0, QuestionId: 0x53, VarStoreId: 0x1, VarOffset: 0xEE, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x7, Step: 0x1 { 07 91 49 02 4A 02 53 00 01 00 EE 00 00 10 00 07 01 }
+0x7491: 			Default DefaultId: 0x0 Value: 2 { 5B 06 00 00 00 02 }
+0x7497: 		End  { 29 02 }
+0x7499: 		Numeric Prompt: "USB4 LTR Snoop/NonSnoop Value", Help: "USB4 LTR Snoop/NonSnoop Value from 1 to 1023.", QuestionFlags: 0x0, QuestionId: 0x54, VarStoreId: 0x1, VarOffset: 0xEF, Flags: 0x11, Size: 16, Min: 0x1, Max: 0x3FF, Step: 0x1 { 07 94 4B 02 4C 02 54 00 01 00 EF 00 00 11 01 00 FF 03 01 00 }
+0x74AD: 			Default DefaultId: 0x0 Value: 200 { 5B 07 00 00 01 C8 00 }
+0x74B4: 		End  { 29 02 }
+0x74B6: 		OneOf Prompt: "Modify _UPC/_PLD settings for USB3.2-A vertical port (Requires board rework)", Help: "Modify _UPC/_PLD settings for USB3.2-A vertical port (Requries board rework) : Enable/Disable", QuestionFlags: 0x14, QuestionId: 0x55, VarStoreId: 0x1, VarOffset: 0xF3, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 3F 01 40 01 55 00 01 00 F3 00 14 10 00 01 00 }
+0x74C7: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x74CE: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x74D5: 		End  { 29 02 }
+0x74D7: 	End  { 29 02 }
+0x74D9: 	Form FormId: 0x18, Title: "USB TypeC Security Mode Configurations" { 01 86 18 00 81 02 }
+0x74DF: 		Subtitle Prompt: "USB TypeC Security Mode Configurations", Help: "", Flags: 0x0 { 02 87 81 02 00 00 00 }
+0x74E6: 		End  { 29 02 }
+0x74E8: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x74EF: 		End  { 29 02 }
+0x74F1: 		OneOf Prompt: "USB Type-C Security", Help: "USB port security via several modes", QuestionFlags: 0x14, QuestionId: 0x7FA, VarStoreId: 0x1, VarOffset: 0xBB, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xF, Step: 0x0 { 05 91 A2 02 A3 02 FA 07 01 00 BB 00 14 10 00 0F 00 }
+0x7502: 			OneOfOption Option: "Auto" Value: 15, Default { 09 07 09 00 10 00 0F }
+0x7509: 			OneOfOption Option: "Mode 0" Value: 0 { 09 07 A4 02 00 00 00 }
+0x7510: 			OneOfOption Option: "Mode 1" Value: 1 { 09 07 A5 02 00 00 01 }
+0x7517: 			OneOfOption Option: "Mode 2" Value: 2 { 09 07 A6 02 00 00 02 }
+0x751E: 		End  { 29 02 }
+0x7520: 	End  { 29 02 }
+0x7522: 	Form FormId: 0xF, Title: "Graphics Configurations" { 01 86 0F 00 6F 02 }
+0x7528: 		Subtitle Prompt: "Graphics Configurations", Help: "", Flags: 0x0 { 02 87 6F 02 00 00 00 }
+0x752F: 		End  { 29 02 }
+0x7531: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x7538: 		End  { 29 02 }
+0x753A: 		SuppressIf  { 0A 82 }
+0x753C: 			EqIdVal QuestionId: 0xA8, Value: 0x1 { 12 06 A8 00 01 00 }
+0x7542: 			OneOf Prompt: "EVAL Slot Power Enable", Help: "Enable or disable the power of EVAL Slot", QuestionFlags: 0x14, QuestionId: 0x56, VarStoreId: 0x1, VarOffset: 0x10, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 D1 00 D2 00 56 00 01 00 10 00 14 10 00 01 00 }
+0x7553: 				OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x755A: 				OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x7561: 			End  { 29 02 }
+0x7563: 		End  { 29 02 }
+0x7565: 		GrayOutIf  { 19 82 }
+0x7567: 			EqIdVal QuestionId: 0x7F5, Value: 0x2 { 12 86 F5 07 02 00 }
+0x756D: 				EqIdVal QuestionId: 0x7F6, Value: 0x2 { 12 06 F6 07 02 00 }
+0x7573: 				Or  { 16 02 }
+0x7575: 				EqIdVal QuestionId: 0x7F7, Value: 0x2 { 12 06 F7 07 02 00 }
+0x757B: 				Or  { 16 02 }
+0x757D: 			End  { 29 02 }
+0x757F: 			OneOf Prompt: "EVAL CARD T-Diode Routing Select", Help: "Select which APU eSPI port route to EC", QuestionFlags: 0x14, QuestionId: 0x57, VarStoreId: 0x1, VarOffset: 0x42, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 CF 00 D0 00 57 00 01 00 42 00 14 10 00 01 00 }
+0x7590: 				OneOfOption Option: "APU SMBUS1" Value: 0 { 09 07 11 00 00 00 00 }
+0x7597: 				OneOfOption Option: "EC" Value: 1, Default { 09 07 10 00 10 00 01 }
+0x759E: 			End  { 29 02 }
+0x75A0: 		End  { 29 02 }
+0x75A2: 		OneOf Prompt: "Special Display Features", Help: "Enable/Disable HybridGraphics", QuestionFlags: 0x14, QuestionId: 0x7DE, VarStoreId: 0x1, VarOffset: 0x4, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 12 00 13 00 DE 07 01 00 04 00 14 10 00 04 00 }
+0x75B3: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x75BA: 			OneOfOption Option: "HybridGraphics" Value: 4, Default { 09 07 14 00 10 00 04 }
+0x75C1: 		End  { 29 02 }
+0x75C3: 		OneOf Prompt: "D3Cold Support", Help: "Enable/Disable PCIe x8 Slot D3Cold", QuestionFlags: 0x14, QuestionId: 0x7DF, VarStoreId: 0x1, VarOffset: 0x32, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x2, Step: 0x0 { 05 91 92 00 93 00 DF 07 01 00 32 00 14 10 00 02 00 }
+0x75D4: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x75DB: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x75E2: 			OneOfOption Option: "Dummy D3Cold" Value: 2 { 09 07 94 00 00 00 02 }
+0x75E9: 		End  { 29 02 }
+0x75EB: 		SuppressIf  { 0A 82 }
+0x75ED: 			EqIdVal QuestionId: 0x7DF, Value: 0x0 { 12 06 DF 07 00 00 }
+0x75F3: 			OneOf Prompt: "  Discrete GPU Hotplug Mode", Help: "Select Discrete GPU Hotplug Mode - HotplugEnhanced or HotplugBasic", QuestionFlags: 0x14, QuestionId: 0x58, VarStoreId: 0x1, VarOffset: 0x29, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x2, Step: 0x0 { 05 91 15 00 16 00 58 00 01 00 29 00 14 10 00 02 00 }
+0x7604: 				OneOfOption Option: "Basic Mode" Value: 0 { 09 07 E1 00 00 00 00 }
+0x760B: 				OneOfOption Option: "Enhanced Mode" Value: 1, Default { 09 07 E2 00 10 00 01 }
+0x7612: 				OneOfOption Option: "Non-Hotplug Mode" Value: 2 { 09 07 E3 00 00 00 02 }
+0x7619: 			End  { 29 02 }
+0x761B: 			OneOf Prompt: "  Discrete GPU D3Cold HPD Support", Help: "Enable/Disable Discrete GPU D3Cold HPD function", QuestionFlags: 0x14, QuestionId: 0x59, VarStoreId: 0x1, VarOffset: 0x46, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 37 00 38 00 59 00 01 00 46 00 14 10 00 01 00 }
+0x762C: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7633: 				OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x763A: 			End  { 29 02 }
+0x763C: 			OneOf Prompt: "  PME Turn Off Support", Help: "Enable to support sending PME_Turn_Off message to Discrete GPU when going to D3Cold", QuestionFlags: 0x14, QuestionId: 0x5A, VarStoreId: 0x1, VarOffset: 0x47, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 39 00 3A 00 5A 00 01 00 47 00 14 10 00 01 00 }
+0x764D: 				OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x7654: 				OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x765B: 			End  { 29 02 }
+0x765D: 			OneOf Prompt: "D3Cold Force Gen1", Help: "Force Discrete GPU to Gen1 before entering D3Cold (before sending PME_Turn_Off message)", QuestionFlags: 0x14, QuestionId: 0x5B, VarStoreId: 0x1, VarOffset: 0x50, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 3B 00 3C 00 5B 00 01 00 50 00 14 10 00 01 00 }
+0x766E: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7675: 				OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x767C: 			End  { 29 02 }
+0x767E: 			Numeric Prompt: "  SLOTPWR-PWREN Timing(ms)", Help: "EVAL_SLOT_POWER Up to EVAL_PWREN Up Delay Time 0 ~ 30(ms)", QuestionFlags: 0x0, QuestionId: 0x5C, VarStoreId: 0x1, VarOffset: 0x6F, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x32, Step: 0x1 { 07 91 57 00 58 00 5C 00 01 00 6F 00 00 10 00 32 01 }
+0x768F: 				Default DefaultId: 0x0 Value: 1 { 5B 06 00 00 00 01 }
+0x7695: 			End  { 29 02 }
+0x7697: 			Numeric Prompt: "  PWREN-RST Timing (ms)", Help: "EVAL_PWREN Up to EVAL_RST Up Delay Time 0 ~ 32(ms)", QuestionFlags: 0x0, QuestionId: 0x5D, VarStoreId: 0x1, VarOffset: 0x70, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x96, Step: 0x1 { 07 91 59 00 5A 00 5D 00 01 00 70 00 00 10 00 96 01 }
+0x76A8: 				Default DefaultId: 0x0 Value: 80 { 5B 06 00 00 00 50 }
+0x76AE: 			End  { 29 02 }
+0x76B0: 			Numeric Prompt: "  PERST-WAKEL23 Timing (ms)", Help: "EVAL_RST to LC_WAKE_FROM_L23 Time 1 ~ 30(ms)", QuestionFlags: 0x0, QuestionId: 0x5E, VarStoreId: 0x1, VarOffset: 0x71, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x1E, Step: 0x0 { 07 91 5B 00 5C 00 5E 00 01 00 71 00 00 10 01 1E 00 }
+0x76C1: 				Default DefaultId: 0x0 Value: 10 { 5B 06 00 00 00 0A }
+0x76C7: 			End  { 29 02 }
+0x76C9: 			Numeric Prompt: "  DLACT-CFGACC Timing (ms)", Help: "DL_ACTIVE to Config Access Delay Time 1 ~ 100(ms)", QuestionFlags: 0x0, QuestionId: 0x5F, VarStoreId: 0x1, VarOffset: 0x72, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x64, Step: 0x0 { 07 91 5D 00 5E 00 5F 00 01 00 72 00 00 10 01 64 00 }
+0x76DA: 				Default DefaultId: 0x0 Value: 100 { 5B 06 00 00 00 64 }
+0x76E0: 			End  { 29 02 }
+0x76E2: 		End  { 29 02 }
+0x76E4: 		OneOf Prompt: "NVIDIA DGPU Power Enable", Help: "For NVIDIA mobile DGPU card only. Output DGPU_EN# A19 pin and DGPU_SEL# B17 pin to high at every power on state.", QuestionFlags: 0x14, QuestionId: 0x60, VarStoreId: 0x1, VarOffset: 0x4E, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 F3 01 F4 01 60 00 01 00 4E 00 14 10 00 01 00 }
+0x76F5: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x76FC: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x7703: 		End  { 29 02 }
+0x7705: 		OneOf Prompt: "Discrete GPU _DSM Function A", Help: "PCI-SIG ECN _DSM Function A for Discrete GPU's GPP bridge.", QuestionFlags: 0x14, QuestionId: 0x61, VarStoreId: 0x1, VarOffset: 0x51, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 EF 01 F0 01 61 00 01 00 51 00 14 10 00 01 00 }
+0x7716: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x771D: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x7724: 		End  { 29 02 }
+0x7726: 		OneOf Prompt: "Discrete GPU _DSM Function B", Help: "PCI-SIG ECN _DSM Function B for Discrete GPU's GPP bridge.", QuestionFlags: 0x14, QuestionId: 0x62, VarStoreId: 0x1, VarOffset: 0x52, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 F1 01 F2 01 62 00 01 00 52 00 14 10 00 01 00 }
+0x7737: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x773E: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x7745: 		End  { 29 02 }
+0x7747: 		OneOf Prompt: "Non-Eval Discrete GPU Support", Help: "Enable to support Non-Eval Discrete GPU that doesn't have specific EVAL_PWRGD(B30), EVAL_PRESENT#(A5)", QuestionFlags: 0x14, QuestionId: 0x63, VarStoreId: 0x1, VarOffset: 0x34, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 35 00 36 00 63 00 01 00 34 00 14 10 00 01 00 }
+0x7758: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x775F: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x7766: 		End  { 29 02 }
+0x7768: 		OneOf Prompt: "Discrete GPU HPD Circuitry", Help: "Enable/Disable Discrete GPU Display HPD Circuitry", QuestionFlags: 0x14, QuestionId: 0x64, VarStoreId: 0x1, VarOffset: 0x2A, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 3D 00 3E 00 64 00 01 00 2A 00 14 10 00 01 00 }
+0x7779: 			OneOfOption Option: "OR Circuitry" Value: 0, Default { 09 07 3F 00 10 00 00 }
+0x7780: 			OneOfOption Option: "Pulse Circuitry" Value: 1 { 09 07 40 00 00 00 01 }
+0x7787: 		End  { 29 02 }
+0x7789: 		OneOf Prompt: "Discrete GPU's USB Port", Help: "Disable Discrete GPU's USB Port or keep default setting", QuestionFlags: 0x14, QuestionId: 0x65, VarStoreId: 0x1, VarOffset: 0x4F, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 88 00 89 00 65 00 01 00 4F 00 14 10 00 01 00 }
+0x779A: 			OneOfOption Option: "Keep Default Setting" Value: 0, Default { 09 07 8A 00 10 00 00 }
+0x77A1: 			OneOfOption Option: "Disabled" Value: 1 { 09 07 08 00 00 00 01 }
+0x77A8: 		End  { 29 02 }
+0x77AA: 		OneOf Prompt: "Discrete GPU's SSID/SVID", Help: "Program Discrete GPU's SSID/SVID depends on HybridGraphics setting", QuestionFlags: 0x14, QuestionId: 0x7FE, VarStoreId: 0x1, VarOffset: 0x53, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 8B 00 8C 00 FE 07 01 00 53 00 14 10 00 01 00 }
+0x77BB: 			OneOfOption Option: "Keep Default Setting" Value: 0 { 09 07 8A 00 00 00 00 }
+0x77C2: 			OneOfOption Option: "Program by Vendor" Value: 1, Default { 09 07 8D 00 10 00 01 }
+0x77C9: 		End  { 29 02 }
+0x77CB: 		SuppressIf  { 0A 82 }
+0x77CD: 			EqIdVal QuestionId: 0x7FE, Value: 0x0 { 12 06 FE 07 00 00 }
+0x77D3: 			Numeric Prompt: "  Discrete GPU's VGA SSID/SVID", Help: "Overwrite Discrete GPU's VGA SSID/SVID. Default value 0 means depends on HybridGraphics setting.", QuestionFlags: 0x10, QuestionId: 0x66, VarStoreId: 0x1, VarOffset: 0x87, Flags: 0x22, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0 { 07 9A 8E 00 8F 00 66 00 01 00 87 00 10 22 00 00 00 00 FF FF FF FF 00 00 00 00 }
+0x77ED: 				Default DefaultId: 0x0 Value: 0 { 5B 09 00 00 02 00 00 00 00 }
+0x77F6: 			End  { 29 02 }
+0x77F8: 			Numeric Prompt: "  Discrete GPU's AUDIO SSID/SVID", Help: "Overwrite Discrete GPU's AUDIO SSID/SVID. Default value 0 means depends on HybridGraphics setting.", QuestionFlags: 0x10, QuestionId: 0x67, VarStoreId: 0x1, VarOffset: 0x8B, Flags: 0x22, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0 { 07 9A 90 00 91 00 67 00 01 00 8B 00 10 22 00 00 00 00 FF FF FF FF 00 00 00 00 }
+0x7812: 				Default DefaultId: 0x0 Value: 0 { 5B 09 00 00 02 00 00 00 00 }
+0x781B: 			End  { 29 02 }
+0x781D: 		End  { 29 02 }
+0x781F: 		OneOf Prompt: "Discrete GPU BOMACO Support", Help: "Enable/Disable Discrete GPU BOMACO Support", QuestionFlags: 0x14, QuestionId: 0x7E4, VarStoreId: 0x1, VarOffset: 0x2B, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 41 00 42 00 E4 07 01 00 2B 00 14 10 00 01 00 }
+0x7830: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7837: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x783E: 		End  { 29 02 }
+0x7840: 		SuppressIf  { 0A 82 }
+0x7842: 			EqIdVal QuestionId: 0x7E4, Value: 0x0 { 12 06 E4 07 00 00 }
+0x7848: 			Numeric Prompt: "  MACO-PWR Timing   (us)", Help: "MACO-PWR Timing: MACO_EN assert to PWR_EN deassert", QuestionFlags: 0x0, QuestionId: 0x68, VarStoreId: 0x1, VarOffset: 0x2C, Flags: 0x10, Size: 8, Min: 0xA, Max: 0xFF, Step: 0x1 { 07 91 43 00 44 00 68 00 01 00 2C 00 00 10 0A FF 01 }
+0x7859: 				Default DefaultId: 0x0 Value: 10 { 5B 06 00 00 00 0A }
+0x785F: 			End  { 29 02 }
+0x7861: 			Numeric Prompt: "  RST-MACO Timing   (ms)", Help: "RST-MACO Timing: PERSTb deassert to MACO_EN deassert", QuestionFlags: 0x0, QuestionId: 0x69, VarStoreId: 0x1, VarOffset: 0x2D, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xA, Step: 0x1 { 07 91 45 00 46 00 69 00 01 00 2D 00 00 10 00 0A 01 }
+0x7872: 				Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x7878: 			End  { 29 02 }
+0x787A: 		End  { 29 02 }
+0x787C: 		OneOf Prompt: "ATCS Function 9 Support", Help: "Enable/Disable ATCS Function 9 Support", QuestionFlags: 0x14, QuestionId: 0x6A, VarStoreId: 0x1, VarOffset: 0xB9, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 47 00 48 00 6A 00 01 00 B9 00 14 10 00 01 00 }
+0x788D: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7894: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x789B: 		End  { 29 02 }
+0x789D: 		SuppressIf  { 0A 82 }
+0x789F: 			EqIdVal QuestionId: 0x6A, Value: 0x0 { 12 06 6A 00 00 00 }
+0x78A5: 			Numeric Prompt: "AC Maximum Performance Limit", Help: "Power limit adjustment percent for [Maximum Performance] on AC: 0 - 100", QuestionFlags: 0x0, QuestionId: 0x6B, VarStoreId: 0x1, VarOffset: 0x54, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x64, Step: 0x0 { 07 91 49 00 4A 00 6B 00 01 00 54 00 00 10 00 64 00 }
+0x78B6: 				Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x78BC: 			End  { 29 02 }
+0x78BE: 			Numeric Prompt: "AC Better Performance Limit", Help: "Power limit adjustment percent for [Better Performance] on AC: 0 - 100", QuestionFlags: 0x0, QuestionId: 0x6C, VarStoreId: 0x1, VarOffset: 0x55, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x64, Step: 0x0 { 07 91 4B 00 4C 00 6C 00 01 00 55 00 00 10 00 64 00 }
+0x78CF: 				Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x78D5: 			End  { 29 02 }
+0x78D7: 			Numeric Prompt: "AC Better Battery Limit", Help: "Power limit adjustment percent for [Better Battery] on AC: 0 - 100", QuestionFlags: 0x0, QuestionId: 0x6D, VarStoreId: 0x1, VarOffset: 0x56, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x64, Step: 0x0 { 07 91 4D 00 4E 00 6D 00 01 00 56 00 00 10 00 64 00 }
+0x78E8: 				Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x78EE: 			End  { 29 02 }
+0x78F0: 			Numeric Prompt: "DC Maximum Performance Limit", Help: "Power limit adjustment percent for [Maximum Performance] on DC: 0 - 100", QuestionFlags: 0x0, QuestionId: 0x6E, VarStoreId: 0x1, VarOffset: 0x57, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x64, Step: 0x0 { 07 91 4F 00 50 00 6E 00 01 00 57 00 00 10 00 64 00 }
+0x7901: 				Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x7907: 			End  { 29 02 }
+0x7909: 			Numeric Prompt: "DC Better Performance Limit", Help: "Power limit adjustment percent for [Better Performance] on DC: 0 - 100", QuestionFlags: 0x0, QuestionId: 0x6F, VarStoreId: 0x1, VarOffset: 0x58, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x64, Step: 0x0 { 07 91 51 00 52 00 6F 00 01 00 58 00 00 10 00 64 00 }
+0x791A: 				Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x7920: 			End  { 29 02 }
+0x7922: 			Numeric Prompt: "DC Better Battery Limit", Help: "Power limit adjustment percent for [Better Battery] on DC: 0 - 100", QuestionFlags: 0x0, QuestionId: 0x70, VarStoreId: 0x1, VarOffset: 0x59, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x64, Step: 0x0 { 07 91 53 00 54 00 70 00 01 00 59 00 00 10 00 64 00 }
+0x7933: 				Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x7939: 			End  { 29 02 }
+0x793B: 			Numeric Prompt: "DC Battery Saver Limit", Help: "Power limit adjustment percent for [Battery Saver] on DC: 0 - 100", QuestionFlags: 0x0, QuestionId: 0x71, VarStoreId: 0x1, VarOffset: 0x5A, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x64, Step: 0x0 { 07 91 55 00 56 00 71 00 01 00 5A 00 00 10 00 64 00 }
+0x794C: 				Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x7952: 			End  { 29 02 }
+0x7954: 		End  { 29 02 }
+0x7956: 		GrayOutIf  { 19 82 }
+0x7958: 			EqIdVal QuestionId: 0x7E4, Value: 0x1 { 12 06 E4 07 01 00 }
+0x795E: 			OneOf Prompt: "  BLINK LED", Help: "Enable/Disable BLINK LED to identify S3/S4 state", QuestionFlags: 0x14, QuestionId: 0x72, VarStoreId: 0x1, VarOffset: 0x2E, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x3, Step: 0x0 { 05 91 39 01 3A 01 72 00 01 00 2E 00 14 10 00 03 00 }
+0x796F: 				OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x7976: 				OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x797D: 				OneOfOption Option: "GPIO 11 Output Low" Value: 2 { 09 07 3B 01 00 00 02 }
+0x7984: 				OneOfOption Option: "GPIO 11 Output High" Value: 3 { 09 07 3C 01 00 00 03 }
+0x798B: 			End  { 29 02 }
+0x798D: 		End  { 29 02 }
+0x798F: 		OneOf Prompt: "ATIF Notify Command Code", Help: "Indicates that Notify (VGA, n) is used as a general purpose notification, where n is 0x81 or one of 0xD0 ~ 0xD9.", QuestionFlags: 0x14, QuestionId: 0x73, VarStoreId: 0x1, VarOffset: 0xBC, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xD9, Step: 0x0 { 05 91 17 00 18 00 73 00 01 00 BC 00 14 10 00 D9 00 }
+0x79A0: 			OneOfOption Option: "Notify VGA 0x81" Value: 0, Default { 09 07 19 00 10 00 00 }
+0x79A7: 			OneOfOption Option: "Notify VGA 0xD0" Value: 208 { 09 07 1A 00 00 00 D0 }
+0x79AE: 			OneOfOption Option: "Notify VGA 0xD1" Value: 209 { 09 07 1B 00 00 00 D1 }
+0x79B5: 			OneOfOption Option: "Notify VGA 0xD2" Value: 210 { 09 07 1C 00 00 00 D2 }
+0x79BC: 			OneOfOption Option: "Notify VGA 0xD3" Value: 211 { 09 07 1D 00 00 00 D3 }
+0x79C3: 			OneOfOption Option: "Notify VGA 0xD4" Value: 212 { 09 07 1E 00 00 00 D4 }
+0x79CA: 			OneOfOption Option: "Notify VGA 0xD5" Value: 213 { 09 07 1F 00 00 00 D5 }
+0x79D1: 			OneOfOption Option: "Notify VGA 0xD6" Value: 214 { 09 07 20 00 00 00 D6 }
+0x79D8: 			OneOfOption Option: "Notify VGA 0xD7" Value: 215 { 09 07 21 00 00 00 D7 }
+0x79DF: 			OneOfOption Option: "Notify VGA 0xD8" Value: 216 { 09 07 22 00 00 00 D8 }
+0x79E6: 			OneOfOption Option: "Notify VGA 0xD9" Value: 217 { 09 07 23 00 00 00 D9 }
+0x79ED: 		End  { 29 02 }
+0x79EF: 		OneOf Prompt: "ATIF Function 21 Support", Help: "Enable / Disable ATIF Function 21", QuestionFlags: 0x14, QuestionId: 0x74, VarStoreId: 0x1, VarOffset: 0xBD, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 24 00 25 00 74 00 01 00 BD 00 14 10 00 01 00 }
+0x7A00: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7A07: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x7A0E: 		End  { 29 02 }
+0x7A10: 		SuppressIf  { 0A 82 }
+0x7A12: 			EqIdVal QuestionId: 0x74, Value: 0x0 { 12 06 74 00 00 00 }
+0x7A18: 			OneOf Prompt: "  External Graphics Port", Help: "It's for ATIF Function 21 Flags Bit0", QuestionFlags: 0x14, QuestionId: 0x75, VarStoreId: 0x1, VarOffset: 0xBE, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 26 00 27 00 75 00 01 00 BE 00 14 10 00 01 00 }
+0x7A29: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7A30: 				OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x7A37: 			End  { 29 02 }
+0x7A39: 			OneOf Prompt: "  Hide XConnect GUI", Help: "It's for ATIF Function 21 Flags Bit1", QuestionFlags: 0x14, QuestionId: 0x76, VarStoreId: 0x1, VarOffset: 0xBF, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 28 00 29 00 76 00 01 00 BF 00 14 10 00 01 00 }
+0x7A4A: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7A51: 				OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x7A58: 			End  { 29 02 }
+0x7A5A: 			OneOf Prompt: "  Run Time PM and D3", Help: "It's for ATIF Function 21 Flags Bit2", QuestionFlags: 0x14, QuestionId: 0x77, VarStoreId: 0x1, VarOffset: 0xC0, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 2A 00 2B 00 77 00 01 00 C0 00 14 10 00 01 00 }
+0x7A6B: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7A72: 				OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x7A79: 			End  { 29 02 }
+0x7A7B: 			OneOf Prompt: "  Support ATIF ATPX", Help: "It's for ATIF Function 21 Flags Bit3", QuestionFlags: 0x14, QuestionId: 0x78, VarStoreId: 0x1, VarOffset: 0xC1, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 2C 00 2D 00 78 00 01 00 C1 00 14 10 00 01 00 }
+0x7A8C: 				OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7A93: 				OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x7A9A: 			End  { 29 02 }
+0x7A9C: 		End  { 29 02 }
+0x7A9E: 		OneOf Prompt: "ATIF Function 22 Support", Help: "0: Disabled ATIF Function 22; 1: Target Graphics Controller = Undefined; 2: Target Graphics Controller = iGPU; 3: Target Graphics Controller = dGPU.", QuestionFlags: 0x14, QuestionId: 0x79, VarStoreId: 0x1, VarOffset: 0xC2, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x3, Step: 0x0 { 05 91 2E 00 2F 00 79 00 01 00 C2 00 14 10 00 03 00 }
+0x7AAF: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7AB6: 			OneOfOption Option: "Undefined" Value: 1 { 09 07 32 00 00 00 01 }
+0x7ABD: 			OneOfOption Option: "Integrated Graphics" Value: 2 { 09 07 33 00 00 00 02 }
+0x7AC4: 			OneOfOption Option: "Discrete Graphics" Value: 3 { 09 07 34 00 00 00 03 }
+0x7ACB: 		End  { 29 02 }
+0x7ACD: 		SuppressIf  { 0A 82 }
+0x7ACF: 			EqIdVal QuestionId: 0x79, Value: 0x0 { 12 06 79 00 00 00 }
+0x7AD5: 			Numeric Prompt: "  GPU Package Power Limit Value", Help: "ATIF Function 22 GPU Package Power Limit Value", QuestionFlags: 0x10, QuestionId: 0x7A, VarStoreId: 0x1, VarOffset: 0xC3, Flags: 0x22, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0 { 07 9A 30 00 31 00 7A 00 01 00 C3 00 10 22 00 00 00 00 FF FF FF FF 00 00 00 00 }
+0x7AEF: 				Default DefaultId: 0x0 Value: 0 { 5B 09 00 00 02 00 00 00 00 }
+0x7AF8: 			End  { 29 02 }
+0x7AFA: 		End  { 29 02 }
+0x7AFC: 		OneOf Prompt: "ATIF Function 23 Support", Help: "Enable/Disable ATIF Function 23 Support", QuestionFlags: 0x14, QuestionId: 0x7B, VarStoreId: 0x1, VarOffset: 0x64, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 5F 00 60 00 7B 00 01 00 64 00 14 10 00 01 00 }
+0x7B0D: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7B14: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x7B1B: 		End  { 29 02 }
+0x7B1D: 		SuppressIf  { 0A 82 }
+0x7B1F: 			EqIdVal QuestionId: 0x7B, Value: 0x0 { 12 06 7B 00 00 00 }
+0x7B25: 			Numeric Prompt: "  Vari-Bright Maximum Performance", Help: "Vari-Bright level for Maximum Performance on DC: 0 - 4", QuestionFlags: 0x0, QuestionId: 0x7C, VarStoreId: 0x1, VarOffset: 0x65, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 07 91 61 00 62 00 7C 00 01 00 65 00 00 10 00 04 00 }
+0x7B36: 				Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x7B3C: 			End  { 29 02 }
+0x7B3E: 			Numeric Prompt: "  Vari-Bright Better Performance", Help: "Vari-Bright level for Better Performance on DC: 0 - 4", QuestionFlags: 0x0, QuestionId: 0x7D, VarStoreId: 0x1, VarOffset: 0x66, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 07 91 63 00 64 00 7D 00 01 00 66 00 00 10 00 04 00 }
+0x7B4F: 				Default DefaultId: 0x0 Value: 1 { 5B 06 00 00 00 01 }
+0x7B55: 			End  { 29 02 }
+0x7B57: 			Numeric Prompt: "  Vari-Bright Better Battery", Help: "Vari-Bright level for Better Battery on DC: 0 - 4", QuestionFlags: 0x0, QuestionId: 0x7E, VarStoreId: 0x1, VarOffset: 0x67, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 07 91 65 00 66 00 7E 00 01 00 67 00 00 10 00 04 00 }
+0x7B68: 				Default DefaultId: 0x0 Value: 3 { 5B 06 00 00 00 03 }
+0x7B6E: 			End  { 29 02 }
+0x7B70: 			Numeric Prompt: "  Vari-Bright Battery Saver", Help: "Vari-Bright level for Battery Saver on DC: 0 - 4", QuestionFlags: 0x0, QuestionId: 0x7F, VarStoreId: 0x1, VarOffset: 0x68, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 07 91 67 00 68 00 7F 00 01 00 68 00 00 10 00 04 00 }
+0x7B81: 				Default DefaultId: 0x0 Value: 3 { 5B 06 00 00 00 03 }
+0x7B87: 			End  { 29 02 }
+0x7B89: 		End  { 29 02 }
+0x7B8B: 		OneOf Prompt: "ATIF Function 24 Support", Help: "Enable/Disable ATIF Function 24 Support", QuestionFlags: 0x14, QuestionId: 0x80, VarStoreId: 0x1, VarOffset: 0xEA, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 69 00 6A 00 80 00 01 00 EA 00 14 10 00 01 00 }
+0x7B9C: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x7BA3: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x7BAA: 		End  { 29 02 }
+0x7BAC: 		SuppressIf  { 0A 82 }
+0x7BAE: 			EqIdVal QuestionId: 0x80, Value: 0x0 { 12 06 80 00 00 00 }
+0x7BB4: 			Numeric Prompt: "  ISP Device number", Help: "ISP Device number: 0 - 100", QuestionFlags: 0x0, QuestionId: 0x81, VarStoreId: 0x1, VarOffset: 0xEB, Flags: 0x11, Size: 16, Min: 0x0, Max: 0x64, Step: 0x1 { 07 94 6B 00 6C 00 81 00 01 00 EB 00 00 11 00 00 64 00 01 00 }
+0x7BC8: 				Default DefaultId: 0x0 Value: 0 { 5B 07 00 00 01 00 00 }
+0x7BCF: 			End  { 29 02 }
+0x7BD1: 		End  { 29 02 }
+0x7BD3: 		OneOf Prompt: "Primary Video Adaptor", Help: "Select Internal/External Graphics", QuestionFlags: 0x14, QuestionId: 0x82, VarStoreId: 0x1, VarOffset: 0x5, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0 { 05 91 6D 00 6E 00 82 00 01 00 05 00 14 10 01 02 00 }
+0x7BE4: 			OneOfOption Option: "Int Graphics (IGD)" Value: 1, Default { 09 07 6F 00 10 00 01 }
+0x7BEB: 			OneOfOption Option: "Ext Graphics (PEG)" Value: 2 { 09 07 70 00 00 00 02 }
+0x7BF2: 		End  { 29 02 }
+0x7BF4: 		OneOf Prompt: "Smart Mux Acpi Control", Help: "Enable/Disable Smart Mux Acpi Device with or without _DEP", QuestionFlags: 0x14, QuestionId: 0x83, VarStoreId: 0x1, VarOffset: 0xC7, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x3, Step: 0x0 { 05 91 71 00 72 00 83 00 01 00 C7 00 14 10 00 03 00 }
+0x7C05: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7C0C: 			OneOfOption Option: "Enabled without _DEP" Value: 1 { 09 07 73 00 00 00 01 }
+0x7C13: 			OneOfOption Option: "Enabled " Value: 3 { 09 07 07 00 00 00 03 }
+0x7C1A: 		End  { 29 02 }
+0x7C1C: 		Numeric Prompt: "Display Panel Multiplexer", Help: "Value is accepted from 0 to 7, and it is filled in ATPX Function 1 Bit[20:18].", QuestionFlags: 0x0, QuestionId: 0x84, VarStoreId: 0x1, VarOffset: 0xC8, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x7, Step: 0x0 { 07 91 74 00 75 00 84 00 01 00 C8 00 00 10 00 07 00 }
+0x7C2D: 			Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x7C33: 		End  { 29 02 }
+0x7C35: 		OneOf Prompt: "Smart Mux _HID Selection", Help: "Select Smart Mux Acpi Device _HID", QuestionFlags: 0x14, QuestionId: 0x85, VarStoreId: 0x1, VarOffset: 0xC9, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 76 00 77 00 85 00 01 00 C9 00 14 10 00 01 00 }
+0x7C46: 			OneOfOption Option: "SMUX1234" Value: 0, Default { 09 07 78 00 10 00 00 }
+0x7C4D: 			OneOfOption Option: "MSFT0007" Value: 1 { 09 07 79 00 00 00 01 }
+0x7C54: 		End  { 29 02 }
+0x7C56: 		OneOf Prompt: "Smart Mux MDM Support Level", Help: "Select Smart Mux MDM Support Level - 0: No Support, 1: Development Support, 2: Experimental Support, 3: Full Support.", QuestionFlags: 0x14, QuestionId: 0x86, VarStoreId: 0x1, VarOffset: 0xCA, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x3, Step: 0x0 { 05 91 7A 00 7B 00 86 00 01 00 CA 00 14 10 00 03 00 }
+0x7C67: 			OneOfOption Option: "No Support" Value: 0, Default { 09 07 7C 00 10 00 00 }
+0x7C6E: 			OneOfOption Option: "Development Support" Value: 1 { 09 07 7D 00 00 00 01 }
+0x7C75: 			OneOfOption Option: "Experimental Support" Value: 2 { 09 07 7E 00 00 00 02 }
+0x7C7C: 			OneOfOption Option: "Full Support" Value: 3 { 09 07 7F 00 00 00 03 }
+0x7C83: 		End  { 29 02 }
+0x7C85: 		OneOf Prompt: "Smart Mux First Connected GPU", Help: "Select Smart Mux first connected GPU - 0: Integrated Graphics, 1: Discrete Graphics.", QuestionFlags: 0x14, QuestionId: 0x87, VarStoreId: 0x1, VarOffset: 0xCB, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 80 00 81 00 87 00 01 00 CB 00 14 10 00 01 00 }
+0x7C96: 			OneOfOption Option: "Integrated Graphics" Value: 0, Default { 09 07 33 00 10 00 00 }
+0x7C9D: 			OneOfOption Option: "Discrete Graphics" Value: 1 { 09 07 34 00 00 00 01 }
+0x7CA4: 		End  { 29 02 }
+0x7CA6: 		OneOf Prompt: "Smart Mux ACPI Method Location", Help: "Select Smart Mux ACPI Method (DMQU & DMCF) Location - 1: Under Mux, 2: Under dGPU.", QuestionFlags: 0x14, QuestionId: 0x88, VarStoreId: 0x1, VarOffset: 0xCC, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0 { 05 91 82 00 83 00 88 00 01 00 CC 00 14 10 01 02 00 }
+0x7CB7: 			OneOfOption Option: "Under Mux" Value: 1 { 09 07 86 00 00 00 01 }
+0x7CBE: 			OneOfOption Option: "Under dGPU" Value: 2, Default { 09 07 87 00 10 00 02 }
+0x7CC5: 		End  { 29 02 }
+0x7CC7: 		OneOf Prompt: "Verify PEI GOP", Help: "To Verify whether PEI GOP can light up eDP panel or not", QuestionFlags: 0x14, QuestionId: 0x89, VarStoreId: 0x1, VarOffset: 0x21, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 84 00 85 00 89 00 01 00 21 00 14 10 00 01 00 }
+0x7CD8: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7CDF: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x7CE6: 		End  { 29 02 }
+0x7CE8: 	End  { 29 02 }
+0x7CEA: 	Form FormId: 0x10, Title: "Display Configurations" { 01 86 10 00 71 02 }
+0x7CF0: 		Subtitle Prompt: "Display Configurations", Help: "", Flags: 0x0 { 02 87 71 02 00 00 00 }
+0x7CF7: 		End  { 29 02 }
+0x7CF9: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x7D00: 		End  { 29 02 }
+0x7D02: 		GrayOutIf  { 19 82 }
+0x7D04: 			True  { 46 02 }
+0x7D06: 			OneOf Prompt: "DP0", Help: "DP0 Select only avaliable for Mayan/Lilac", QuestionFlags: 0x4, QuestionId: 0x8A, VarStoreId: 0x1, VarOffset: 0x48, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x3, Step: 0x0 { 05 91 C9 01 E1 01 8A 00 01 00 48 00 04 10 00 03 00 }
+0x7D17: 				OneOfOption Option: "Default" Value: 0, Default { 09 07 DC 01 10 00 00 }
+0x7D1E: 				OneOfOption Option: "EDP display" Value: 1 { 09 07 EA 01 00 00 01 }
+0x7D25: 				OneOfOption Option: "DP display" Value: 2 { 09 07 EB 01 00 00 02 }
+0x7D2C: 				OneOfOption Option: "HDMI display" Value: 3 { 09 07 EC 01 00 00 03 }
+0x7D33: 			End  { 29 02 }
+0x7D35: 		End  { 29 02 }
+0x7D37: 		SuppressIf  { 0A 82 }
+0x7D39: 			EqIdVal QuestionId: 0x800, Value: 0x1 { 12 06 00 08 01 00 }
+0x7D3F: 			OneOf Prompt: "DP1", Help: "DP1 Select only avaliable for Mayan/Lilac", QuestionFlags: 0x4, QuestionId: 0x8B, VarStoreId: 0x1, VarOffset: 0x49, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x3, Step: 0x0 { 05 91 CA 01 E2 01 8B 00 01 00 49 00 04 10 00 03 00 }
+0x7D50: 				OneOfOption Option: "Default" Value: 0, Default { 09 07 DD 01 10 00 00 }
+0x7D57: 				OneOfOption Option: "EDP display" Value: 1 { 09 07 EA 01 00 00 01 }
+0x7D5E: 				OneOfOption Option: "DP display" Value: 2 { 09 07 EB 01 00 00 02 }
+0x7D65: 				OneOfOption Option: "HDMI display" Value: 3 { 09 07 EC 01 00 00 03 }
+0x7D6C: 			End  { 29 02 }
+0x7D6E: 		End  { 29 02 }
+0x7D70: 		SuppressIf  { 0A 82 }
+0x7D72: 			EqIdVal QuestionId: 0x800, Value: 0x1 { 12 06 00 08 01 00 }
+0x7D78: 			OneOf Prompt: "  Adjust DP Caps", Help: "DP1 Display Caps:
+  HBR2_DISABLE     = 0x0001,    (BIT0)
+  DP_FIXED_VS_EN   = 0x0002,    (BIT1)
+  HBR3_DISABLE     = 0x0080,    (BIT7)
+  USB_C_TYPE       = 0x0100,    (BIT8)
+  HDMI20_DISABLE   = 0x0200,    (BIT9)
+
+  DP2              = 0x100000,  (BIT20)
+  UHBR10_EN        = 0x200000,  (BIT21)
+  UHBR13_5_EN      = 0x400000,  (BIT22)
+  RECORD_UHBR20_EN = 0x800000,  (BIT23)
+  HDMI_FRL         = 0x2000000, (BIT25)
+  HDMI_FRL_8GbEn   = 0x4000000, (BIT26)
+  HDMI_FRL_10GbEn  = 0x8000000, (BIT27)
+  HDMI_FRL_12GbEn  = 0x10000000,(BIT28)
+", QuestionFlags: 0x4, QuestionId: 0x800, VarStoreId: 0x1, VarOffset: 0xD7, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 CE 01 D8 01 00 08 01 00 D7 00 04 10 00 01 00 }
+0x7D89: 				OneOfOption Option: "Soc Default" Value: 0, Default { 09 07 D2 01 10 00 00 }
+0x7D90: 				OneOfOption Option: "Cap override" Value: 1 { 09 07 D3 01 00 00 01 }
+0x7D97: 			End  { 29 02 }
+0x7D99: 		End  { 29 02 }
+0x7D9B: 		SuppressIf  { 0A 82 }
+0x7D9D: 			EqIdVal QuestionId: 0x800, Value: 0x0 { 12 06 00 08 00 00 }
+0x7DA3: 			Numeric Prompt: "DP1 Display Caps", Help: "DP1 Display Caps:
+  HBR2_DISABLE     = 0x0001,    (BIT0)
+  DP_FIXED_VS_EN   = 0x0002,    (BIT1)
+  HBR3_DISABLE     = 0x0080,    (BIT7)
+  USB_C_TYPE       = 0x0100,    (BIT8)
+  HDMI20_DISABLE   = 0x0200,    (BIT9)
+
+  DP2              = 0x100000,  (BIT20)
+  UHBR10_EN        = 0x200000,  (BIT21)
+  UHBR13_5_EN      = 0x400000,  (BIT22)
+  RECORD_UHBR20_EN = 0x800000,  (BIT23)
+  HDMI_FRL         = 0x2000000, (BIT25)
+  HDMI_FRL_8GbEn   = 0x4000000, (BIT26)
+  HDMI_FRL_10GbEn  = 0x8000000, (BIT27)
+  HDMI_FRL_12GbEn  = 0x10000000,(BIT28)
+", QuestionFlags: 0x14, QuestionId: 0x804, VarStoreId: 0x1, VarOffset: 0x76, Flags: 0x22, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0 { 07 9A D4 01 D8 01 04 08 01 00 76 00 14 22 00 00 00 00 FF FF FF FF 00 00 00 00 }
+0x7DBD: 				Default DefaultId: 0x0 Value: 4294967295 { 5B 09 00 00 02 FF FF FF FF }
+0x7DC6: 			End  { 29 02 }
+0x7DC8: 		End  { 29 02 }
+0x7DCA: 		SuppressIf  { 0A 82 }
+0x7DCC: 			EqIdVal QuestionId: 0x801, Value: 0x1 { 12 06 01 08 01 00 }
+0x7DD2: 			OneOf Prompt: "DP2", Help: "DP2 Select only avaliable for Mayan/Lilac", QuestionFlags: 0x4, QuestionId: 0x8C, VarStoreId: 0x1, VarOffset: 0x4A, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x5, Step: 0x0 { 05 91 CB 01 E3 01 8C 00 01 00 4A 00 04 10 00 05 00 }
+0x7DE3: 				OneOfOption Option: "Default" Value: 0, Default { 09 07 DE 01 10 00 00 }
+0x7DEA: 				OneOfOption Option: "EDP display" Value: 1 { 09 07 EA 01 00 00 01 }
+0x7DF1: 				OneOfOption Option: "HDMI display" Value: 3 { 09 07 EC 01 00 00 03 }
+0x7DF8: 				OneOfOption Option: "DP with TypeC display" Value: 4 { 09 07 ED 01 00 00 04 }
+0x7DFF: 				OneOfOption Option: "DP without TypeC display" Value: 5 { 09 07 EE 01 00 00 05 }
+0x7E06: 			End  { 29 02 }
+0x7E08: 		End  { 29 02 }
+0x7E0A: 		SuppressIf  { 0A 82 }
+0x7E0C: 			EqIdVal QuestionId: 0x801, Value: 0x1 { 12 06 01 08 01 00 }
+0x7E12: 			OneOf Prompt: "  Adjust DP Caps", Help: "DP2 Display Caps:
+  HBR2_DISABLE     = 0x0001,    (BIT0)
+  DP_FIXED_VS_EN   = 0x0002,    (BIT1)
+  HBR3_DISABLE     = 0x0080,    (BIT7)
+  USB_C_TYPE       = 0x0100,    (BIT8)
+  HDMI20_DISABLE   = 0x0200,    (BIT9)
+
+  DP2              = 0x100000,  (BIT20)
+  UHBR10_EN        = 0x200000,  (BIT21)
+  UHBR13_5_EN      = 0x400000,  (BIT22)
+  RECORD_UHBR20_EN = 0x800000,  (BIT23)
+  HDMI_FRL         = 0x2000000, (BIT25)
+  HDMI_FRL_8GbEn   = 0x4000000, (BIT26)
+  HDMI_FRL_10GbEn  = 0x8000000, (BIT27)
+  HDMI_FRL_12GbEn  = 0x10000000,(BIT28)
+", QuestionFlags: 0x4, QuestionId: 0x801, VarStoreId: 0x1, VarOffset: 0xD8, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 CF 01 D9 01 01 08 01 00 D8 00 04 10 00 01 00 }
+0x7E23: 				OneOfOption Option: "Soc Default" Value: 0, Default { 09 07 D2 01 10 00 00 }
+0x7E2A: 				OneOfOption Option: "Cap override" Value: 1 { 09 07 D3 01 00 00 01 }
+0x7E31: 			End  { 29 02 }
+0x7E33: 		End  { 29 02 }
+0x7E35: 		SuppressIf  { 0A 82 }
+0x7E37: 			EqIdVal QuestionId: 0x801, Value: 0x0 { 12 06 01 08 00 00 }
+0x7E3D: 			Numeric Prompt: "DP2 Display Caps", Help: "DP2 Display Caps:
+  HBR2_DISABLE     = 0x0001,    (BIT0)
+  DP_FIXED_VS_EN   = 0x0002,    (BIT1)
+  HBR3_DISABLE     = 0x0080,    (BIT7)
+  USB_C_TYPE       = 0x0100,    (BIT8)
+  HDMI20_DISABLE   = 0x0200,    (BIT9)
+
+  DP2              = 0x100000,  (BIT20)
+  UHBR10_EN        = 0x200000,  (BIT21)
+  UHBR13_5_EN      = 0x400000,  (BIT22)
+  RECORD_UHBR20_EN = 0x800000,  (BIT23)
+  HDMI_FRL         = 0x2000000, (BIT25)
+  HDMI_FRL_8GbEn   = 0x4000000, (BIT26)
+  HDMI_FRL_10GbEn  = 0x8000000, (BIT27)
+  HDMI_FRL_12GbEn  = 0x10000000,(BIT28)
+", QuestionFlags: 0x14, QuestionId: 0x805, VarStoreId: 0x1, VarOffset: 0x7A, Flags: 0x22, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0 { 07 9A D5 01 D9 01 05 08 01 00 7A 00 14 22 00 00 00 00 FF FF FF FF 00 00 00 00 }
+0x7E57: 				Default DefaultId: 0x0 Value: 4294967295 { 5B 09 00 00 02 FF FF FF FF }
+0x7E60: 			End  { 29 02 }
+0x7E62: 		End  { 29 02 }
+0x7E64: 		SuppressIf  { 0A 82 }
+0x7E66: 			EqIdVal QuestionId: 0x802, Value: 0x1 { 12 06 02 08 01 00 }
+0x7E6C: 			OneOf Prompt: "DP3", Help: "DP3 Select only avaliable for Mayan/Lilac", QuestionFlags: 0x4, QuestionId: 0x8D, VarStoreId: 0x1, VarOffset: 0x4B, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x5, Step: 0x0 { 05 91 CC 01 E4 01 8D 00 01 00 4B 00 04 10 00 05 00 }
+0x7E7D: 				OneOfOption Option: "Default" Value: 0, Default { 09 07 DF 01 10 00 00 }
+0x7E84: 				OneOfOption Option: "EDP display" Value: 1 { 09 07 EA 01 00 00 01 }
+0x7E8B: 				OneOfOption Option: "HDMI display" Value: 3 { 09 07 EC 01 00 00 03 }
+0x7E92: 				OneOfOption Option: "DP with TypeC display" Value: 4 { 09 07 ED 01 00 00 04 }
+0x7E99: 				OneOfOption Option: "DP without TypeC display" Value: 5 { 09 07 EE 01 00 00 05 }
+0x7EA0: 			End  { 29 02 }
+0x7EA2: 		End  { 29 02 }
+0x7EA4: 		SuppressIf  { 0A 82 }
+0x7EA6: 			EqIdVal QuestionId: 0x802, Value: 0x1 { 12 06 02 08 01 00 }
+0x7EAC: 			OneOf Prompt: "  Adjust DP Caps", Help: "DP3 Display Caps:
+  HBR2_DISABLE     = 0x0001,    (BIT0)
+  DP_FIXED_VS_EN   = 0x0002,    (BIT1)
+  HBR3_DISABLE     = 0x0080,    (BIT7)
+  USB_C_TYPE       = 0x0100,    (BIT8)
+  HDMI20_DISABLE   = 0x0200,    (BIT9)
+
+  DP2              = 0x100000,  (BIT20)
+  UHBR10_EN        = 0x200000,  (BIT21)
+  UHBR13_5_EN      = 0x400000,  (BIT22)
+  RECORD_UHBR20_EN = 0x800000,  (BIT23)
+  HDMI_FRL         = 0x2000000, (BIT25)
+  HDMI_FRL_8GbEn   = 0x4000000, (BIT26)
+  HDMI_FRL_10GbEn  = 0x8000000, (BIT27)
+  HDMI_FRL_12GbEn  = 0x10000000,(BIT28)
+", QuestionFlags: 0x4, QuestionId: 0x802, VarStoreId: 0x1, VarOffset: 0xD9, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 D0 01 DA 01 02 08 01 00 D9 00 04 10 00 01 00 }
+0x7EBD: 				OneOfOption Option: "Soc Default" Value: 0, Default { 09 07 D2 01 10 00 00 }
+0x7EC4: 				OneOfOption Option: "Cap override" Value: 1 { 09 07 D3 01 00 00 01 }
+0x7ECB: 			End  { 29 02 }
+0x7ECD: 		End  { 29 02 }
+0x7ECF: 		SuppressIf  { 0A 82 }
+0x7ED1: 			EqIdVal QuestionId: 0x802, Value: 0x0 { 12 06 02 08 00 00 }
+0x7ED7: 			Numeric Prompt: "DP3 Display Caps", Help: "DP3 Display Caps:
+  HBR2_DISABLE     = 0x0001,    (BIT0)
+  DP_FIXED_VS_EN   = 0x0002,    (BIT1)
+  HBR3_DISABLE     = 0x0080,    (BIT7)
+  USB_C_TYPE       = 0x0100,    (BIT8)
+  HDMI20_DISABLE   = 0x0200,    (BIT9)
+
+  DP2              = 0x100000,  (BIT20)
+  UHBR10_EN        = 0x200000,  (BIT21)
+  UHBR13_5_EN      = 0x400000,  (BIT22)
+  RECORD_UHBR20_EN = 0x800000,  (BIT23)
+  HDMI_FRL         = 0x2000000, (BIT25)
+  HDMI_FRL_8GbEn   = 0x4000000, (BIT26)
+  HDMI_FRL_10GbEn  = 0x8000000, (BIT27)
+  HDMI_FRL_12GbEn  = 0x10000000,(BIT28)
+", QuestionFlags: 0x14, QuestionId: 0x806, VarStoreId: 0x1, VarOffset: 0xE0, Flags: 0x22, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0 { 07 9A D6 01 DA 01 06 08 01 00 E0 00 14 22 00 00 00 00 FF FF FF FF 00 00 00 00 }
+0x7EF1: 				Default DefaultId: 0x0 Value: 4294967295 { 5B 09 00 00 02 FF FF FF FF }
+0x7EFA: 			End  { 29 02 }
+0x7EFC: 		End  { 29 02 }
+0x7EFE: 		SuppressIf  { 0A 82 }
+0x7F00: 			EqIdVal QuestionId: 0x803, Value: 0x1 { 12 06 03 08 01 00 }
+0x7F06: 			OneOf Prompt: "DP4", Help: "DP4 Select only avaliable for Mayan/Lilac", QuestionFlags: 0x4, QuestionId: 0x8E, VarStoreId: 0x1, VarOffset: 0x4C, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x5, Step: 0x0 { 05 91 CD 01 E5 01 8E 00 01 00 4C 00 04 10 00 05 00 }
+0x7F17: 				OneOfOption Option: "Default" Value: 0, Default { 09 07 E0 01 10 00 00 }
+0x7F1E: 				OneOfOption Option: "EDP display" Value: 1 { 09 07 EA 01 00 00 01 }
+0x7F25: 				OneOfOption Option: "HDMI display" Value: 3 { 09 07 EC 01 00 00 03 }
+0x7F2C: 				OneOfOption Option: "DP with TypeC display" Value: 4 { 09 07 ED 01 00 00 04 }
+0x7F33: 				OneOfOption Option: "DP without TypeC display" Value: 5 { 09 07 EE 01 00 00 05 }
+0x7F3A: 			End  { 29 02 }
+0x7F3C: 		End  { 29 02 }
+0x7F3E: 		SuppressIf  { 0A 82 }
+0x7F40: 			EqIdVal QuestionId: 0x803, Value: 0x1 { 12 06 03 08 01 00 }
+0x7F46: 			OneOf Prompt: "  Adjust DP Caps", Help: "DP4 Display Caps:
+  HBR2_DISABLE     = 0x0001,    (BIT0)
+  DP_FIXED_VS_EN   = 0x0002,    (BIT1)
+  HBR3_DISABLE     = 0x0080,    (BIT7)
+  USB_C_TYPE       = 0x0100,    (BIT8)
+  HDMI20_DISABLE   = 0x0200,    (BIT9)
+
+  DP2              = 0x100000,  (BIT20)
+  UHBR10_EN        = 0x200000,  (BIT21)
+  UHBR13_5_EN      = 0x400000,  (BIT22)
+  RECORD_UHBR20_EN = 0x800000,  (BIT23)
+  HDMI_FRL         = 0x2000000, (BIT25)
+  HDMI_FRL_8GbEn   = 0x4000000, (BIT26)
+  HDMI_FRL_10GbEn  = 0x8000000, (BIT27)
+  HDMI_FRL_12GbEn  = 0x10000000,(BIT28)
+", QuestionFlags: 0x4, QuestionId: 0x803, VarStoreId: 0x1, VarOffset: 0xDA, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 D1 01 DB 01 03 08 01 00 DA 00 04 10 00 01 00 }
+0x7F57: 				OneOfOption Option: "Soc Default" Value: 0, Default { 09 07 D2 01 10 00 00 }
+0x7F5E: 				OneOfOption Option: "Cap override" Value: 1 { 09 07 D3 01 00 00 01 }
+0x7F65: 			End  { 29 02 }
+0x7F67: 		End  { 29 02 }
+0x7F69: 		SuppressIf  { 0A 82 }
+0x7F6B: 			EqIdVal QuestionId: 0x803, Value: 0x0 { 12 06 03 08 00 00 }
+0x7F71: 			Numeric Prompt: "DP4 Display Caps", Help: "DP4 Display Caps:
+  HBR2_DISABLE     = 0x0001,    (BIT0)
+  DP_FIXED_VS_EN   = 0x0002,    (BIT1)
+  HBR3_DISABLE     = 0x0080,    (BIT7)
+  USB_C_TYPE       = 0x0100,    (BIT8)
+  HDMI20_DISABLE   = 0x0200,    (BIT9)
+
+  DP2              = 0x100000,  (BIT20)
+  UHBR10_EN        = 0x200000,  (BIT21)
+  UHBR13_5_EN      = 0x400000,  (BIT22)
+  RECORD_UHBR20_EN = 0x800000,  (BIT23)
+  HDMI_FRL         = 0x2000000, (BIT25)
+  HDMI_FRL_8GbEn   = 0x4000000, (BIT26)
+  HDMI_FRL_10GbEn  = 0x8000000, (BIT27)
+  HDMI_FRL_12GbEn  = 0x10000000,(BIT28)
+", QuestionFlags: 0x14, QuestionId: 0x807, VarStoreId: 0x1, VarOffset: 0xDB, Flags: 0x22, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0 { 07 9A D7 01 DB 01 07 08 01 00 DB 00 14 22 00 00 00 00 FF FF FF FF 00 00 00 00 }
+0x7F8B: 				Default DefaultId: 0x0 Value: 4294967295 { 5B 09 00 00 02 FF FF FF FF }
+0x7F94: 			End  { 29 02 }
+0x7F96: 		End  { 29 02 }
+0x7F98: 		SuppressIf  { 0A 82 }
+0x7F9A: 			EqIdVal QuestionId: 0x8B, Value: 0x1 { 12 86 8B 00 01 00 }
+0x7FA0: 				Not  { 17 02 }
+0x7FA2: 			End  { 29 02 }
+0x7FA4: 			OneOf Prompt: "EDP priority", Help: "To choose which edp should be lighted up", QuestionFlags: 0x14, QuestionId: 0x8F, VarStoreId: 0x1, VarOffset: 0xCE, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 E6 01 E7 01 8F 00 01 00 CE 00 14 10 00 01 00 }
+0x7FB5: 				OneOfOption Option: "EDP0" Value: 0, Default { 09 07 E8 01 10 00 00 }
+0x7FBC: 				OneOfOption Option: "EDP1" Value: 1 { 09 07 E9 01 00 00 01 }
+0x7FC3: 			End  { 29 02 }
+0x7FC5: 		End  { 29 02 }
+0x7FC7: 	End  { 29 02 }
+0x7FC9: 	Form FormId: 0x11, Title: "Audio Configurations" { 01 86 11 00 73 02 }
+0x7FCF: 		Subtitle Prompt: "Audio Configurations", Help: "", Flags: 0x0 { 02 87 73 02 00 00 00 }
+0x7FD6: 		End  { 29 02 }
+0x7FD8: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x7FDF: 		End  { 29 02 }
+0x7FE1: 		OneOf Prompt: "Wake On Voice", Help: "Enable or Disable Wake On Voice", QuestionFlags: 0x14, QuestionId: 0x7F9, VarStoreId: 0x1, VarOffset: 0x43, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 9E 01 9F 01 F9 07 01 00 43 00 14 10 00 01 00 }
+0x7FF2: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x7FF9: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x8000: 		End  { 29 02 }
+0x8002: 		OneOf Prompt: "ACP Power Gating", Help: "Enable or Disable ACP Power Gating", QuestionFlags: 0x10, QuestionId: 0x90, VarStoreId: 0x1, VarOffset: 0x44, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 A0 01 A1 01 90 00 01 00 44 00 10 10 00 01 00 }
+0x8013: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x801A: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x8021: 		End  { 29 02 }
+0x8023: 		SuppressIf  { 0A 82 }
+0x8025: 			True  { 46 02 }
+0x8027: 			OneOf Prompt: "ACP CLock Gating", Help: "Enable or Disable ACP CLOCK Gating", QuestionFlags: 0x14, QuestionId: 0x91, VarStoreId: 0x1, VarOffset: 0x4D, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 A2 01 A3 01 91 00 01 00 4D 00 14 10 00 01 00 }
+0x8038: 				OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x803F: 				OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x8046: 			End  { 29 02 }
+0x8048: 		End  { 29 02 }
+0x804A: 		OneOf Prompt: "Verb Table Select", Help: "Select the verb table for the corresponding HDA Codec PnP ID
+", QuestionFlags: 0x14, QuestionId: 0x92, VarStoreId: 0x1, VarOffset: 0xD0, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 A4 01 A5 01 92 00 01 00 D0 00 14 10 00 04 00 }
+0x805B: 			OneOfOption Option: "ALC245 Crb Default: SVID/SSID: 1022/D997(Birman+)" Value: 0, Default { 09 07 A6 01 10 00 00 }
+0x8062: 			OneOfOption Option: "ALC245_05112020   : SVID/SSID: 10EC/1208" Value: 1 { 09 07 A7 01 00 00 01 }
+0x8069: 			OneOfOption Option: "ALC256_06082020   : SVID/SSID: 10EC/1208" Value: 2 { 09 07 A8 01 00 00 02 }
+0x8070: 			OneOfOption Option: "SN614X 08082022   : SVID/SSID: 14F1/0101" Value: 3 { 09 07 A9 01 00 00 03 }
+0x8077: 			OneOfOption Option: "CX11970EVK        : SVID/SSID: D595/1022" Value: 4 { 09 07 AA 01 00 00 04 }
+0x807E: 		End  { 29 02 }
+0x8080: 		OneOf Prompt: "USB Sideband Audio", Help: "Enable or Disable USB Sideband Audio", QuestionFlags: 0x14, QuestionId: 0x93, VarStoreId: 0x1, VarOffset: 0xE6, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 AB 01 AC 01 93 00 01 00 E6 00 14 10 00 01 00 }
+0x8091: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x8098: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x809F: 		End  { 29 02 }
+0x80A1: 	End  { 29 02 }
+0x80A3: 	Form FormId: 0x12, Title: "I2C Configurations" { 01 86 12 00 75 02 }
+0x80A9: 		Subtitle Prompt: "I2C Configurations", Help: "", Flags: 0x0 { 02 87 75 02 00 00 00 }
+0x80B0: 		End  { 29 02 }
+0x80B2: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x80B9: 		End  { 29 02 }
+0x80BB: 		OneOf Prompt: "Touch Panel Support", Help: "Enable/Disable exposing of _HID(PNP0C50) in ACPI ASL code to OS", QuestionFlags: 0x14, QuestionId: 0x7F5, VarStoreId: 0x1, VarOffset: 0x6, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x13, Step: 0x0 { 05 91 E4 00 E5 00 F5 07 01 00 06 00 14 10 00 13 00 }
+0x80CC: 			OneOfOption Option: "Under I2C 0 Bus" Value: 0 { 09 07 EC 00 00 00 00 }
+0x80D3: 			OneOfOption Option: "Under I2C 1 Bus" Value: 1 { 09 07 ED 00 00 00 01 }
+0x80DA: 			OneOfOption Option: "Under I2C 2 Bus" Value: 2 { 09 07 EE 00 00 00 02 }
+0x80E1: 			OneOfOption Option: "Under I2C 3 Bus" Value: 3 { 09 07 EF 00 00 00 03 }
+0x80E8: 			OneOfOption Option: "ELAN TSP Under I2C 0 Bus" Value: 16 { 09 07 F1 00 00 00 10 }
+0x80EF: 			OneOfOption Option: "ELAN TSP Under I2C 1 Bus" Value: 17 { 09 07 F2 00 00 00 11 }
+0x80F6: 			OneOfOption Option: "ELAN TSP Under I2C 2 Bus" Value: 18 { 09 07 F3 00 00 00 12 }
+0x80FD: 			OneOfOption Option: "ELAN TSP Under I2C 3 Bus" Value: 19 { 09 07 F4 00 00 00 13 }
+0x8104: 			OneOfOption Option: "Under USB 6 Bus" Value: 4 { 09 07 F0 00 00 00 04 }
+0x810B: 			OneOfOption Option: "Disabled" Value: 5, Default { 09 07 08 00 10 00 05 }
+0x8112: 		End  { 29 02 }
+0x8114: 		OneOf Prompt: "Touch Pad Support", Help: "Enable/Disable exposing of _HID(PNP0C50) in ACPI ASL code to OS", QuestionFlags: 0x14, QuestionId: 0x7F6, VarStoreId: 0x1, VarOffset: 0x7, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 E6 00 E7 00 F6 07 01 00 07 00 14 10 00 04 00 }
+0x8125: 			OneOfOption Option: "Under I2C 0 Bus" Value: 0 { 09 07 EC 00 00 00 00 }
+0x812C: 			OneOfOption Option: "Under I2C 1 Bus" Value: 1 { 09 07 ED 00 00 00 01 }
+0x8133: 			OneOfOption Option: "Under I2C 2 Bus" Value: 2 { 09 07 EE 00 00 00 02 }
+0x813A: 			OneOfOption Option: "Under I2C 3 Bus" Value: 3 { 09 07 EF 00 00 00 03 }
+0x8141: 			OneOfOption Option: "Disabled" Value: 4, Default { 09 07 08 00 10 00 04 }
+0x8148: 		End  { 29 02 }
+0x814A: 		SuppressIf  { 0A 82 }
+0x814C: 			EqIdVal QuestionId: 0x7F6, Value: 0x4 { 12 06 F6 07 04 00 }
+0x8152: 			Numeric Prompt: "    Touchpad Slave address", Help: "Touchpad Slave address", QuestionFlags: 0x0, QuestionId: 0x94, VarStoreId: 0x1, VarOffset: 0x81, Flags: 0x20, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0 { 07 91 F5 00 F6 00 94 00 01 00 81 00 00 20 00 FF 00 }
+0x8163: 				Default DefaultId: 0x0 Value: 44 { 5B 06 00 00 00 2C }
+0x8169: 			End  { 29 02 }
+0x816B: 			Numeric Prompt: "    Touchpad HID Descriptor address", Help: "Touchpad HID Descriptor address", QuestionFlags: 0x0, QuestionId: 0x95, VarStoreId: 0x1, VarOffset: 0x82, Flags: 0x20, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0 { 07 91 F7 00 F8 00 95 00 01 00 82 00 00 20 00 FF 00 }
+0x817C: 				Default DefaultId: 0x0 Value: 32 { 5B 06 00 00 00 20 }
+0x8182: 			End  { 29 02 }
+0x8184: 		End  { 29 02 }
+0x8186: 		OneOf Prompt: "Nfc Support", Help: "Enable/Disable exposing of _HID(BCM2F25) in ACPI ASL code to OS", QuestionFlags: 0x14, QuestionId: 0x7F7, VarStoreId: 0x1, VarOffset: 0x8, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 E8 00 E9 00 F7 07 01 00 08 00 14 10 00 04 00 }
+0x8197: 			OneOfOption Option: "Under I2C 0 Bus" Value: 0 { 09 07 EC 00 00 00 00 }
+0x819E: 			OneOfOption Option: "Under I2C 1 Bus" Value: 1 { 09 07 ED 00 00 00 01 }
+0x81A5: 			OneOfOption Option: "Under I2C 2 Bus" Value: 2 { 09 07 EE 00 00 00 02 }
+0x81AC: 			OneOfOption Option: "Under I2C 3 Bus" Value: 3 { 09 07 EF 00 00 00 03 }
+0x81B3: 			OneOfOption Option: "Disabled" Value: 4, Default { 09 07 08 00 10 00 04 }
+0x81BA: 		End  { 29 02 }
+0x81BC: 		OneOf Prompt: "MITT/WITT Selection", Help: "MITT/WITT Selection", QuestionFlags: 0x14, QuestionId: 0x96, VarStoreId: 0x1, VarOffset: 0x14, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x2, Step: 0x0 { 05 91 B9 00 B9 00 96 00 01 00 14 00 14 10 00 02 00 }
+0x81CD: 			OneOfOption Option: "MITT Only" Value: 0 { 09 07 BA 00 00 00 00 }
+0x81D4: 			OneOfOption Option: "WITT Only" Value: 1 { 09 07 BB 00 00 00 01 }
+0x81DB: 			OneOfOption Option: "Both disable" Value: 2, Default { 09 07 BC 00 10 00 02 }
+0x81E2: 		End  { 29 02 }
+0x81E4: 		OneOf Prompt: "I2C MUX", Help: "Enabled => I2C_MUX_OE# = 0
+Disabled => I2C_MUX_OE# = 1", QuestionFlags: 0x14, QuestionId: 0x97, VarStoreId: 0x1, VarOffset: 0xD4, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 9C 02 9D 02 97 00 01 00 D4 00 14 10 00 01 00 }
+0x81F5: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x81FC: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x8203: 		End  { 29 02 }
+0x8205: 		OneOf Prompt: "SMBUS0 Buffer", Help: "Enabled => SMBUS0_BUFF_EN = 1
+Disabled => SMBUS0_BUFF_EN = 0", QuestionFlags: 0x14, QuestionId: 0x98, VarStoreId: 0x1, VarOffset: 0xD5, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 9E 02 9F 02 98 00 01 00 D5 00 14 10 00 01 00 }
+0x8216: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x821D: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x8224: 		End  { 29 02 }
+0x8226: 		GrayOutIf  { 19 82 }
+0x8228: 			EqIdVal QuestionId: 0x7F5, Value: 0x3 { 12 06 F5 07 03 00 }
+0x822E: 			OneOf Prompt: "SMBUS1 Buffer", Help: "Enabled => SMBUS1_BUFF_EN = 1
+Disabled => SMBUS1_BUFF_EN = 0
+
+The value cannot be changed if Touch Panel Support is configured to I2C3.", QuestionFlags: 0x14, QuestionId: 0x99, VarStoreId: 0x1, VarOffset: 0xD6, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 A0 02 A1 02 99 00 01 00 D6 00 14 10 00 01 00 }
+0x823F: 				OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x8246: 				OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x824D: 			End  { 29 02 }
+0x824F: 		End  { 29 02 }
+0x8251: 	End  { 29 02 }
+0x8253: 	Form FormId: 0x13, Title: "Thermal Configurations" { 01 86 13 00 77 02 }
+0x8259: 		Subtitle Prompt: "Thermal Configurations", Help: "", Flags: 0x0 { 02 87 77 02 00 00 00 }
+0x8260: 		End  { 29 02 }
+0x8262: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x8269: 		End  { 29 02 }
+0x826B: 		OneOf Prompt: "APU PROCHOT# setting", Help: "Charger monitors motherboard power consumption at runtime and assert CHG_PROCHOT# when it is closing to maximum supported threshold. This option sets whether pass-through its status to APU_PROCHOT#", QuestionFlags: 0x14, QuestionId: 0x9A, VarStoreId: 0x1, VarOffset: 0x83, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x3, Step: 0x0 { 05 91 9F 00 A0 00 9A 00 01 00 83 00 14 10 00 03 00 }
+0x827C: 			OneOfOption Option: "Disable APU_PROCHOT#" Value: 0 { 09 07 A1 00 00 00 00 }
+0x8283: 			OneOfOption Option: "Enable APU_PROCHOT# in pure-DC case" Value: 1 { 09 07 A2 00 00 00 01 }
+0x828A: 			OneOfOption Option: "Enable APU_PROCHOT# in pure-AC case" Value: 2 { 09 07 A3 00 00 00 02 }
+0x8291: 			OneOfOption Option: "Enable APU_PROCHOT# in either pure-DC or pure-AC case (not AC+DC)" Value: 3, Default { 09 07 A4 00 10 00 03 }
+0x8298: 		End  { 29 02 }
+0x829A: 		OneOf Prompt: "AMD DPTC interface", Help: "Dynamic Power and Thermal Control Interface Enable/Disable", QuestionFlags: 0x14, QuestionId: 0x9B, VarStoreId: 0x1, VarOffset: 0x26, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 33 01 34 01 9B 00 01 00 26 00 14 10 00 01 00 }
+0x82AB: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x82B2: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x82B9: 		End  { 29 02 }
+0x82BB: 		OneOf Prompt: "STT sensor reporting", Help: "Enable temperature report or STT through APML", QuestionFlags: 0x14, QuestionId: 0x9C, VarStoreId: 0x1, VarOffset: 0x27, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x2, Step: 0x0 { 05 91 35 01 36 01 9C 00 01 00 27 00 14 10 00 02 00 }
+0x82CC: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x82D3: 			OneOfOption Option: "Report onboard sensors" Value: 1 { 09 07 37 01 00 00 01 }
+0x82DA: 			OneOfOption Option: "Report onboard + eval card sensors" Value: 2 { 09 07 38 01 00 00 02 }
+0x82E1: 		End  { 29 02 }
+0x82E3: 	End  { 29 02 }
+0x82E5: 	Form FormId: 0x14, Title: "MP2 Configurations" { 01 86 14 00 79 02 }
+0x82EB: 		Subtitle Prompt: "MP2 Configurations", Help: "", Flags: 0x0 { 02 87 79 02 00 00 00 }
+0x82F2: 		End  { 29 02 }
+0x82F4: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x82FB: 		End  { 29 02 }
+0x82FD: 		OneOf Prompt: "Power Sensors Routing Select", Help: "Enable or disable Power Sensors Routing Select", QuestionFlags: 0x14, QuestionId: 0x7FC, VarStoreId: 0x1, VarOffset: 0x40, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 CD 00 CE 00 FC 07 01 00 40 00 14 10 00 01 00 }
+0x830E: 			OneOfOption Option: "WALLE lite PDT" Value: 0, Default { 09 07 0A 00 10 00 00 }
+0x8315: 			OneOfOption Option: "WALLE lite PM log" Value: 1 { 09 07 0B 00 00 00 01 }
+0x831C: 		End  { 29 02 }
+0x831E: 		GrayOutIf  { 19 82 }
+0x8320: 			EqIdVal QuestionId: 0x7FC, Value: 0x0 { 12 06 FC 07 00 00 }
+0x8326: 			OneOf Prompt: "MP2 FW Selection", Help: "Select which MP2 FW to load", QuestionFlags: 0x14, QuestionId: 0x7FD, VarStoreId: 0x1, VarOffset: 0x41, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 0C 00 0D 00 FD 07 01 00 41 00 14 10 00 01 00 }
+0x8337: 				OneOfOption Option: "MP2_SFH" Value: 0, Default { 09 07 0E 00 10 00 00 }
+0x833E: 				OneOfOption Option: "MP2_WalleLite" Value: 1 { 09 07 0F 00 00 00 01 }
+0x8345: 			End  { 29 02 }
+0x8347: 		End  { 29 02 }
+0x8349: 		OneOf Prompt: "Turn off Xtal (S3/S5)", Help: "Disable the Xtal during S3/S5", QuestionFlags: 0x14, QuestionId: 0x9D, VarStoreId: 0x1, VarOffset: 0x7F, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 28 02 29 02 9D 00 01 00 7F 00 14 10 00 01 00 }
+0x835A: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x8361: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x8368: 		End  { 29 02 }
+0x836A: 		OneOf Prompt: "Sensor Fusion User Mode Driver", Help: "Enable/Disable Sensor Fusion User Mode Driver", QuestionFlags: 0x14, QuestionId: 0x808, VarStoreId: 0x1, VarOffset: 0x33, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 A5 00 A6 00 08 08 01 00 33 00 14 10 00 01 00 }
+0x837B: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x8382: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x8389: 		End  { 29 02 }
+0x838B: 		GrayOutIf  { 19 82 }
+0x838D: 			EqIdVal QuestionId: 0x808, Value: 0x0 { 12 06 08 08 00 00 }
+0x8393: 			OneOf Prompt: "Reserved Memory For MP2", Help: "Reserved Memory For MP2", QuestionFlags: 0x10, QuestionId: 0x9E, VarStoreId: 0x1, VarOffset: 0x86, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0 { 05 91 4D 02 4E 02 9E 00 01 00 86 00 10 10 00 FF 00 }
+0x83A4: 				OneOfOption Option: "Disabled" Value: 255 { 09 07 08 00 00 00 FF }
+0x83AB: 				OneOfOption Option: "128 KB" Value: 0, Default { 09 07 4F 02 10 00 00 }
+0x83B2: 				OneOfOption Option: "256 KB" Value: 1 { 09 07 50 02 00 00 01 }
+0x83B9: 				OneOfOption Option: "512 KB" Value: 2 { 09 07 51 02 00 00 02 }
+0x83C0: 				OneOfOption Option: "1 MB" Value: 3 { 09 07 52 02 00 00 03 }
+0x83C7: 				OneOfOption Option: "2 MB" Value: 4 { 09 07 53 02 00 00 04 }
+0x83CE: 				OneOfOption Option: "4 MB" Value: 5 { 09 07 54 02 00 00 05 }
+0x83D5: 				OneOfOption Option: "8 MB" Value: 6 { 09 07 55 02 00 00 06 }
+0x83DC: 				OneOfOption Option: "16 MB" Value: 7 { 09 07 56 02 00 00 07 }
+0x83E3: 				OneOfOption Option: "32 MB" Value: 8 { 09 07 57 02 00 00 08 }
+0x83EA: 				OneOfOption Option: "64 MB" Value: 9 { 09 07 58 02 00 00 09 }
+0x83F1: 			End  { 29 02 }
+0x83F3: 		End  { 29 02 }
+0x83F5: 		OneOf Prompt: "MP2 Privilege Mode", Help: "MP2 Privilege Mode Setting", QuestionFlags: 0x10, QuestionId: 0x9F, VarStoreId: 0x1, VarOffset: 0x35, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 59 02 5A 02 9F 00 01 00 35 00 10 10 00 01 00 }
+0x8406: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x840D: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x8414: 		End  { 29 02 }
+0x8416: 		OneOf Prompt: "Accelerator Sensor", Help: "Accelerator Sensor", QuestionFlags: 0x10, QuestionId: 0xA0, VarStoreId: 0x1, VarOffset: 0x36, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 5B 02 5C 02 A0 00 01 00 36 00 10 10 00 01 00 }
+0x8427: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x842E: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x8435: 		End  { 29 02 }
+0x8437: 		OneOf Prompt: "Magnet Sensor", Help: "Magnet Sensor", QuestionFlags: 0x10, QuestionId: 0xA1, VarStoreId: 0x1, VarOffset: 0x37, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 5D 02 5E 02 A1 00 01 00 37 00 10 10 00 01 00 }
+0x8448: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x844F: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x8456: 		End  { 29 02 }
+0x8458: 		OneOf Prompt: "SRA Sensor", Help: "SRA Sensor", QuestionFlags: 0x10, QuestionId: 0xA2, VarStoreId: 0x1, VarOffset: 0x38, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 5F 02 60 02 A2 00 01 00 38 00 10 10 00 01 00 }
+0x8469: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x8470: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x8477: 		End  { 29 02 }
+0x8479: 		OneOf Prompt: "Light Sensor", Help: "Light Sensor", QuestionFlags: 0x10, QuestionId: 0xA3, VarStoreId: 0x1, VarOffset: 0x39, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 61 02 62 02 A3 00 01 00 39 00 10 10 00 01 00 }
+0x848A: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x8491: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x8498: 		End  { 29 02 }
+0x849A: 		OneOf Prompt: "Proximity Sensor", Help: "Proximity Sensor", QuestionFlags: 0x10, QuestionId: 0xA4, VarStoreId: 0x1, VarOffset: 0x3A, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 63 02 64 02 A4 00 01 00 3A 00 10 10 00 01 00 }
+0x84AB: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x84B2: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x84B9: 		End  { 29 02 }
+0x84BB: 		OneOf Prompt: "Wake On Human Presence detection WA", Help: "Switch to control if the wake on Human Presence Detection WA is enabled", QuestionFlags: 0x10, QuestionId: 0xA5, VarStoreId: 0x1, VarOffset: 0xB7, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 69 02 6A 02 A5 00 01 00 B7 00 10 10 00 01 00 }
+0x84CC: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x84D3: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x84DA: 		End  { 29 02 }
+0x84DC: 		OneOf Prompt: "Gyroscope Sensor", Help: "Gyroscope Sensor", QuestionFlags: 0x10, QuestionId: 0xA6, VarStoreId: 0x1, VarOffset: 0x3B, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 65 02 66 02 A6 00 01 00 3B 00 10 10 00 01 00 }
+0x84ED: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x84F4: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x84FB: 		End  { 29 02 }
+0x84FD: 		OneOf Prompt: "HPD-Lite Sensor", Help: "HPD-Lite Sensor", QuestionFlags: 0x10, QuestionId: 0xA7, VarStoreId: 0x1, VarOffset: 0x3C, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 67 02 68 02 A7 00 01 00 3C 00 10 10 00 01 00 }
+0x850E: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x8515: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x851C: 		End  { 29 02 }
+0x851E: 	End  { 29 02 }
+0x8520: 	Form FormId: 0x15, Title: "EC/PD Configurations" { 01 86 15 00 7B 02 }
+0x8526: 		Subtitle Prompt: "EC/PD Configurations", Help: "", Flags: 0x0 { 02 87 7B 02 00 00 00 }
+0x852D: 		End  { 29 02 }
+0x852F: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x8536: 		End  { 29 02 }
+0x8538: 		OneOf Prompt: "Charger mode BYPASS", Help: "Enable/Disable charger BYPASS mode.", QuestionFlags: 0x14, QuestionId: 0xA8, VarStoreId: 0x1, VarOffset: 0x13, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 9D 00 9E 00 A8 00 01 00 13 00 14 10 00 01 00 }
+0x8549: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x8550: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x8557: 		End  { 29 02 }
+0x8559: 		OneOf Prompt: "KBC Support", Help: "Enable/Disable KBC Support under OS", QuestionFlags: 0x14, QuestionId: 0xA9, VarStoreId: 0x1, VarOffset: 0x1D, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 BF 00 C0 00 A9 00 01 00 1D 00 14 10 00 01 00 }
+0x856A: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x8571: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x8578: 		End  { 29 02 }
+0x857A: 		OneOf Prompt: "AcDcSwitch", Help: "Enable/disable AcDcSwitch.", QuestionFlags: 0x14, QuestionId: 0xAA, VarStoreId: 0x1, VarOffset: 0x1E, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 F9 00 FA 00 AA 00 01 00 1E 00 14 10 00 01 00 }
+0x858B: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x8592: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x8599: 		End  { 29 02 }
+0x859B: 		SuppressIf  { 0A 82 }
+0x859D: 			EqIdVal QuestionId: 0xAA, Value: 0x0 { 12 06 AA 00 00 00 }
+0x85A3: 			Numeric Prompt: "  AmdDcTimer", Help: "AmdDcTimer Setting.", QuestionFlags: 0x10, QuestionId: 0xAB, VarStoreId: 0x1, VarOffset: 0x1F, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0 { 07 91 FB 00 FC 00 AB 00 01 00 1F 00 10 10 00 FF 00 }
+0x85B4: 				Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x85BA: 			End  { 29 02 }
+0x85BC: 			Numeric Prompt: "  AmdAcTimer", Help: "AmdAcTimer Setting.", QuestionFlags: 0x10, QuestionId: 0xAC, VarStoreId: 0x1, VarOffset: 0x20, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0 { 07 91 FD 00 FE 00 AC 00 01 00 20 00 10 10 00 FF 00 }
+0x85CD: 				Default DefaultId: 0x0 Value: 0 { 5B 06 00 00 00 00 }
+0x85D3: 			End  { 29 02 }
+0x85D5: 			Numeric Prompt: "Fake DC Level", Help: "This filed used for specify the fake battery percentage, it will take effect if AC/DC switch enabled w/o real battery", QuestionFlags: 0x10, QuestionId: 0xAD, VarStoreId: 0x1, VarOffset: 0xAA, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x64, Step: 0x0 { 07 91 FF 00 00 01 AD 00 01 00 AA 00 10 10 00 64 00 }
+0x85E6: 				Default DefaultId: 0x0 Value: 94 { 5B 06 00 00 00 5E }
+0x85EC: 			End  { 29 02 }
+0x85EE: 		End  { 29 02 }
+0x85F0: 		OneOf Prompt: "VDD adjust for BoardDesign", Help: "VDD adjust Enable/Disable.", QuestionFlags: 0x14, QuestionId: 0xAE, VarStoreId: 0x1, VarOffset: 0x69, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 01 01 02 01 AE 00 01 00 69 00 14 10 00 01 00 }
+0x8601: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x8608: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x860F: 		End  { 29 02 }
+0x8611: 		GrayOutIf  { 19 82 }
+0x8613: 			EqIdVal QuestionId: 0xAE, Value: 0x0 { 12 06 AE 00 00 00 }
+0x8619: 			OneOf Prompt: "  VDD MISC S5 voltage", Help: "VDD MISC S5 Setting.", QuestionFlags: 0x14, QuestionId: 0xAF, VarStoreId: 0x1, VarOffset: 0x25, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x14, Step: 0x0 { 05 91 06 01 07 01 AF 00 01 00 25 00 14 10 00 14 00 }
+0x862A: 				OneOfOption Option: "voltage (0.75V)" Value: 0, Default { 09 07 08 01 10 00 00 }
+0x8631: 				OneOfOption Option: "voltage (+10mv)" Value: 1 { 09 07 15 01 00 00 01 }
+0x8638: 				OneOfOption Option: "voltage (+20mv)" Value: 2 { 09 07 16 01 00 00 02 }
+0x863F: 				OneOfOption Option: "voltage (+30mv)" Value: 3 { 09 07 17 01 00 00 03 }
+0x8646: 				OneOfOption Option: "voltage (+40mv)" Value: 4 { 09 07 18 01 00 00 04 }
+0x864D: 				OneOfOption Option: "voltage (+50mv)" Value: 5 { 09 07 19 01 00 00 05 }
+0x8654: 				OneOfOption Option: "voltage (+60mv)" Value: 6 { 09 07 1A 01 00 00 06 }
+0x865B: 				OneOfOption Option: "voltage (+70mv)" Value: 7 { 09 07 1B 01 00 00 07 }
+0x8662: 				OneOfOption Option: "voltage (+80mv)" Value: 8 { 09 07 1C 01 00 00 08 }
+0x8669: 				OneOfOption Option: "voltage (+90mv)" Value: 9 { 09 07 1D 01 00 00 09 }
+0x8670: 				OneOfOption Option: "voltage (+100mv)" Value: 10 { 09 07 1E 01 00 00 0A }
+0x8677: 				OneOfOption Option: "voltage (-10mv)" Value: 11 { 09 07 24 01 00 00 0B }
+0x867E: 				OneOfOption Option: "voltage (-20mv)" Value: 12 { 09 07 25 01 00 00 0C }
+0x8685: 				OneOfOption Option: "voltage (-30mv)" Value: 13 { 09 07 26 01 00 00 0D }
+0x868C: 				OneOfOption Option: "voltage (-40mv)" Value: 14 { 09 07 27 01 00 00 0E }
+0x8693: 				OneOfOption Option: "voltage (-50mv)" Value: 15 { 09 07 28 01 00 00 0F }
+0x869A: 				OneOfOption Option: "voltage (-60mv)" Value: 16 { 09 07 29 01 00 00 10 }
+0x86A1: 				OneOfOption Option: "voltage (-70mv)" Value: 17 { 09 07 2A 01 00 00 11 }
+0x86A8: 				OneOfOption Option: "voltage (-80mv)" Value: 18 { 09 07 2B 01 00 00 12 }
+0x86AF: 				OneOfOption Option: "voltage (-90mv)" Value: 19 { 09 07 2C 01 00 00 13 }
+0x86B6: 				OneOfOption Option: "voltage (-100mv)" Value: 20 { 09 07 2D 01 00 00 14 }
+0x86BD: 			End  { 29 02 }
+0x86BF: 			OneOf Prompt: "  VDD_MISC voltage", Help: "VDD_MISC  Setting.", QuestionFlags: 0x14, QuestionId: 0xB0, VarStoreId: 0x1, VarOffset: 0x23, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1E, Step: 0x0 { 05 91 03 01 04 01 B0 00 01 00 23 00 14 10 00 1E 00 }
+0x86D0: 				OneOfOption Option: "voltage (0.75V)" Value: 0, Default { 09 07 05 01 10 00 00 }
+0x86D7: 				OneOfOption Option: "voltage (+10mv)" Value: 1 { 09 07 15 01 00 00 01 }
+0x86DE: 				OneOfOption Option: "voltage (+20mv)" Value: 2 { 09 07 16 01 00 00 02 }
+0x86E5: 				OneOfOption Option: "voltage (+30mv)" Value: 3 { 09 07 17 01 00 00 03 }
+0x86EC: 				OneOfOption Option: "voltage (+40mv)" Value: 4 { 09 07 18 01 00 00 04 }
+0x86F3: 				OneOfOption Option: "voltage (+50mv)" Value: 5 { 09 07 19 01 00 00 05 }
+0x86FA: 				OneOfOption Option: "voltage (+60mv)" Value: 6 { 09 07 1A 01 00 00 06 }
+0x8701: 				OneOfOption Option: "voltage (+70mv)" Value: 7 { 09 07 1B 01 00 00 07 }
+0x8708: 				OneOfOption Option: "voltage (+80mv)" Value: 8 { 09 07 1C 01 00 00 08 }
+0x870F: 				OneOfOption Option: "voltage (+90mv)" Value: 9 { 09 07 1D 01 00 00 09 }
+0x8716: 				OneOfOption Option: "voltage (+100mv)" Value: 10 { 09 07 1E 01 00 00 0A }
+0x871D: 				OneOfOption Option: "voltage (+110mv)" Value: 11 { 09 07 1F 01 00 00 0B }
+0x8724: 				OneOfOption Option: "voltage (+120mv)" Value: 12 { 09 07 20 01 00 00 0C }
+0x872B: 				OneOfOption Option: "voltage (+130mv)" Value: 13 { 09 07 21 01 00 00 0D }
+0x8732: 				OneOfOption Option: "voltage (+140mv)" Value: 14 { 09 07 22 01 00 00 0E }
+0x8739: 				OneOfOption Option: "voltage (+150mv)" Value: 15 { 09 07 23 01 00 00 0F }
+0x8740: 				OneOfOption Option: "voltage (-10mv)" Value: 16 { 09 07 24 01 00 00 10 }
+0x8747: 				OneOfOption Option: "voltage (-20mv)" Value: 17 { 09 07 25 01 00 00 11 }
+0x874E: 				OneOfOption Option: "voltage (-30mv)" Value: 18 { 09 07 26 01 00 00 12 }
+0x8755: 				OneOfOption Option: "voltage (-40mv)" Value: 19 { 09 07 27 01 00 00 13 }
+0x875C: 				OneOfOption Option: "voltage (-50mv)" Value: 20 { 09 07 28 01 00 00 14 }
+0x8763: 				OneOfOption Option: "voltage (-60mv)" Value: 21 { 09 07 29 01 00 00 15 }
+0x876A: 				OneOfOption Option: "voltage (-70mv)" Value: 22 { 09 07 2A 01 00 00 16 }
+0x8771: 				OneOfOption Option: "voltage (-80mv)" Value: 23 { 09 07 2B 01 00 00 17 }
+0x8778: 				OneOfOption Option: "voltage (-90mv)" Value: 24 { 09 07 2C 01 00 00 18 }
+0x877F: 				OneOfOption Option: "voltage (-100mv)" Value: 25 { 09 07 2D 01 00 00 19 }
+0x8786: 				OneOfOption Option: "voltage (-110mv)" Value: 26 { 09 07 2E 01 00 00 1A }
+0x878D: 				OneOfOption Option: "voltage (-120mv)" Value: 27 { 09 07 2F 01 00 00 1B }
+0x8794: 				OneOfOption Option: "voltage (-130mv)" Value: 28 { 09 07 30 01 00 00 1C }
+0x879B: 				OneOfOption Option: "voltage (-140mv)" Value: 29 { 09 07 31 01 00 00 1D }
+0x87A2: 				OneOfOption Option: "voltage (-150mv)" Value: 30 { 09 07 32 01 00 00 1E }
+0x87A9: 			End  { 29 02 }
+0x87AB: 			OneOf Prompt: "  VDD11 voltage", Help: "VDD11 Setting.", QuestionFlags: 0x14, QuestionId: 0xB1, VarStoreId: 0x1, VarOffset: 0x24, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x14, Step: 0x0 { 05 91 09 01 0A 01 B1 00 01 00 24 00 14 10 00 14 00 }
+0x87BC: 				OneOfOption Option: "voltage (1.1V)" Value: 0, Default { 09 07 0B 01 10 00 00 }
+0x87C3: 				OneOfOption Option: "voltage (+10mv)" Value: 1 { 09 07 15 01 00 00 01 }
+0x87CA: 				OneOfOption Option: "voltage (+20mv)" Value: 2 { 09 07 16 01 00 00 02 }
+0x87D1: 				OneOfOption Option: "voltage (+30mv)" Value: 3 { 09 07 17 01 00 00 03 }
+0x87D8: 				OneOfOption Option: "voltage (+40mv)" Value: 4 { 09 07 18 01 00 00 04 }
+0x87DF: 				OneOfOption Option: "voltage (+50mv)" Value: 5 { 09 07 19 01 00 00 05 }
+0x87E6: 				OneOfOption Option: "voltage (+60mv)" Value: 6 { 09 07 1A 01 00 00 06 }
+0x87ED: 				OneOfOption Option: "voltage (+70mv)" Value: 7 { 09 07 1B 01 00 00 07 }
+0x87F4: 				OneOfOption Option: "voltage (+80mv)" Value: 8 { 09 07 1C 01 00 00 08 }
+0x87FB: 				OneOfOption Option: "voltage (+90mv)" Value: 9 { 09 07 1D 01 00 00 09 }
+0x8802: 				OneOfOption Option: "voltage (+100mv)" Value: 10 { 09 07 1E 01 00 00 0A }
+0x8809: 				OneOfOption Option: "voltage (-10mv)" Value: 11 { 09 07 24 01 00 00 0B }
+0x8810: 				OneOfOption Option: "voltage (-20mv)" Value: 12 { 09 07 25 01 00 00 0C }
+0x8817: 				OneOfOption Option: "voltage (-30mv)" Value: 13 { 09 07 26 01 00 00 0D }
+0x881E: 				OneOfOption Option: "voltage (-40mv)" Value: 14 { 09 07 27 01 00 00 0E }
+0x8825: 				OneOfOption Option: "voltage (-50mv)" Value: 15 { 09 07 28 01 00 00 0F }
+0x882C: 				OneOfOption Option: "voltage (-60mv)" Value: 16 { 09 07 29 01 00 00 10 }
+0x8833: 				OneOfOption Option: "voltage (-70mv)" Value: 17 { 09 07 2A 01 00 00 11 }
+0x883A: 				OneOfOption Option: "voltage (-80mv)" Value: 18 { 09 07 2B 01 00 00 12 }
+0x8841: 				OneOfOption Option: "voltage (-90mv)" Value: 19 { 09 07 2C 01 00 00 13 }
+0x8848: 				OneOfOption Option: "voltage (-100mv)" Value: 20 { 09 07 2D 01 00 00 14 }
+0x884F: 			End  { 29 02 }
+0x8851: 			OneOf Prompt: "  1V8 ALW voltage", Help: "1V8 ALW Setting.", QuestionFlags: 0x14, QuestionId: 0xB2, VarStoreId: 0x1, VarOffset: 0xE7, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1E, Step: 0x0 { 05 91 0C 01 0D 01 B2 00 01 00 E7 00 14 10 00 1E 00 }
+0x8862: 				OneOfOption Option: "voltage(1.8V)" Value: 0, Default { 09 07 0E 01 10 00 00 }
+0x8869: 				OneOfOption Option: "voltage (+10mv)" Value: 1 { 09 07 15 01 00 00 01 }
+0x8870: 				OneOfOption Option: "voltage (+20mv)" Value: 2 { 09 07 16 01 00 00 02 }
+0x8877: 				OneOfOption Option: "voltage (+30mv)" Value: 3 { 09 07 17 01 00 00 03 }
+0x887E: 				OneOfOption Option: "voltage (+40mv)" Value: 4 { 09 07 18 01 00 00 04 }
+0x8885: 				OneOfOption Option: "voltage (+50mv)" Value: 5 { 09 07 19 01 00 00 05 }
+0x888C: 				OneOfOption Option: "voltage (+60mv)" Value: 6 { 09 07 1A 01 00 00 06 }
+0x8893: 				OneOfOption Option: "voltage (+70mv)" Value: 7 { 09 07 1B 01 00 00 07 }
+0x889A: 				OneOfOption Option: "voltage (+80mv)" Value: 8 { 09 07 1C 01 00 00 08 }
+0x88A1: 				OneOfOption Option: "voltage (+90mv)" Value: 9 { 09 07 1D 01 00 00 09 }
+0x88A8: 				OneOfOption Option: "voltage (+100mv)" Value: 10 { 09 07 1E 01 00 00 0A }
+0x88AF: 				OneOfOption Option: "voltage (+110mv)" Value: 11 { 09 07 1F 01 00 00 0B }
+0x88B6: 				OneOfOption Option: "voltage (+120mv)" Value: 12 { 09 07 20 01 00 00 0C }
+0x88BD: 				OneOfOption Option: "voltage (+130mv)" Value: 13 { 09 07 21 01 00 00 0D }
+0x88C4: 				OneOfOption Option: "voltage (+140mv)" Value: 14 { 09 07 22 01 00 00 0E }
+0x88CB: 				OneOfOption Option: "voltage (+150mv)" Value: 15 { 09 07 23 01 00 00 0F }
+0x88D2: 				OneOfOption Option: "voltage (-10mv)" Value: 16 { 09 07 24 01 00 00 10 }
+0x88D9: 				OneOfOption Option: "voltage (-20mv)" Value: 17 { 09 07 25 01 00 00 11 }
+0x88E0: 				OneOfOption Option: "voltage (-30mv)" Value: 18 { 09 07 26 01 00 00 12 }
+0x88E7: 				OneOfOption Option: "voltage (-40mv)" Value: 19 { 09 07 27 01 00 00 13 }
+0x88EE: 				OneOfOption Option: "voltage (-50mv)" Value: 20 { 09 07 28 01 00 00 14 }
+0x88F5: 				OneOfOption Option: "voltage (-60mv)" Value: 21 { 09 07 29 01 00 00 15 }
+0x88FC: 				OneOfOption Option: "voltage (-70mv)" Value: 22 { 09 07 2A 01 00 00 16 }
+0x8903: 				OneOfOption Option: "voltage (-80mv)" Value: 23 { 09 07 2B 01 00 00 17 }
+0x890A: 				OneOfOption Option: "voltage (-90mv)" Value: 24 { 09 07 2C 01 00 00 18 }
+0x8911: 				OneOfOption Option: "voltage (-100mv)" Value: 25 { 09 07 2D 01 00 00 19 }
+0x8918: 				OneOfOption Option: "voltage (-110mv)" Value: 26 { 09 07 2E 01 00 00 1A }
+0x891F: 				OneOfOption Option: "voltage (-120mv)" Value: 27 { 09 07 2F 01 00 00 1B }
+0x8926: 				OneOfOption Option: "voltage (-130mv)" Value: 28 { 09 07 30 01 00 00 1C }
+0x892D: 				OneOfOption Option: "voltage (-140mv)" Value: 29 { 09 07 31 01 00 00 1D }
+0x8934: 				OneOfOption Option: "voltage (-150mv)" Value: 30 { 09 07 32 01 00 00 1E }
+0x893B: 			End  { 29 02 }
+0x893D: 			OneOf Prompt: "  VDD2L voltage", Help: "VDD2L Setting.", QuestionFlags: 0x14, QuestionId: 0xB3, VarStoreId: 0x1, VarOffset: 0xE8, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x14, Step: 0x0 { 05 91 0F 01 10 01 B3 00 01 00 E8 00 14 10 00 14 00 }
+0x894E: 				OneOfOption Option: "voltage(0.9V)" Value: 0, Default { 09 07 11 01 10 00 00 }
+0x8955: 				OneOfOption Option: "voltage (+10mv)" Value: 1 { 09 07 15 01 00 00 01 }
+0x895C: 				OneOfOption Option: "voltage (+20mv)" Value: 2 { 09 07 16 01 00 00 02 }
+0x8963: 				OneOfOption Option: "voltage (+30mv)" Value: 3 { 09 07 17 01 00 00 03 }
+0x896A: 				OneOfOption Option: "voltage (+40mv)" Value: 4 { 09 07 18 01 00 00 04 }
+0x8971: 				OneOfOption Option: "voltage (+50mv)" Value: 5 { 09 07 19 01 00 00 05 }
+0x8978: 				OneOfOption Option: "voltage (+60mv)" Value: 6 { 09 07 1A 01 00 00 06 }
+0x897F: 				OneOfOption Option: "voltage (+70mv)" Value: 7 { 09 07 1B 01 00 00 07 }
+0x8986: 				OneOfOption Option: "voltage (+80mv)" Value: 8 { 09 07 1C 01 00 00 08 }
+0x898D: 				OneOfOption Option: "voltage (+90mv)" Value: 9 { 09 07 1D 01 00 00 09 }
+0x8994: 				OneOfOption Option: "voltage (+100mv)" Value: 10 { 09 07 1E 01 00 00 0A }
+0x899B: 				OneOfOption Option: "voltage (-10mv)" Value: 11 { 09 07 24 01 00 00 0B }
+0x89A2: 				OneOfOption Option: "voltage (-20mv)" Value: 12 { 09 07 25 01 00 00 0C }
+0x89A9: 				OneOfOption Option: "voltage (-30mv)" Value: 13 { 09 07 26 01 00 00 0D }
+0x89B0: 				OneOfOption Option: "voltage (-40mv)" Value: 14 { 09 07 27 01 00 00 0E }
+0x89B7: 				OneOfOption Option: "voltage (-50mv)" Value: 15 { 09 07 28 01 00 00 0F }
+0x89BE: 				OneOfOption Option: "voltage (-60mv)" Value: 16 { 09 07 29 01 00 00 10 }
+0x89C5: 				OneOfOption Option: "voltage (-70mv)" Value: 17 { 09 07 2A 01 00 00 11 }
+0x89CC: 				OneOfOption Option: "voltage (-80mv)" Value: 18 { 09 07 2B 01 00 00 12 }
+0x89D3: 				OneOfOption Option: "voltage (-90mv)" Value: 19 { 09 07 2C 01 00 00 13 }
+0x89DA: 				OneOfOption Option: "voltage (-100mv)" Value: 20 { 09 07 2D 01 00 00 14 }
+0x89E1: 			End  { 29 02 }
+0x89E3: 			OneOf Prompt: "  VDDQ voltage", Help: "VDDQ Setting.", QuestionFlags: 0x14, QuestionId: 0xB4, VarStoreId: 0x1, VarOffset: 0xE9, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x14, Step: 0x0 { 05 91 12 01 13 01 B4 00 01 00 E9 00 14 10 00 14 00 }
+0x89F4: 				OneOfOption Option: "voltage(0.5V)" Value: 0, Default { 09 07 14 01 10 00 00 }
+0x89FB: 				OneOfOption Option: "voltage (+10mv)" Value: 1 { 09 07 15 01 00 00 01 }
+0x8A02: 				OneOfOption Option: "voltage (+20mv)" Value: 2 { 09 07 16 01 00 00 02 }
+0x8A09: 				OneOfOption Option: "voltage (+30mv)" Value: 3 { 09 07 17 01 00 00 03 }
+0x8A10: 				OneOfOption Option: "voltage (+40mv)" Value: 4 { 09 07 18 01 00 00 04 }
+0x8A17: 				OneOfOption Option: "voltage (+50mv)" Value: 5 { 09 07 19 01 00 00 05 }
+0x8A1E: 				OneOfOption Option: "voltage (+60mv)" Value: 6 { 09 07 1A 01 00 00 06 }
+0x8A25: 				OneOfOption Option: "voltage (+70mv)" Value: 7 { 09 07 1B 01 00 00 07 }
+0x8A2C: 				OneOfOption Option: "voltage (+80mv)" Value: 8 { 09 07 1C 01 00 00 08 }
+0x8A33: 				OneOfOption Option: "voltage (+90mv)" Value: 9 { 09 07 1D 01 00 00 09 }
+0x8A3A: 				OneOfOption Option: "voltage (+100mv)" Value: 10 { 09 07 1E 01 00 00 0A }
+0x8A41: 				OneOfOption Option: "voltage (-10mv)" Value: 11 { 09 07 24 01 00 00 0B }
+0x8A48: 				OneOfOption Option: "voltage (-20mv)" Value: 12 { 09 07 25 01 00 00 0C }
+0x8A4F: 				OneOfOption Option: "voltage (-30mv)" Value: 13 { 09 07 26 01 00 00 0D }
+0x8A56: 				OneOfOption Option: "voltage (-40mv)" Value: 14 { 09 07 27 01 00 00 0E }
+0x8A5D: 				OneOfOption Option: "voltage (-50mv)" Value: 15 { 09 07 28 01 00 00 0F }
+0x8A64: 				OneOfOption Option: "voltage (-60mv)" Value: 16 { 09 07 29 01 00 00 10 }
+0x8A6B: 				OneOfOption Option: "voltage (-70mv)" Value: 17 { 09 07 2A 01 00 00 11 }
+0x8A72: 				OneOfOption Option: "voltage (-80mv)" Value: 18 { 09 07 2B 01 00 00 12 }
+0x8A79: 				OneOfOption Option: "voltage (-90mv)" Value: 19 { 09 07 2C 01 00 00 13 }
+0x8A80: 				OneOfOption Option: "voltage (-100mv)" Value: 20 { 09 07 2D 01 00 00 14 }
+0x8A87: 			End  { 29 02 }
+0x8A89: 		End  { 29 02 }
+0x8A8B: 		OneOf Prompt: "POST LED on enable", Help: "POST LED turn on/off control", QuestionFlags: 0x14, QuestionId: 0xB5, VarStoreId: 0x1, VarOffset: 0xD1, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 BF 01 C0 01 B5 00 01 00 D1 00 14 10 00 01 00 }
+0x8A9C: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x8AA3: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x8AAA: 		End  { 29 02 }
+0x8AAC: 		OneOf Prompt: "Smart Mux Support", Help: "Smart Mux dGPU/HyGraphic/1.5/2.0 support", QuestionFlags: 0x14, QuestionId: 0xB6, VarStoreId: 0x1, VarOffset: 0xB6, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x4, Step: 0x0 { 05 91 C1 01 C2 01 B6 00 01 00 B6 00 14 10 00 04 00 }
+0x8ABD: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x8AC4: 			OneOfOption Option: "Hybrid Graphics Mode" Value: 1 { 09 07 C4 01 00 00 01 }
+0x8ACB: 			OneOfOption Option: "Discrete Mode" Value: 2 { 09 07 C3 01 00 00 02 }
+0x8AD2: 			OneOfOption Option: "Smart Mux 1.5" Value: 3 { 09 07 C5 01 00 00 03 }
+0x8AD9: 			OneOfOption Option: "Smart Mux 2.0" Value: 4 { 09 07 C6 01 00 00 04 }
+0x8AE0: 		End  { 29 02 }
+0x8AE2: 		OneOf Prompt: "EC UDC Log Support", Help: "Enable/Disable EC UDC Log", QuestionFlags: 0x14, QuestionId: 0xB7, VarStoreId: 0x1, VarOffset: 0xD2, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 C7 01 C8 01 B7 00 01 00 D2 00 14 10 00 01 00 }
+0x8AF3: 			OneOfOption Option: "Disabled" Value: 0 { 09 07 08 00 00 00 00 }
+0x8AFA: 			OneOfOption Option: "Enabled " Value: 1, Default { 09 07 07 00 10 00 01 }
+0x8B01: 		End  { 29 02 }
+0x8B03: 	End  { 29 02 }
+0x8B05: 	Form FormId: 0x16, Title: "Debug Configurations" { 01 86 16 00 7D 02 }
+0x8B0B: 		Subtitle Prompt: "Debug Configurations", Help: "", Flags: 0x0 { 02 87 7D 02 00 00 00 }
+0x8B12: 		End  { 29 02 }
+0x8B14: 		Subtitle Prompt: " ", Help: "", Flags: 0x0 { 02 87 05 00 00 00 00 }
+0x8B1B: 		End  { 29 02 }
+0x8B1D: 		OneOf Prompt: "Serial Debug Message Under OS", Help: "Enable Serial Debug Message Under OS", QuestionFlags: 0x14, QuestionId: 0xB8, VarStoreId: 0x1, VarOffset: 0xA, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 41 01 42 01 B8 00 01 00 0A 00 14 10 00 01 00 }
+0x8B2E: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x8B35: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x8B3C: 		End  { 29 02 }
+0x8B3E: 		OneOf Prompt: "Debug Print In ASL", Help: "Enable Debug Print In ASL", QuestionFlags: 0x14, QuestionId: 0xB9, VarStoreId: 0x1, VarOffset: 0xB, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 44 01 45 01 B9 00 01 00 0B 00 14 10 00 01 00 }
+0x8B4F: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x8B56: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x8B5D: 		End  { 29 02 }
+0x8B5F: 		OneOf Prompt: "ISP Camera Module List", Help: "Select ISP Camera module. For testing purposes only.", QuestionFlags: 0x14, QuestionId: 0xBA, VarStoreId: 0x1, VarOffset: 0xD3, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xB, Step: 0x0 { 05 91 B0 01 B1 01 BA 00 01 00 D3 00 14 10 00 0B 00 }
+0x8B70: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x8B77: 			OneOfOption Option: "Module 1" Value: 1 { 09 07 B2 01 00 00 01 }
+0x8B7E: 			OneOfOption Option: "Module 2" Value: 2 { 09 07 B3 01 00 00 02 }
+0x8B85: 			OneOfOption Option: "Module 3" Value: 3 { 09 07 B4 01 00 00 03 }
+0x8B8C: 			OneOfOption Option: "Module 4" Value: 4 { 09 07 B5 01 00 00 04 }
+0x8B93: 			OneOfOption Option: "Module 5" Value: 5 { 09 07 B6 01 00 00 05 }
+0x8B9A: 			OneOfOption Option: "Module 6" Value: 6 { 09 07 B7 01 00 00 06 }
+0x8BA1: 			OneOfOption Option: "Module 7" Value: 7 { 09 07 B8 01 00 00 07 }
+0x8BA8: 			OneOfOption Option: "Module 8" Value: 8 { 09 07 B9 01 00 00 08 }
+0x8BAF: 			OneOfOption Option: "Module 9" Value: 9 { 09 07 BA 01 00 00 09 }
+0x8BB6: 			OneOfOption Option: "Module 10" Value: 10 { 09 07 BB 01 00 00 0A }
+0x8BBD: 			OneOfOption Option: "Module 11" Value: 11 { 09 07 BC 01 00 00 0B }
+0x8BC4: 		End  { 29 02 }
+0x8BC6: 		OneOf Prompt: "Debug Data Preserve", Help: "Debug Data Preserve Enable/Disable", QuestionFlags: 0x14, QuestionId: 0xBB, VarStoreId: 0x1, VarOffset: 0xF1, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 BD 01 BE 01 BB 00 01 00 F1 00 14 10 00 01 00 }
+0x8BD7: 			OneOfOption Option: "Disabled" Value: 0, Default { 09 07 08 00 10 00 00 }
+0x8BDE: 			OneOfOption Option: "Enabled " Value: 1 { 09 07 07 00 00 00 01 }
+0x8BE5: 		End  { 29 02 }
+0x8BE7: 		DisableIf  { 1E 82 }
+0x8BE9: 			True  { 46 02 }
+0x8BEB: 			Numeric Prompt: "", Help: "", QuestionFlags: 0x0, QuestionId: 0xBC, VarStoreId: 0x1, VarOffset: 0x5F, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0 { 07 91 00 00 00 00 BC 00 01 00 5F 00 00 10 00 FF 00 }
+0x8BFC: 			End  { 29 02 }
+0x8BFE: 		End  { 29 02 }
+0x8C00: 	End  { 29 02 }
+0x8C02: End  { 29 02 }
