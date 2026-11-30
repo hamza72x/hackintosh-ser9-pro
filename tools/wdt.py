@@ -18,9 +18,9 @@ watchdog at 0xFEB00000 (EFCH_PM_WDT_ADDR) or 0xFED80B00: CONTROL (+0: bit0
 start, bit1 fired, bit2 action: 0 = reset, 1 = power off (the driver's 'action'
 parameter: "0 to reset, 1 to poweroff"), bit3 disabled, bit7 trigger), COUNT (+4).
 """
+import ctypes
 import mmap
 import os
-import struct
 import sys
 
 PM_BASE = 0xFED80300
@@ -36,10 +36,14 @@ class Mem:
         self.fd = os.open("/dev/mem", os.O_RDWR | os.O_SYNC)
         self.m = mmap.mmap(self.fd, 0x1000, mmap.MAP_SHARED, mmap.PROT_READ | mmap.PROT_WRITE, offset=self.page)
 
-    def r8(self, o): return self.m[self.off + o]
-    def w8(self, o, v): self.m[self.off + o] = v & 0xFF
-    def r32(self, o): return struct.unpack_from("<I", self.m, self.off + o)[0]
-    def w32(self, o, v): struct.pack_into("<I", self.m, self.off + o, v & 0xFFFFFFFF)
+    # MMIO needs single, naturally sized loads/stores: ctypes gives one 8- or 32-bit access,
+    # while mmap slicing/struct.pack_into go through memcpy (byte stores: COUNT writes were lost).
+    def _u8(self, o): return ctypes.c_uint8.from_buffer(self.m, self.off + o)
+    def _u32(self, o): return ctypes.c_uint32.from_buffer(self.m, self.off + o)
+    def r8(self, o): return self._u8(o).value
+    def w8(self, o, v): self._u8(o).value = v & 0xFF
+    def r32(self, o): return self._u32(o).value
+    def w32(self, o, v): self._u32(o).value = v & 0xFFFFFFFF
 
 
 def wdt_base(pm: Mem) -> int:

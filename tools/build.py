@@ -471,6 +471,16 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
             # (address = the region start printed as "OCABC: MMIO devirt 0x..." in the log)
             cfg["Booter"]["MmioWhitelist"].append(
                 {"Address": int(addr, 16), "Comment": f"keep {addr} mapped", "Enabled": True})
+        if variant.get("wdt_efi"):
+            # Unattended tests only: arm the AMD FCH hardware watchdog from OpenCore (efi/wdtarm),
+            # so a macOS that hangs is reset after N seconds and BootNext hands back to Fedora.
+            secs = int(variant["wdt_efi"])
+            subprocess.run([str(ROOT / "efi" / "wdtarm" / "build.sh"), str(secs)], check=True,
+                           stdout=subprocess.DEVNULL)
+            shutil.copy2(ROOT / "efi" / "wdtarm" / "WdtArm.efi", ocdir / "Drivers" / "WdtArm.efi")
+            cfg["UEFI"]["Drivers"].insert(0, {
+                "Arguments": "", "Comment": f"TEST ONLY: chipset watchdog resets after {secs} s",
+                "Enabled": True, "HideVerbose": False, "LoadEarly": False, "Path": "WdtArm.efi"})
         # Make the running variant visible in the OpenCore picker.
         cfg["Misc"]["Tools"][0]["Name"] = f"UEFI Shell [config {variant['label']}]"
     with (ocdir / "config.plist").open("wb") as f:
@@ -478,7 +488,7 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
     if variant:
         (efi.parent / "VARIANT.txt").write_text(
             f"{variant['label']}: {variant['desc']}\n"
-            + json.dumps({k: variant[k] for k in ("set", "boot_args", "boot_args_append", "mmio_whitelist")
+            + json.dumps({k: variant[k] for k in ("set", "boot_args", "boot_args_append", "mmio_whitelist", "wdt_efi")
                           if k in variant}, indent=2) + "\n")
 
     ocvalidate = oc / "Utilities" / "ocvalidate" / "ocvalidate.linux"

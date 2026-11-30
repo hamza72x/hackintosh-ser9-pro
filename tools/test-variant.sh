@@ -81,7 +81,8 @@ done
 echo "[$(now)] Fedora is back ($(( $(date +%s) - start ))s after reboot)"
 sleep 5
 
-"${ssh[@]}" 'sudo -S -p "" -v < ~/.sudopass 2>/dev/null; sudo -n dmesg | grep -m1 -i "sp5100.*initialized"; lsmod | grep -q sp5100_tco || sudo -n modprobe sp5100_tco' || true
+# Make sure the watchdog is stopped again under Fedora (sp5100_tco's probe stops it; load it if needed).
+"${ssh[@]}" 's(){ sudo -S -p "" "$@" < ~/.sudopass; }; lsmod | grep -q sp5100_tco || s modprobe sp5100_tco; s python3 -I ~/hackintosh-usb/wdt.py status 2>/dev/null' || true
 "$root/tools/collect-nvram.sh" "$label" "$host" || echo "warning: NVRAM collection failed"
 "$root/tools/collect-logs.sh" "$host"
 echo "$(now)  Fedora back after $(( $(date +%s) - start ))s, logs collected" >> "$root/logs/$label/TESTS.txt"
