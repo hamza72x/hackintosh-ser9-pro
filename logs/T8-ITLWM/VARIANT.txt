@@ -1,0 +1,8 @@
+T8-ITLWM: All CPUs + itlwm only (BT kexts off)
+{
+  "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632",
+  "wdt_efi": 900,
+  "enable_kexts": [
+    "itlwm"
+  ]
+}

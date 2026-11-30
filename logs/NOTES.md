@@ -21,6 +21,20 @@ Photos: [1](photos/2026-12-01-round5-O-1cpu-panic-1.jpg), [2](photos/2026-12-01-
 
 Most likely the same firmware-runtime fault as O (it can't record a panic), unconfirmed.
 
+## ✅ Round 8 results (2026-12-01 02:20–03:12 UTC+6): reproducible, and the Wi-Fi/BT culprit is the *pair*
+
+| Wi-Fi/BT kexts loaded | CPUs | Runs | Language Chooser (from first syslog line) |
+|---|---|---|---|
+| none | 24 | Q7, **Q8-REPEAT** | ✅ ✅ (+28 s on Q8) |
+| itlwm only | 24 | **T8-ITLWM** | ✅ (+4.4 min) |
+| Intel BT trio only | 24 | **T8-BT** | ✅ (+5.4 min) |
+| itlwm + BT trio | 24 / 8 | N6, N7, R7 | ⛔ ⛔ ⛔ no UI, `bluetoothd` never starts |
+| itlwm + BT trio | 1 | P6 | ✅ |
+
+The AX200 is one Wi-Fi + Bluetooth combo card; both drivers loading firmware at once only fails with several CPUs (one CPU serialises them). Each alone works. Final config: both off for installing; after the install, enable itlwm alone (+ HeliPort) for Wi-Fi, which is proven to boot. Getting both at once (e.g. delaying Bluetooth) is an open item.
+
+Then HX370-FINAL (the base build, no watchdog) was booted at the end and left on the Recovery screen.
+
 ## 🎉 Round 7 (2026-12-01 01:26–02:16 UTC+6): all 24 threads boot to the Recovery UI without the Wi-Fi/BT kexts
 
 | | Variant | CPUs | itlwm + Intel BT kexts | Result (from the RAM-recovered syslog) |

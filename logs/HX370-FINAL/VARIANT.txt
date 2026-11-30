@@ -1,0 +1,2 @@
+HX370-FINAL: The installer config: base build, all CPUs, Wi-Fi/BT kexts off, no watchdog
+{}

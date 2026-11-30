@@ -1,0 +1,5 @@
+Q8-REPEAT: Q7 again (reproducibility), watchdog 900 s
+{
+  "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632",
+  "wdt_efi": 900
+}

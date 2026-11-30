@@ -1,0 +1,4 @@
+2026-12-01 02:54:47 UTC+6  started test of T8-BT (watchdog 0s)
+2026-12-01 03:12:19 UTC+6  x86/amd: Previous system reset reason [0x02000800]: hardware watchdog timer expired
+2026-12-01 03:12:19 UTC+6  SUCCESS (RAM log): macOS Recovery UI ran: Nov 30 21:02:20 Mac-Pro Installer Progress[191]: [Window] Dock connection error: Connection invalid
+2026-12-01 03:12:28 UTC+6  Fedora back after 1058s, logs collected

@@ -1,0 +1,4 @@
+2026-12-01 02:37:05 UTC+6  started test of T8-ITLWM (watchdog 0s)
+2026-12-01 02:54:38 UTC+6  x86/amd: Previous system reset reason [0x02000800]: hardware watchdog timer expired
+2026-12-01 02:54:38 UTC+6  SUCCESS (RAM log): macOS Recovery UI ran: Nov 30 20:39:16 Mac-Pro Installer Progress[191]: [default] Server root port lookup error - bootstrap: unknown service
+2026-12-01 02:54:46 UTC+6  Fedora back after 1052s, logs collected

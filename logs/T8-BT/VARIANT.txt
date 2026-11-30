@@ -1,0 +1,10 @@
+T8-BT: All CPUs + Intel BT kexts only (itlwm off)
+{
+  "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632",
+  "wdt_efi": 900,
+  "enable_kexts": [
+    "BlueToolFixup",
+    "IntelBluetoothFirmware",
+    "IntelBTPatcher"
+  ]
+}
