@@ -1,0 +1,8 @@
+O-CPUR-1CPU: M + cpus=1: if M hangs, shows whether starting the other cores is the hang
+{
+  "set": {
+    "Booter.Quirks.DevirtualiseMmio": true,
+    "Booter.Quirks.SetupVirtualMap": true
+  },
+  "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632 cpus=1"
+}

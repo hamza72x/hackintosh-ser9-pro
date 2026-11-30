@@ -2,6 +2,30 @@
 
 Every boot leaves an `opencore-*.txt` on the stick partition it started from. `tools/collect-logs.sh` copies them here (one folder per partition label), writes a `*.summary.md` next to each and rebuilds [INDEX.md](INDEX.md). This file records what each round taught and what changed because of it. Newest first.
 
+## Round 5 results so far
+
+### O-CPUR-1CPU (2026-12-01 00:01 UTC+6): 🔶 big step, then a panic in firmware runtime code
+
+With the new SSDT-CPUR and `cpus=1` macOS got past every earlier stop: `IOAPIC: Version 0x21 Vectors 64:87` / `88:111`, `ACPI: Executed 29 blocks of module-level executable AML code`, `ACPI: sleep states S4 S5`, AppleVTD, `RTC: lost battery power`, VirtualSMC (`efend: authenticated restart support is unavailable`), then:
+
+```
+panic(cpu 0 caller 0xffffff8016f3d64a): Kernel trap at 0xffffff8024c40b21, type 14=page fault
+CR2: 0x00000000fed802b0   RAX: 0x00000000fed80000   (backtrace: frame at 0xffffff8024c40b21 has no kext name)
+```
+
+Reading: code dereferenced the *physical* address of the AMD FCH ACPI MMIO block (0xFED80000 + 0x2B0) right after VirtualSMC's EFI-runtime NVRAM call. The faulting RIP is outside the kernel and every kext. That is firmware runtime code whose MMIO pointer was never converted at SetVirtualAddressMap, because DevirtualiseMmio removed the runtime attribute from the 0xFD000000–0xFEDFFFFF region (which contains 0xFED80000). The same broken runtime path explains why no panic ever reached NVRAM, why the panic screen never rebooted on its own, and likely M's silent reset.
+Fix under test: MmioWhitelist 0xFD000000 (+ 0xFEE00000, 0xFEE01000) = variants **P** (1 CPU) and **N** (all CPUs).
+Photos: [1](photos/2026-12-01-round5-O-1cpu-panic-1.jpg), [2](photos/2026-12-01-round5-O-1cpu-panic-2.jpg).
+
+### M-CPUR (2026-11-30 23:58 UTC+6): ⚠️ Fedora back < 2 min, no panic in NVRAM, no photo
+
+Most likely the same firmware-runtime fault as O (it can't record a panic), unconfirmed.
+
+## Unattended overnight testing (2026-12-01)
+
+- A hung macOS can't be power-cycled over SSH, so `tools/wdt.py` arms the AMD FCH hardware watchdog through `/dev/mem` right before the test reboot (Linux's `sp5100_tco` stops the timer on reboot, so it's unloaded first; its probe stops the timer again when Fedora comes back). Action bit 2 must be **clear** (= reset; set = power off).
+- `tools/test-variant.sh` watches the LAN for the SER9's MAC: answering for >= 60 s while Fedora's SSH is closed = macOS brought up Ethernet = `logs/<LABEL>/SUCCESS`.
+
 ## Round 5: SSDT-CPUR rewritten (stick written 2026-11-30 23:58 UTC+6, testing unattended)
 
 | Partition | Change | Why |

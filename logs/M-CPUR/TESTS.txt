@@ -1,0 +1,3 @@
+2026-11-30 23:58:32 UTC+6  started test of M-CPUR
+2026-12-01 00:00:34 UTC+6  Fedora back, logs collected
+2026-12-01 00:00:49 UTC+6  note: Fedora back <2 min after reboot, no aapl,panic-info: likely reset without panic (unconfirmed: waiting for the user's description/photo)

@@ -1,0 +1,2 @@
+2026-12-01 00:00:49 UTC+6  started test of O-CPUR-1CPU
+2026-12-01 00:03:45 UTC+6  Fedora back, logs collected
