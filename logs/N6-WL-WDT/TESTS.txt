@@ -1,3 +1,5 @@
 2026-12-01 00:33:07 UTC+6  started test of N6-WL-WDT (watchdog 0s)
 2026-12-01 00:44:52 UTC+6  Fedora back after 703s, logs collected
 2026-12-01 00:45:28 UTC+6  result: no SER9 MAC on the LAN during 694 s; WdtArm reset the box ~600 s after OpenCore (watchdog works); no panic in NVRAM; efi-boot-failure-reason-ca was deleted during this boot
+2026-12-01 00:59:29 UTC+6  started test of N6-WL-WDT (watchdog 0s)
+2026-12-01 01:21:05 UTC+6  Fedora back after 1286s, logs collected

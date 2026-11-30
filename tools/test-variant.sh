@@ -9,8 +9,8 @@
 #    directly (tools/wdt.py), so a hung macOS is reset by the chipset. Then reboot.
 # 2. OpenCore on that partition auto-boots its default entry (the macOS installer) after the
 #    5 s picker timeout. No keyboard needed.
-# 3. While waiting, watch the LAN: the SER9's MAC answering ping for >= 60 s while Fedora's SSH is
-#    closed means macOS booted far enough to bring up Ethernet -> logs/<LABEL>/SUCCESS.
+# 3. The SER9 has no Ethernet cable, so success is judged from macOS's own log, recovered from
+#    RAM after the reset (tools/ramscan.py): a Recovery UI process -> logs/<LABEL>/SUCCESS.
 # 4. Hang -> watchdog (or a person) resets; panic -> reboots itself. BootNext is used up, so
 #    Fedora comes back; sp5100_tco's probe stops the watchdog. Then collect NVRAM + OpenCore logs.
 set -euo pipefail
@@ -20,8 +20,6 @@ host=${2:-local-hx370}
 wdt=${WDT:-0}
 ssh=(/usr/bin/ssh -o BatchMode=yes -o ConnectTimeout=5 "$host")
 now() { TZ=Asia/Dhaka date '+%Y-%m-%d %H:%M:%S UTC+6'; }
-mac=$(tr 'A-Z' 'a-z' < "$root/local/en0-mac.txt")
-subnet=192.168.0
 
 remote_boot=$(cat <<'EOF'
 set -e
@@ -61,23 +59,11 @@ echo "$(now)  started test of $label (watchdog ${wdt}s)" >> "$root/logs/$label/T
 echo "[$(now)] waiting for $host to go down"
 for _ in $(seq 60); do "${ssh[@]}" true 2>/dev/null || break; sleep 2; done
 start=$(date +%s)
-echo "[$(now)] down; watching the LAN for macOS and waiting for Fedora"
-seen_since=0
-until "${ssh[@]}" true 2>/dev/null; do
-  for i in $(seq 1 254); do ping -c1 -W1 "$subnet.$i" >/dev/null 2>&1 & done; wait
-  ip=$(ip neigh show | awk -v m="$mac" 'tolower($0) ~ m && /REACHABLE|DELAY|PROBE/ {print $1; exit}')
-  if [[ -n $ip ]]; then
-    (( seen_since == 0 )) && seen_since=$(date +%s) && echo "[$(now)] SER9 MAC answers at $ip with SSH closed"
-    if (( $(date +%s) - seen_since >= 60 )) && [[ ! -f $root/logs/$label/SUCCESS ]]; then
-      echo "$(now)  macOS network up at $ip ($(( $(date +%s) - start ))s after reboot); SSH closed for 60 s" \
-        | tee "$root/logs/$label/SUCCESS"
-      echo "$(now)  SUCCESS: macOS brought up Ethernet at $ip" >> "$root/logs/$label/TESTS.txt"
-    fi
-  else
-    seen_since=0
-  fi
-  sleep 10
-done
+echo "[$(now)] down; waiting for Fedora (the watchdog resets a hung macOS)"
+# The SER9 has no Ethernet cable (Fedora is on Wi-Fi), so macOS can't be seen on the LAN; success
+# is judged afterwards from the macOS log recovered from RAM. Poll SSH often: every second Fedora
+# runs before the RAM scan is a second of RAM being reused.
+until "${ssh[@]}" true 2>/dev/null; do sleep 5; done
 echo "[$(now)] Fedora is back ($(( $(date +%s) - start ))s after reboot)"
 
 # First, before RAM gets reused: look for the hung macOS boot's kernel log in physical memory.
@@ -87,6 +73,9 @@ mkdir -p "$rs"
 "${ssh[@]}" 's(){ sudo -S -p "" "$@" < ~/.sudopass; }; d=$(mktemp -d); s python3 -I ~/hackintosh-usb/ramscan.py "$d" >&2; s tar -C "$d" -cf - . ; s rm -rf "$d"' \
   2> "$rs/scan.txt" | tar --warning=no-timestamp -C "$rs" -xf - || true
 cat "$rs/scan.txt"
+reason=$("${ssh[@]}" 'journalctl -k -b --no-pager | grep -m1 "Previous system reset reason"' 2>/dev/null | sed 's/.*kernel: //')
+echo "[$(now)] ${reason:-no reset reason logged}"
+echo "$(now)  ${reason:-no reset reason logged}" >> "$root/logs/$label/TESTS.txt"
 python3 -I "$root/tools/redact.py" "$rs" >/dev/null || true
 # The recovered text holds macOS's own syslog ("Mon DD HH:MM:SS host proc[pid]: ...") and kernel
 # lines; keep them as one sorted timeline (deduplicated) next to the raw clusters.

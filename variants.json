@@ -1,11 +1,9 @@
 {
   "_comment": "Config variants for A/B testing on the real machine. tools/build.py --variants builds each into build/variants/<KEY>/EFI (base config + 'set' overrides, 'boot_args' replaces the boot-args, 'boot_args_append' adds to them, 'mmio_whitelist' keeps firmware MMIO regions runtime-mapped). tools/make-usb.sh --variants puts each on its own stick partition labelled <label>; tools/test-variant.sh <label> boots one unattended (BootNext) and collects its logs when Fedora is back. Labels are FAT volume labels: at most 11 ASCII characters. Earlier rounds: git history and logs/NOTES.md.",
-  "round": 6,
-  "_logging": "Round 6 = round 5 + WdtArm.efi (wdt_efi: AMD FCH watchdog armed by OpenCore after POST; the firmware clears it at POST, so arming from Linux can't work) so hangs reset unattended. Boot-args: -v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632; panics reboot by themselves and, with the firmware runtime regions whitelisted, should reach NVRAM (aapl,panic-info).",
+  "round": 7,
+  "_logging": "Round 7: P6 (1 CPU) reached the Recovery Language Chooser; N6 (all CPUs) reached user space (itlwm scanning at 453 s) but the 600 s watchdog cut it before the UI could be confirmed. Watchdog now 900 s. Success = Recovery UI process in the RAM-recovered syslog.",
   "variants": {
     "N": {
-      "label": "N6-WL-WDT",
-      "desc": "Target config: Booter fix + MmioWhitelist (0xFD000000 holds the FCH MMIO O faulted on) + new SSDT-CPUR, all cores",
       "set": {
         "Booter.Quirks.DevirtualiseMmio": true,
         "Booter.Quirks.SetupVirtualMap": true
@@ -15,12 +13,12 @@
         "0xFEE00000",
         "0xFEE01000"
       ],
-      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632",
-      "wdt_efi": 600
+      "wdt_efi": 900,
+      "label": "N7-ALLCPU",
+      "desc": "Target: P6's config with all 24 threads, 900 s",
+      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632"
     },
     "P": {
-      "label": "P6-1CPU-WDT",
-      "desc": "N6 + cpus=1 (if N6 fails: separates SMP bring-up from the rest)",
       "set": {
         "Booter.Quirks.DevirtualiseMmio": true,
         "Booter.Quirks.SetupVirtualMap": true
@@ -30,38 +28,46 @@
         "0xFEE00000",
         "0xFEE01000"
       ],
-      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632 cpus=1",
-      "wdt_efi": 600
+      "wdt_efi": 900,
+      "label": "P7-1CPU",
+      "desc": "Known good (P6) with a 900 s watchdog",
+      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632 cpus=1"
+    },
+    "Q": {
+      "set": {
+        "Booter.Quirks.DevirtualiseMmio": true,
+        "Booter.Quirks.SetupVirtualMap": true
+      },
+      "mmio_whitelist": [
+        "0xFD000000",
+        "0xFEE00000",
+        "0xFEE01000"
+      ],
+      "wdt_efi": 900,
+      "label": "Q7-NOWIFI",
+      "desc": "N7 without itlwm / Intel Bluetooth kexts (N6's last lines were itlwm scanning)",
+      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632",
+      "drop_kexts": [
+        "itlwm",
+        "IntelBluetoothFirmware",
+        "IntelBTPatcher",
+        "BlueToolFixup"
+      ]
     },
     "R": {
-      "label": "R6-WLECAM",
-      "desc": "N6 + PCIe ECAM (0xE0000000) also kept runtime-mapped, in case firmware runtime code touches PCI config space too",
       "set": {
         "Booter.Quirks.DevirtualiseMmio": true,
         "Booter.Quirks.SetupVirtualMap": true
       },
       "mmio_whitelist": [
-        "0xE0000000",
         "0xFD000000",
         "0xFEE00000",
         "0xFEE01000"
       ],
-      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632",
-      "wdt_efi": 600
-    },
-    "S": {
-      "label": "S6-WL-NOVM",
-      "desc": "N6 with SetupVirtualMap off (DevirtualiseMmio only + whitelist): the other untested Booter combination",
-      "set": {
-        "Booter.Quirks.DevirtualiseMmio": true
-      },
-      "mmio_whitelist": [
-        "0xFD000000",
-        "0xFEE00000",
-        "0xFEE01000"
-      ],
-      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632",
-      "wdt_efi": 600
+      "wdt_efi": 900,
+      "label": "R7-8CPU",
+      "desc": "N7 with cpus=8",
+      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632 cpus=8"
     }
   }
 }
