@@ -9,6 +9,8 @@ plus a fixed list of interesting prompts.
 import re
 import sys
 
+if len(sys.argv) < 5:
+    sys.exit(__doc__)
 ifr, vsid, cur_path, def_path = sys.argv[1:5]
 show_all = "--all" in sys.argv
 vsid = int(vsid, 16)
