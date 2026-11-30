@@ -305,7 +305,9 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
     m["BlessOverride"] = []
     m["Entries"] = []
     m["Boot"].update({
-        "HideAuxiliary": True,
+        # False: the macOS installer / recovery counts as "auxiliary"; hiding it made the
+        # first boot show only Fedora's unlabeled ESP ("NO NAME"). Flip to True after install.
+        "HideAuxiliary": False,
         "PickerMode": "Builtin",
         "PickerAttributes": 17,
         "PollAppleHotKeys": True,
