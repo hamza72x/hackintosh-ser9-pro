@@ -1,0 +1,454 @@
+#!/usr/bin/env python3
+"""Build the OpenCore EFI folder for the Beelink SER9 (Ryzen AI 9 HX 370).
+
+Steps: download the pinned inputs in deps.json (sha256-checked), compile the
+SSDTs in acpi/, copy OpenCore + drivers + kexts into build/EFI, write
+build/EFI/OC/config.plist from OpenCore's own Sample.plist, and run ocvalidate.
+
+    tools/build.py            # DEBUG OpenCore, verbose boot, logs to the EFI partition
+    tools/build.py --release  # RELEASE OpenCore, quiet boot, once everything works
+    tools/build.py --lock     # record sha256 of any dep whose hash is empty
+
+SMBIOS serials live in local/smbios.json (git-ignored). The first build
+generates them with macserial; keep that file, or macOS sees a new Mac.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import plistlib
+import shutil
+import stat
+import subprocess
+import sys
+import urllib.request
+import uuid
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = ROOT / ".cache"
+DL = CACHE / "dl"
+X = CACHE / "x"
+BUILD = ROOT / "build"
+EFI = BUILD / "EFI"
+LOCAL = ROOT / "local"
+
+# ---------------------------------------------------------------------------
+# Hardware-specific settings (see hardware/INVENTORY.md for where they come from)
+# ---------------------------------------------------------------------------
+CORE_COUNT = 12              # physical cores (4x Zen 5 + 8x Zen 5c); NOT threads
+SMBIOS_MODEL = "MacPro7,1"   # no supported iGPU -> MacPro7,1 (supported through macOS 26)
+AUDIO_PATH = "PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x6)"  # c4:00.6 AMD HDA 1022:15e3 (\_SB.PCI0.GPPA.AZAL)
+AUDIO_LAYOUT = 21            # CX20632 layouts in AppleALC: 20, 21, 23, 28 -- try in that order if no sound
+
+SSDTS = ["SSDT-EC-USBX", "SSDT-CPUR"]
+
+# (bundle name, dep key, MinKernel, MaxKernel, comment) -- order matters: Lilu first, plugins after.
+KEXTS = [
+    ("Lilu", "Lilu", "", "", "Patch engine for the other kexts"),
+    ("VirtualSMC", "VirtualSMC", "", "", "SMC emulation"),
+    ("AppleALC", "AppleALC", "", "", "Audio: Conexant CX20632 on AMD HDA 0x15E3"),
+    ("RestrictEvents", "RestrictEvents", "", "", "Hides MacPro7,1 memory/PCI warnings"),
+    ("NVMeFix", "NVMeFix", "", "", "NVMe power management"),
+    ("LucyRTL8125Ethernet", "LucyRTL8125Ethernet", "", "", "Realtek RTL8125 2.5GbE"),
+    ("itlwm", "itlwm", "", "", "Intel AX200 Wi-Fi (use with the HeliPort app)"),
+    ("BlueToolFixup", "BrcmPatchRAM", "21.0.0", "", "Bluetooth stack fix, macOS 12+"),
+    ("IntelBluetoothFirmware", "IntelBluetooth", "", "", "Intel AX200 Bluetooth firmware"),
+    ("IntelBTPatcher", "IntelBluetooth", "", "", "Intel Bluetooth fixes"),
+]
+
+OC_DRIVERS = ["OpenRuntime.efi", "ResetNvramEntry.efi"]  # plus HfsPlus.efi from OcBinaryData
+OC_TOOLS = ["OpenShell.efi"]
+
+
+def log(msg: str) -> None:
+    print(f"==> {msg}", flush=True)
+
+
+def die(msg: str) -> None:
+    print(f"error: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+# ---------------------------------------------------------------------------
+# Downloads
+# ---------------------------------------------------------------------------
+def fetch(deps: dict, lock: bool) -> dict[str, Path]:
+    DL.mkdir(parents=True, exist_ok=True)
+    paths: dict[str, Path] = {}
+    changed = False
+    for key, d in deps["files"].items():
+        dest = DL / Path(d["url"]).name
+        if not dest.exists():
+            log(f"download {key}")
+            tmp = dest.with_suffix(dest.suffix + ".part")
+            req = urllib.request.Request(d["url"], headers={"User-Agent": "hx370-efi-build"})
+            with urllib.request.urlopen(req, timeout=120) as r, tmp.open("wb") as f:
+                shutil.copyfileobj(r, f)
+            tmp.rename(dest)
+        got = sha256(dest)
+        if not d["sha256"]:
+            if not lock:
+                die(f"{key}: no sha256 in deps.json (got {got}); run with --lock to record it")
+            d["sha256"] = got
+            changed = True
+        elif got != d["sha256"]:
+            dest.unlink()
+            die(f"{key}: sha256 mismatch (expected {d['sha256']}, got {got}); file deleted")
+        paths[key] = dest
+    if changed:
+        (ROOT / "deps.json").write_text(json.dumps(deps, indent=2) + "\n")
+        log("deps.json: recorded new sha256 values")
+    return paths
+
+
+def extract(key: str, zpath: Path) -> Path:
+    out = X / key
+    stamp = out / ".sha256"
+    want = sha256(zpath)
+    if stamp.exists() and stamp.read_text() == want:
+        return out
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    with zipfile.ZipFile(zpath) as z:
+        for info in z.infolist():
+            target = (out / info.filename).resolve()
+            if not str(target).startswith(str(out.resolve()) + os.sep) and target != out.resolve():
+                die(f"{zpath.name}: unsafe path {info.filename}")
+        z.extractall(out)
+        # Keep exec bits (macserial, ocvalidate) -- zipfile drops them.
+        for info in z.infolist():
+            mode = (info.external_attr >> 16) & 0o777
+            if mode & 0o111:
+                p = out / info.filename
+                p.chmod(p.stat().st_mode | stat.S_IXUSR)
+    stamp.write_text(want)
+    return out
+
+
+def find_kext(tree: Path, name: str) -> Path:
+    hits = [p for p in tree.rglob(f"{name}.kext") if p.is_dir() and ".kext/" not in str(p.relative_to(tree))]
+    if not hits:
+        die(f"{name}.kext not found in {tree}")
+    return min(hits, key=lambda p: len(p.parts))
+
+
+# ---------------------------------------------------------------------------
+# ACPI
+# ---------------------------------------------------------------------------
+def find_iasl() -> str:
+    for cand in (os.environ.get("IASL"), shutil.which("iasl"), str(CACHE / "iasl" / "iasl")):
+        if cand and Path(cand).is_file():
+            return cand
+    die("iasl not found: install acpica-tools, set IASL=/path/to/iasl, or run tools/get-iasl.sh")
+    return ""
+
+
+def compile_ssdts(out_dir: Path) -> None:
+    iasl = find_iasl()
+    for name in SSDTS:
+        src = ROOT / "acpi" / f"{name}.dsl"
+        # -vw 3168: the legacy Processor() keyword is intentional (macOS needs it).
+        r = subprocess.run([iasl, "-vw", "3168", "-p", str(out_dir / name), str(src)],
+                           capture_output=True, text=True)
+        if r.returncode != 0 or not (out_dir / f"{name}.aml").exists():
+            die(f"iasl failed on {src.name}:\n{r.stdout}\n{r.stderr}")
+    log(f"compiled {', '.join(SSDTS)}")
+
+
+# ---------------------------------------------------------------------------
+# SMBIOS
+# ---------------------------------------------------------------------------
+def load_smbios(oc_tree: Path) -> dict:
+    path = LOCAL / "smbios.json"
+    if path.exists():
+        return json.loads(path.read_text())
+    macserial = oc_tree / "Utilities" / "macserial" / "macserial.linux"
+    r = subprocess.run([str(macserial), "-m", SMBIOS_MODEL, "-g", "-n", "1"],
+                       capture_output=True, text=True, check=True)
+    serial, mlb = [s.strip() for s in r.stdout.strip().splitlines()[-1].split("|")]
+    mac_file = LOCAL / "en0-mac.txt"  # MAC of the RTL8125, written by tools/dump-hw.sh
+    rom = mac_file.read_text().strip().replace(":", "").upper() if mac_file.exists() else os.urandom(6).hex().upper()
+    data = {
+        "SystemProductName": SMBIOS_MODEL,
+        "SystemSerialNumber": serial,
+        "MLB": mlb,
+        "SystemUUID": str(uuid.uuid4()).upper(),
+        "ROM": rom,
+    }
+    LOCAL.mkdir(exist_ok=True)
+    path.write_text(json.dumps(data, indent=2) + "\n")
+    path.chmod(0o600)
+    log(f"generated new SMBIOS in {path.relative_to(ROOT)} (keep this file; it is your Mac's identity)")
+    return data
+
+
+# ---------------------------------------------------------------------------
+# config.plist
+# ---------------------------------------------------------------------------
+def amd_patches(patches_plist: Path) -> list[dict]:
+    patches = plistlib.loads(patches_plist.read_bytes())["Kernel"]["Patch"]
+    core = bytes([CORE_COUNT])
+    n = 0
+    for p in patches:
+        if "Force cpuid_cores_per_package" in p["Comment"]:
+            r = bytearray(p["Replace"])
+            if r[1] != 0:
+                die("unexpected core-count Replace layout in AMD_Vanilla patches")
+            r[1] = core[0]
+            p["Replace"] = bytes(r)
+            n += 1
+    if n != 4:
+        die(f"expected 4 core-count patches in AMD_Vanilla, found {n}")
+    return patches
+
+
+def kext_entry(efi_kexts: Path, name: str, mink: str, maxk: str, comment: str) -> dict:
+    bundle = efi_kexts / f"{name}.kext"
+    info = plistlib.loads((bundle / "Contents" / "Info.plist").read_bytes())
+    exe = info.get("CFBundleExecutable")
+    return {
+        "Arch": "x86_64",
+        "BundlePath": f"{name}.kext",
+        "Comment": comment,
+        "Enabled": True,
+        "ExecutablePath": f"Contents/MacOS/{exe}" if exe else "",
+        "MaxKernel": maxk,
+        "MinKernel": mink,
+        "PlistPath": "Contents/Info.plist",
+    }
+
+
+def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) -> dict:
+    c = plistlib.loads(sample.read_bytes())
+
+    # --- ACPI -------------------------------------------------------------
+    c["ACPI"]["Add"] = [
+        {"Comment": f"{n}.aml", "Enabled": True, "Path": f"{n}.aml"} for n in SSDTS
+    ]
+    c["ACPI"]["Delete"] = []
+    c["ACPI"]["Patch"] = []
+    for k in c["ACPI"]["Quirks"]:
+        if isinstance(c["ACPI"]["Quirks"][k], bool):
+            c["ACPI"]["Quirks"][k] = False
+
+    # --- Booter: modern AMI firmware with a Memory Attributes Table ---------
+    c["Booter"]["MmioWhitelist"] = []
+    c["Booter"]["Patch"] = []
+    q = c["Booter"]["Quirks"]
+    for k, v in q.items():
+        if isinstance(v, bool):
+            q[k] = False
+    q.update({
+        "AvoidRuntimeDefrag": True,
+        "EnableSafeModeSlide": True,
+        "ProvideCustomSlide": True,
+        "RebuildAppleMemoryMap": True,
+        "SyncRuntimePermissions": True,
+        # Recent AMD firmware (B550/A520/AM5-era AGESA) fails with SetupVirtualMap on;
+        # flip to True only if boot dies right after "EXITBS:START".
+        "SetupVirtualMap": False,
+        "DevirtualiseMmio": False,
+        "ResizeAppleGpuBars": -1,
+        "ProvideMaxSlide": 0,
+    })
+
+    # --- DeviceProperties ---------------------------------------------------
+    c["DeviceProperties"]["Add"] = {
+        AUDIO_PATH: {"layout-id": AUDIO_LAYOUT.to_bytes(4, "little")},
+    }
+    c["DeviceProperties"]["Delete"] = {}
+
+    # --- Kernel -------------------------------------------------------------
+    k = c["Kernel"]
+    k["Add"] = [kext_entry(EFI / "OC" / "Kexts", *row[:1], *row[2:]) for row in KEXTS]
+    k["Block"] = [{
+        "Arch": "Any",
+        "Comment": "AppleMCEReporter panics on AMD with MacPro7,1",
+        "Enabled": True,
+        "Identifier": "com.apple.driver.AppleMCEReporter",
+        "MaxKernel": "",
+        "MinKernel": "20.0.0",   # Exclude needs a kernel collection (macOS 11+)
+        "Strategy": "Exclude",
+    }]
+    k["Force"] = []
+    k["Patch"] = amd_patches(patches_plist)
+    k["Emulate"]["DummyPowerManagement"] = True
+    k["Emulate"]["Cpuid1Data"] = b""
+    k["Emulate"]["Cpuid1Mask"] = b""
+    kq = k["Quirks"]
+    for key, v in kq.items():
+        if isinstance(v, bool):
+            kq[key] = False
+    kq.update({
+        "ProvideCurrentCpuInfo": True,   # required for AMD (TSC/FSB values for the kernel)
+        "PanicNoKextDump": True,
+        "PowerTimeoutKernelPanic": True,
+        "DisableLinkeditJettison": True,  # Lilu on macOS 11+
+    })
+    k["Scheme"].update({"FuzzyMatch": True, "KernelArch": "x86_64", "KernelCache": "Auto"})
+
+    # --- Misc ---------------------------------------------------------------
+    m = c["Misc"]
+    m["BlessOverride"] = []
+    m["Entries"] = []
+    m["Boot"].update({
+        "HideAuxiliary": True,
+        "PickerMode": "Builtin",
+        "PickerAttributes": 17,
+        "PollAppleHotKeys": True,
+        "ShowPicker": True,
+        "Timeout": 10,
+    })
+    m["Debug"].update({
+        "AppleDebug": not release,
+        "ApplePanic": True,
+        "DisableWatchDog": True,
+        "Target": 3 if release else 67,   # 67 = console + file log on the EFI partition
+    })
+    m["Security"].update({
+        "AllowSetDefault": True,
+        "BlacklistAppleUpdate": True,
+        "ExposeSensitiveData": 6,
+        "ScanPolicy": 0,
+        # Apple Secure Boot off while bringing up an unsupported CPU; revisit later.
+        "SecureBootModel": "Disabled",
+        "Vault": "Optional",
+    })
+    m["Tools"] = [{
+        "Arguments": "", "Auxiliary": True, "Comment": "UEFI shell", "Enabled": True,
+        "Flavour": "OpenShell:UEFIShell:Shell", "FullNvramAccess": False,
+        "Name": "UEFI Shell", "Path": "OpenShell.efi", "RealPath": False,
+        "TextMode": False,
+    }]
+
+    # --- NVRAM --------------------------------------------------------------
+    apple = "7C436110-AB2A-4BBB-A880-FE41995C9F82"
+    boot_args = "keepsyms=1 debug=0x100" + ("" if release else " -v")
+    c["NVRAM"]["Add"] = {
+        "4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14": {"DefaultBackgroundColor": b"\x00\x00\x00\x00"},
+        apple: {
+            "boot-args": boot_args,
+            "csr-active-config": b"\x00\x00\x00\x00",
+            "prev-lang:kbd": "en-US:0",
+            "run-efi-updater": "No",
+        },
+    }
+    c["NVRAM"]["Delete"] = {
+        "4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14": ["DefaultBackgroundColor"],
+        apple: ["boot-args", "csr-active-config", "prev-lang:kbd", "run-efi-updater"],
+    }
+    c["NVRAM"]["WriteFlash"] = True
+    c["NVRAM"]["LegacySchema"] = c["NVRAM"].get("LegacySchema", {})
+
+    # --- PlatformInfo -------------------------------------------------------
+    p = c["PlatformInfo"]
+    p["Automatic"] = True
+    p["CustomMemory"] = False
+    p["UpdateDataHub"] = True
+    p["UpdateNVRAM"] = True
+    p["UpdateSMBIOS"] = True
+    p["UpdateSMBIOSMode"] = "Create"
+    p["UseRawUuidEncoding"] = False
+    p["Generic"].update({
+        "SystemProductName": smbios["SystemProductName"],
+        "SystemSerialNumber": smbios["SystemSerialNumber"],
+        "MLB": smbios["MLB"],
+        "SystemUUID": smbios["SystemUUID"],
+        "ROM": bytes.fromhex(smbios["ROM"]),
+        "SpoofVendor": True,
+        "AdviseFeatures": False,
+        "MaxBIOSVersion": False,
+        "ProcessorType": 0,
+        "SystemMemoryStatus": "Auto",
+    })
+
+    # --- UEFI ---------------------------------------------------------------
+    u = c["UEFI"]
+    u["ConnectDrivers"] = True
+    u["Drivers"] = [
+        {"Arguments": "", "Comment": d, "Enabled": True, "HideVerbose": False, "LoadEarly": False, "Path": d}
+        for d in ["HfsPlus.efi", "OpenRuntime.efi", "ResetNvramEntry.efi"]
+    ]
+    u["Output"].update({
+        "ProvideConsoleGop": True,
+        "Resolution": "Max",     # macOS keeps this framebuffer mode: there is no GPU driver
+        "TextRenderer": "BuiltinGraphics",
+    })
+    uq = u["Quirks"]
+    uq.update({
+        "ReleaseUsbOwnership": True,
+        "RequestBootVarRouting": True,
+        "EnableVectorAcceleration": True,
+        "ResizeGpuBars": -1,
+        "UnblockFsConnect": False,
+    })
+    u["ReservedMemory"] = []
+    return c
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--release", action="store_true", help="RELEASE OpenCore, no verbose boot or file log")
+    ap.add_argument("--lock", action="store_true", help="record sha256 for deps that have none")
+    args = ap.parse_args()
+
+    deps = json.loads((ROOT / "deps.json").read_text())
+    files = fetch(deps, args.lock)
+
+    oc_key = "OpenCore-RELEASE" if args.release else "OpenCore-DEBUG"
+    oc = extract(oc_key, files[oc_key])
+    trees = {key: extract(key, files[key]) for key in {row[1] for row in KEXTS}}
+
+    log(f"assemble {EFI.relative_to(ROOT)} ({'RELEASE' if args.release else 'DEBUG'})")
+    # Only replace the EFI: build/ also holds the recovery image from tools/fetch-recovery.sh.
+    shutil.rmtree(EFI, ignore_errors=True)
+    shutil.copytree(oc / "X64" / "EFI" / "BOOT", EFI / "BOOT")
+    ocdir = EFI / "OC"
+    ocdir.mkdir(parents=True)
+    shutil.copy2(oc / "X64" / "EFI" / "OC" / "OpenCore.efi", ocdir)
+    for sub in ("ACPI", "Drivers", "Kexts", "Tools", "Resources"):
+        (ocdir / sub).mkdir()
+    for d in OC_DRIVERS:
+        shutil.copy2(oc / "X64" / "EFI" / "OC" / "Drivers" / d, ocdir / "Drivers")
+    shutil.copy2(files["HfsPlus.efi"], ocdir / "Drivers" / "HfsPlus.efi")
+    for t in OC_TOOLS:
+        shutil.copy2(oc / "X64" / "EFI" / "OC" / "Tools" / t, ocdir / "Tools")
+
+    for name, key, *_ in KEXTS:
+        shutil.copytree(find_kext(trees[key], name), ocdir / "Kexts" / f"{name}.kext", symlinks=True)
+
+    compile_ssdts(ocdir / "ACPI")
+
+    smbios = load_smbios(oc)
+    cfg = make_config(oc / "Docs" / "Sample.plist", files["AMD_Vanilla-patches.plist"], smbios, args.release)
+    with (ocdir / "config.plist").open("wb") as f:
+        plistlib.dump(cfg, f, sort_keys=True)
+
+    ocvalidate = oc / "Utilities" / "ocvalidate" / "ocvalidate.linux"
+    r = subprocess.run([str(ocvalidate), str(ocdir / "config.plist")], capture_output=True, text=True)
+    print(r.stdout.strip())
+    if r.returncode != 0:
+        die("ocvalidate reported problems (see above)")
+
+    shutil.copy2(files["HeliPort.dmg"], BUILD / "HeliPort.dmg")
+    log(f"done: {EFI}  (+ build/HeliPort.dmg to install inside macOS for Wi-Fi)")
+
+
+if __name__ == "__main__":
+    main()

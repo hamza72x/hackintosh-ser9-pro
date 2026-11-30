@@ -1,0 +1,75 @@
+# Installing macOS on the SER9
+
+> [!WARNING]
+> Nobody has published a working macOS install on a Zen 5 Strix Point (Ryzen AI 300) chip yet, as far as I could find (2026-11-30). This EFI is built from the device's own ACPI tables and the standard AMD recipe, and `ocvalidate` passes, but the first boot is the real test. Expect to iterate with the troubleshooting table below.
+
+> [!WARNING]
+> The Radeon 890M has **no macOS driver** (RDNA 3.5; NootedRed covers Vega iGPUs only). macOS will run on the plain UEFI framebuffer: no Metal, no video decode, one display at the resolution chosen at boot, a slow UI. A monitor (or HDMI dummy plug) must be connected when OpenCore starts, or there is no framebuffer at all. Fine for Screen Sharing / SSH / build jobs; poor as a desktop.
+
+## 0. Where macOS goes (decide first)
+
+Fedora uses the whole 1 TB NVMe, with XFS on LVM. **XFS cannot be shrunk**, so there is no way to free space for macOS without reinstalling Fedora. Options:
+
+| Option | Notes |
+|---|---|
+| A. A second NVMe (if your SER9 has the second M.2 slot free) | Cleanest: Fedora untouched, pick the OS in OpenCore's menu. |
+| B. A USB SSD | Works; macOS boots from it through OpenCore on the stick or the SSD's own ESP. Slower. |
+| C. Wipe and repartition the internal disk | Reinstall Fedora with a smaller root, give the rest to macOS. |
+
+## 1. BIOS settings (`Del` at power-on; boot menu is `F7`)
+
+| Setting | Value | Why |
+|---|---|---|
+| Secure Boot | Disabled (already) | OpenCore isn't signed |
+| CSM | Disabled | UEFI GOP framebuffer is the only display macOS gets |
+| Above 4G Decoding | Enabled (already, per BAR layout) | |
+| Resizable BAR | either (`ResizeAppleGpuBars = -1`) | |
+| IOMMU (AMD CBS → NBIO) | Disabled if the option exists | macOS has no AMD-Vi support |
+| Fast Boot | Disabled | so the USB stick is seen |
+| SVM | either | |
+
+## 2. Build everything (on any Linux box)
+
+```bash
+tools/get-iasl.sh            # only if `iasl` isn't installed (dnf install acpica-tools)
+tools/build.py               # -> build/EFI (DEBUG OpenCore, verbose boot, log file)
+tools/fetch-recovery.sh      # -> build/com.apple.recovery.boot (macOS 15 Sequoia)
+sudo tools/make-usb.sh /dev/sdX   # erases the stick; checks it's USB and asks you to type the path
+```
+
+The first `build.py` creates `local/smbios.json` (serial, MLB, UUID; ROM = the RTL8125's MAC). Keep it: it is the machine's Apple identity. It is git-ignored.
+
+## 3. Boot the installer
+
+1. Plug the stick into a **rear USB-A port** (XHC0) and a monitor into HDMI.
+2. `F7` → pick the stick (UEFI entry).
+3. In OpenCore's menu pick **macOS Base System** (press Space if it's hidden).
+4. Verbose text scrolls. If it stops, photograph the last screen and see Troubleshooting.
+5. Disk Utility → View → Show All Devices → erase the target disk as **APFS, GUID Partition Map**.
+6. Install macOS. It reboots several times: always pick **macOS Installer** in OpenCore until it says the disk name.
+
+## 4. After the install
+
+1. Copy `EFI/` from the stick to the macOS disk's EFI partition (`sudo diskutil mount disk0s1` on the target, then copy), or keep booting from the stick.
+2. Install `build/HeliPort.dmg` for Wi-Fi (itlwm is a plain network driver; HeliPort is its Wi-Fi menu).
+3. Sound: if there's none, set `AUDIO_LAYOUT` in `tools/build.py` to 20, 23 or 28 and rebuild.
+4. When it's stable: `tools/build.py --release` (quiet boot, no log file) and copy the EFI again.
+5. Optional: map USB ports with USBToolBox (needs Windows or macOS) for correct port types and sleep power.
+
+## Troubleshooting
+
+OpenCore writes `opencore-*.txt` to the root of the EFI partition on every DEBUG boot. Check it first.
+
+| Symptom (last thing on screen) | Try |
+|---|---|
+| Stops at `EXITBS:START` or `Couldn't allocate runtime area` | `Booter → Quirks → SetupVirtualMap = true`; then also `DevirtualiseMmio = true` |
+| Stops at `[PCI configuration begin]` | add `npci=0x3000` to boot-args; check Above 4G is on |
+| Reboots instantly right after OpenCore hands over (no kernel text) | the kernel panicked before the console came up: rebuild with `-v debug=0x100 keepsyms=1` (already the default) and photograph the panic; this is where Zen 5-specific CPU patch problems would show |
+| Panic mentioning `AppleACPICPU` or hangs with no CPUs | `SSDT-CPUR.aml` didn't load: check the OpenCore log for ACPI errors |
+| Panic in `IOPCIFamily` / PCI hot-plug | enable the patch `CaseySJ \| IOPCIIsHotplugPort \| Fix PCI bus enumeration on AM5` in `config.plist` |
+| `Waiting for root device` / `Still waiting for root device` | move the stick to another port (front USB-A, then USB-C) |
+| `non-monotonic time` panic | the two "Remove non-monotonic time panic" patches are already on; photograph the panic, it means a further kernel patch is needed |
+| Black screen after the verbose text ends | no framebuffer: connect the monitor before power-on, use HDMI, or set `UEFI → Output → Resolution` to `1920x1080` |
+| Sound missing | `AUDIO_LAYOUT` 20 / 23 / 28 |
+
+Change a setting by editing `make_config()` in `tools/build.py` and rebuilding, so the change is kept in git, or edit `build/EFI/OC/config.plist` directly for a quick test.

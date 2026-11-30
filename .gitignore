@@ -1,0 +1,6 @@
+# downloads and extracted archives
+.cache/
+# build output (EFI folder, recovery image)
+build/
+# machine identity: SMBIOS serials, MAC address -- never commit
+local/
