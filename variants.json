@@ -78,6 +78,16 @@
           }
         }
       }
+    },
+    "K": {
+      "label": "GPU-APPROVE",
+      "desc": "GPU-NMX1 without the #display rename: the firmware framebuffer stays, so the screen works while NMX kexts await approval (a full-SIP boot resets their approval)",
+      "set": {
+        "Misc.Boot.LauncherOption": "Full"
+      },
+      "vfct_kext": true,
+      "csr_active_config": "0x201",
+      "boot_args_append": " nmxamd=1"
     }
   }
 }
