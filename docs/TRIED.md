@@ -76,6 +76,8 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 | 51 | Mirroring the phantom onto the M32UC | ❌ the mirror set renders at 1920x1080 and the GPU present path copies it unscaled: small desktop in the middle of the 4K screen | don't mirror |
 | 52 | `displayfix` v2: un-mirror, switch the phantom off (`SLSConfigureDisplayEnabled`), M32UC main in HiDPI 3840x2160 "looks like 1920x1080"; LaunchAgent `local.hx370.displayfix` (login window + session, every 10 s, idempotent) | ✅ phantom inactive, M32UC only active display | layer 6 (WindowServer on Metal) running |
 
+| 53 | WindowServer on the GPU (restart on test 5) | ⚠️ runs at 45-55 fps on the GPU, but the first WindowServer was killed by the userspace watchdog (main thread 40 s busy in the translator's inliner: `inline_pointer_select_consumers -> try_inline -> symbol_runs`) | first-run shader cost: 6 uncached translations took 14 s plus 15.6 s of RADV pipeline creation; the replacement WindowServer hit the disk cache (34 hits in 44 ms). Long-term: fix the inliner's slow path or translate off the main thread |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).
