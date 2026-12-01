@@ -17,6 +17,7 @@
 #   the GPU takeover is followed by one without NMXAccel instead of another crash.
 # local.hx370.wdt-pet (GPU test boots only): keeps the chipset watchdog from firing while the network answers (see
 #   gpu/wdtstop/HX370WdtStop.cpp), so a healthy test boot stays up for live userland work over SSH.
+# local.hx370.nmx-flip (GPU boots only): turns on NMXAccel's zero-copy page flips (TRIED #64).
 # local.hx370.ws-after-pipe (GPU boots only, DO NOT INSTALL: TRIED #61): restarts WindowServer once after NMXAccel's
 #   display pipe is armed. At the login window this leaves loginwindow half-connected and looping through fast logouts;
 #   since NMXGPU owns the external display (TRIED #59-60) WindowServer binds to the pipe without it.
@@ -100,7 +101,24 @@ sleep 3
 echo "$(date '+%F %T') pipe armed; WindowServer pid $(pgrep -x WindowServer) started $(ps -o lstart= -p $(pgrep -x WindowServer)); restarting it once" >> $L
 /usr/bin/killall -HUP WindowServer
 EOS
-  sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh" "$D/wdt-pet.sh" "$D/ws-after-pipe.sh"
+  sudo tee "$D/nmx-flip.sh" >/dev/null <<'EOS'
+#!/bin/bash
+# GPU boots: turn on NMXAccel's zero-copy page flips (debug.nmxaccel_flip=1: the display scans WindowServer's surface
+# directly). The default 0 copies every 4K frame with the CPU, ~3.6 s a frame on this machine (black, frozen desktop).
+# NMXAccel's sysctls appear when its kext loads, which can be after launchd starts this: wait up to 240 s.
+# Adapted from GA403WM's scripts/nmx-flip/boot/nmx-flip-default.sh (BSD-3-Clause-Clear), which defaults to mode 2.
+/usr/sbin/sysctl -n kern.bootargs | grep -q 'nmxamd=1' || exit 0
+MODE=1
+for i in $(seq 1 480); do
+  if /usr/sbin/sysctl -n debug.nmxaccel_flip >/dev/null 2>&1; then
+    /usr/sbin/sysctl -w debug.nmxaccel_flip=$MODE >/dev/null
+    echo "$(date '+%F %T') flips mode $MODE after $((i / 2)) s" >> /Library/HX370/nmx-flip.log; exit 0
+  fi
+  /usr/bin/perl -e 'select(undef,undef,undef,0.5)'
+done
+echo "$(date '+%F %T') debug.nmxaccel_flip never appeared" >> /Library/HX370/nmx-flip.log
+EOS
+  sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh" "$D/wdt-pet.sh" "$D/ws-after-pipe.sh" "$D/nmx-flip.sh"
   for name in ${HX_DAEMONS:-ws-sandbox-dri nmxaccel-rearm gpu-oneshot}; do
     sudo tee "$LD/local.hx370.$name.plist" >/dev/null <<EOP
 <?xml version="1.0" encoding="UTF-8"?>

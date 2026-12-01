@@ -1,0 +1,17 @@
+== 05:38:45  5:38  up 3 mins, 1 user, load averages: 2.97 1.34 0.55
+nmxaccel-stage	38391:fam-start|38394:newdm|38395:fam-ok|38395:registered|38395:enable|38395:enabled|38395:layout-ok|38395:fbwatch|38395:arm|38395:query 0 #0|38395:regfb|38395:newpipe|38658:PIPE-ARMED|
+nmxgpu-stage	33765:ip_init done|33765:ip_late_init|33769:attached|33769:registered, fb publish|37316:fb modeset|37359:fb modeset done|37388:fb published|37609:hold released|131326:nmxFlipCaps|
+827 WindowServer
+838 loginwindow
+fast logouts in last 120 s: 0
+debug.nmxaccel_pipe_perform: 238
+debug.nmxaccel_iop_ok: 238
+debug.nmxaccel_iop_fail: 0
+online 1 active 1
+ 353141312 main 1 active 1 mirrors 0 bounds 1920x1080@0,0 mode 1920x1080 px 3840x2160 60Hz
+WindowServer-2026-12-01-053806.ips
+shutdown_stall_2026-12-01-053531_hamzas-Mac-Pro.shutdownStall
+   1 [198:39f] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: Failed to obtain mode info from IOFBGetDisplayModeInformation()
+   1 [827:1549] [com.apple.CoreDisplay:default] [WARN] - Can't run fallback without surface
+   1 [827:1549] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: Failed to obtain mode info from IOFBGetDisplayModeInformation()
+PASS

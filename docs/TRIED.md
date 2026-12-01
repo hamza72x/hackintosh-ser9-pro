@@ -92,6 +92,8 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 | 62 | Metal allow list `*` -> `WindowServer` + `mtlprobe` only | applied | GA403WM Step34: `*` gave loginwindow the experimental device and crash-looped it; other processes use Apple's renderer |
 | 63 | FileVault off for automatic login (Settings, `fdesetup disable -inputplist`, `diskutil apfs decryptVolume` with the right crypto user and a verified password) | ❌ all fail with -69595 | cause unknown; automatic login stays off. Not needed: the Mac answers SSH at the login screen |
 
+| 64 | Test 10 (clean, no WindowServer restart): loginwindow stable, pipe presents, but the desktop is black with a stuck cursor. Cause: `debug.nmxaccel_flip=0` (default) copies every 4K frame with the CPU, 3.6 s a frame here (`beam_copy_us`). Mode 2 (copy + flip): flips latch, still ~0.7 s copies. **Mode 1 (zero copy)**: 280 flips in 15 s, 0 copy time, 0 failures | ✅ | daemon `local.hx370.nmx-flip` sets mode 1 on GPU boots (GA403WM uses a similar default daemon, mode 2) |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).
