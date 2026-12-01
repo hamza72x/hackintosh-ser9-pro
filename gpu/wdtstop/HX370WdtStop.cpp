@@ -1,10 +1,10 @@
 // HX370WdtStop: stops the AMD FCH hardware watchdog that OpenCore's WdtArm.efi starts at every boot.
 // Injected by OpenCore (Boot KC, depends only on KPIs): no approval, no SIP change.
 //
-// Normal boot (no "nmxamd=1" in boot-args): stop the watchdog at once.
-// GPU test boot ("nmxamd=1"): leave it running for 150 s of uptime, then stop it. If the GPU takeover freezes the
-// machine before that, nothing stops it and the chipset resets the machine (WdtArm.efi arms it for 300 s), so a
-// frozen test boot recovers without anyone at the power button.
+// Normal boot (no "hxtest=1" in boot-args): stop the watchdog at once.
+// GPU test boot ("hxtest=1", set one-shot together with nmxamd=1 and removed again by local.hx370.gpu-oneshot): never
+// stop it. Every test boot ends with a chipset reset after 300 s (WdtArm.efi), frozen or not, so no test can leave the
+// machine stuck without a working network; the result is read afterwards from NMXGPU's NVRAM breadcrumbs.
 //
 // Registers (sp5100_tco, tools/wdt.py): watchdog at 0xFEB00000 (alias 0xFED80B00), CONTROL +0 (bit0 start/stop,
 // bit7 trigger), COUNT +4. Stopping = CONTROL with bit0 cleared (tco_timer_stop).
@@ -62,18 +62,12 @@ void HX370WdtStop::later(thread_call_param_t, thread_call_param_t)
 bool HX370WdtStop::start(IOService *provider)
 {
     if (!IOService::start(provider)) return false;
-    char ba[512] = {0};
-    bool gpuTest = PE_parse_boot_argn("nmxamd", ba, sizeof(ba)) && ba[0] && ba[0] != '0';
-    if (!gpuTest) {
+    int test = 0;
+    if (!(PE_parse_boot_argn("hxtest", &test, sizeof(test)) && test)) {
         stopWatchdog("normal boot");
         return true;
     }
-    fCall = thread_call_allocate(&HX370WdtStop::later, this);
-    if (!fCall) { stopWatchdog("no thread call: stop now"); return true; }
-    uint64_t deadline = 0;
-    clock_interval_to_deadline(150, kSecondScale, &deadline);
-    thread_call_enter_delayed(fCall, deadline);
-    IOLog("HX370WdtStop: GPU test boot: watchdog left running for 150 s\n");
+    IOLog("HX370WdtStop: GPU test boot (hxtest=1): watchdog left running, the chipset resets this boot\n");
     registerService();
     return true;
 }

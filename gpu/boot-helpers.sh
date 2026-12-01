@@ -63,10 +63,10 @@ EOS
 # "nmxamd=1"; this runs at every boot and takes it out again, so a test boot that freezes (and is reset by the
 # watchdog) is followed by a normal boot.
 BA=$(/usr/sbin/nvram boot-args 2>/dev/null | cut -f2-)
-case " $BA " in *" nmxamd=1 "*)
-  NEW=$(echo " $BA " | sed -e 's/ nmxamd=1 / /' -e 's/^ *//' -e 's/ *$//')
+case " $BA " in *" hxtest=1 "*)
+  NEW=$(echo " $BA " | sed -e 's/ nmxamd=1 / /' -e 's/ hxtest=1 / /' -e 's/^ *//' -e 's/ *$//')
   /usr/sbin/nvram boot-args="$NEW"
-  echo "$(date '+%F %T') GPU test boot: consumed nmxamd=1 (boot-args now: $NEW)" >> /Library/HX370/gpu-oneshot.log ;;
+  echo "$(date '+%F %T') GPU test boot: consumed nmxamd=1 hxtest=1 (boot-args now: $NEW)" >> /Library/HX370/gpu-oneshot.log ;;
 esac
 EOS
   sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh"
