@@ -96,6 +96,12 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 
 | 65 | GPU desktop by default: `local.hx370.gpu-default` re-arms `nmxamd=1 hxtest=1` + `nmxaccel-arm` every boot, stops the watchdog once a GPU boot is healthy (new sysctl `debug.hx370_wdt_stop`), counts failed GPU boots and stays normal after 3 in a row | installed; first unattended GPU reboot pending | off switch: `/Library/HX370/gpu-default.off` |
 
+| 66 | First unattended GPU-default reboot | ✅ came up on the GPU, `gpu-default` marked it healthy at 183 s, stopped the watchdog (rc 0), armed the next boot | layer 7 works except the intermittent modeset freeze |
+| 67 | iOS Simulator on the GPU (allow list + `Simulator`, `SimRenderServer`, `SimStreamProcessorService`) | ✅ gets the 890M device; one 1.6 s UI hitch (main thread idle), no crash | first app beyond WindowServer |
+| 68 | Translator CLI (`metal2vulkan`) over the 40 largest cached shaders | inconclusive: the biggest are MPS CNN kernels (from mediaanalysisd while the allow list was `*`) the native emitter rejects; WindowServer's hang was in the function-constant path the CLI doesn't run | parked: needs a harness around `nvmtl_translate_fc`; translations are cached on disk meanwhile |
+| 69 | Audio: macOS 26 has no AppleHDA, so AppleALC (layout 21) drives nothing (`HDEF` has no `AppleHDAController`; only a USB device in CoreAudio). SimpleHDA v1.0.1 (zip hash = GA403WM's, 10/10 files match, source reviewed) after AppleALC, HAL plugin (Apple-signed bundle, package has no scripts), `shda-lang=en` | installed, reboot pending | `deps.json`, `tools/build.py` |
+| 70 | "AMD Radeon 890M" label: `model` + `VRAM,totalMB` 512 on the GPU in A2 (no `#display` rename) | installed, reboot pending | About This Mac showed "Display 31 MB" |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).

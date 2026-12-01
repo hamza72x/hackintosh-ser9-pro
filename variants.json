@@ -132,7 +132,15 @@
           "min": "21.0.0",
           "comment": "GPU boots (nmxamd=1): keeps the generic boot framebuffer off the 890M (gpu/bootfbguard)"
         }
-      ]
+      ],
+      "device_properties": {
+        "PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x0)": {
+          "model": "AMD Radeon 890M",
+          "VRAM,totalMB": {
+            "hex": "00020000"
+          }
+        }
+      }
     }
   }
 }

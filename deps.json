@@ -64,6 +64,10 @@
     "ItlXhciKick": {
       "url": "https://github.com/thanhnndev/ga403wm-hackintosh/releases/download/v2.1/ItlXhciKick.kext.zip",
       "sha256": "95bc2b9c8a7b3d6c16ea11b6b1c84f7e13cadf7027f40d7d84e12705999c78cf"
+    },
+    "SimpleHDA": {
+      "url": "https://github.com/laobamac/SimpleHDA/releases/download/v1.0.1/SimpleHDA-Tahoe-v1.0.1-RELEASE.zip",
+      "sha256": "f2fc55da290b2f42cfc2b6fc6415d28fdce5d95c9249d0b689470fe8f75f5982"
     }
   }
 }

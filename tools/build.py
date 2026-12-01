@@ -52,6 +52,12 @@ KEXTS = [
     ("Lilu", "Lilu", "", "", "Patch engine for the other kexts"),
     ("VirtualSMC", "VirtualSMC", "", "", "SMC emulation"),
     ("AppleALC", "AppleALC", "", "", "Audio: Conexant CX20632 on AMD HDA 0x15E3"),
+    # macOS 26 removed AppleHDA, so AppleALC's layout has no driver to feed. SimpleHDA (laobamac) links Apple's own
+    # AppleHDA 600.2 (macOS 15.8 KDK, every file hash in its Resources/AppleHDA.json) at boot; nothing on the system
+    # volume changes. Reviewed 2026-12-01: ~1,600 lines, hooks OSKext resource requests for com.apple.driver.AppleHDA
+    # only; no network, file writes or process launches; reads one NVRAM value (language). v1.0.1 = the version
+    # GA403WM runs on Tahoe (same zip hash in their docs/AUDIO-TAHOE.md). Needs DisableLinkeditJettison (on).
+    ("SimpleHDA", "SimpleHDA", "25.0.0", "", "Audio on macOS 26: brings back AppleHDA for AppleALC"),
     ("RestrictEvents", "RestrictEvents", "", "", "Hides MacPro7,1 memory/PCI warnings"),
     ("NVMeFix", "NVMeFix", "", "", "NVMe power management"),
     # AppleMCEReporter (System KC, so Kernel->Block can't remove it) panics on AMD with
