@@ -73,6 +73,8 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 | 48 | libdrm: match an open's device number by major + DRM minor (`drm_device_has_rdev`) | ✅ layer 4: RADV device, `Metal devices: 1` (RADV STRIX1) | next failure: shader compile, "translation produced nothing" (no `air-runtime/libLLVM.dylib`) |
 | 49 | Plugin: fall back to Apple's GPUCompiler 32023 libLLVM (dyld cache) | ✅ layer 5: `mtlprobe` compute 1048576 values, 0 wrong, PASS | `air unroll` (simdgroup-matrix only) still lacks one IR-walk symbol |
 | 50 | Phantom display: firmware `.Display_boot` stays online as Main, windows open there | worked around live (`gpu/displayfix.c`: M32UC main, boot display mirrored) | permanent: retire the boot framebuffer after NMXGPU's takeover |
+| 51 | Mirroring the phantom onto the M32UC | ❌ the mirror set renders at 1920x1080 and the GPU present path copies it unscaled: small desktop in the middle of the 4K screen | don't mirror |
+| 52 | `displayfix` v2: un-mirror, switch the phantom off (`SLSConfigureDisplayEnabled`), M32UC main in HiDPI 3840x2160 "looks like 1920x1080"; LaunchAgent `local.hx370.displayfix` (login window + session, every 10 s, idempotent) | ✅ phantom inactive, M32UC only active display | layer 6 (WindowServer on Metal) running |
 
 ## Next
 
