@@ -17,8 +17,9 @@
 #   the GPU takeover is followed by one without NMXAccel instead of another crash.
 # local.hx370.wdt-pet (GPU test boots only): keeps the chipset watchdog from firing while the network answers (see
 #   gpu/wdtstop/HX370WdtStop.cpp), so a healthy test boot stays up for live userland work over SSH.
-# local.hx370.ws-after-pipe (GPU boots only): restarts WindowServer once after NMXAccel's display pipe is armed, so
-#   CoreDisplay binds the desktop to it (WindowServer starts before NMXGPU's framebuffer exists).
+# local.hx370.ws-after-pipe (GPU boots only, DO NOT INSTALL: TRIED #61): restarts WindowServer once after NMXAccel's
+#   display pipe is armed. At the login window this leaves loginwindow half-connected and looping through fast logouts;
+#   since NMXGPU owns the external display (TRIED #59-60) WindowServer binds to the pipe without it.
 set -euo pipefail
 D=/Library/HX370; LD=/Library/LaunchDaemons
 

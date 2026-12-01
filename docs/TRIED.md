@@ -87,6 +87,11 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 | 58 | Test 8: WindowServer restarted 12 s after `PIPE-ARMED` | ❌ still 0 display transactions; NMXAGDC up but `K5: command 0x921 NOT answered (why 0x31)` | ordering was not the cause |
 | 59 | Root cause: NMXGPU (`nmx_fb.cpp`) owns a display only if it is the internal 2880x1800 panel (GA403WM's OLED). Our external HDMI 3840x2160 is neither owned nor foreign: no `IOFBDependentID` (no controller), no `NVRMTiming` (AGDC can't answer link query 0x921), so WindowServer never presents through the pipe (the source's own comment: "black panel") | patch `gpu/patches/nmxgpu-own-external-display.py`: own any non-foreign display; `built-in` only for a real internal panel | needs an NMXGPU rebuild + one Allow click |
 
+| 60 | Test 9: NMXGPU owns the external display (`NMXOwnsDisplay`, `NVRMTiming`, `IOFBDependentID` published) | ✅ WindowServer presents through NMXAccel's pipe for the first time: transactions/perform/iop_ok climbing (142 by 19:34), 0 failures, no WindowServer crash | layer 6 reaches the screen |
+| 61 | `ws-after-pipe` restarting WindowServer at the login screen (and a manual `killall -HUP WindowServer`) | ❌ loginwindow survived the restart half-connected, logged out ("fast logout") and loops through new sessions every ~10 s | never restart WindowServer at the login window; daemon removed. Not the cause: the displayfix agent (removed anyway) or the allow list |
+| 62 | Metal allow list `*` -> `WindowServer` + `mtlprobe` only | applied | GA403WM Step34: `*` gave loginwindow the experimental device and crash-looped it; other processes use Apple's renderer |
+| 63 | FileVault off for automatic login (Settings, `fdesetup disable -inputplist`, `diskutil apfs decryptVolume` with the right crypto user and a verified password) | ❌ all fail with -69595 | cause unknown; automatic login stays off. Not needed: the Mac answers SSH at the login screen |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).

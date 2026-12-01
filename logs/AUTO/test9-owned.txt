@@ -1,0 +1,26 @@
+approved 19:25:32
+== 05:28:20  5:28  up 2 mins, 1 user, load averages: 2.88 1.09 0.43
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 
+3FF03423-1E54-3B35-954E-7FBA93A0DDF4
+nmxaccel-stage	38098:fam-start|38101:newdm|38101:fam-ok|38101:registered|38101:enable|38101:enabled|38101:layout-ok|38101:fbwatch|38101:arm|38101:query 0 #0|38101:regfb|38101:newpipe|38201:PIPE-ARMED|
+nmxgpu-stage	33937:hw vpe_v6_1|33939:ip_init done|34002:ip_late_init|34066:attached|34075:registered, fb publish|37034:fb modeset|37065:fb modeset done|37092:fb published|37096:hold released|
+      "IOFBDependentID" = 5642262970131021825
+      "NVRMTiming" = <0100354b80b86723000f0000b00f00000810000030110000700800007808000082080000ca08000060ea00000100000001
+      "NMXOwnsDisplay" = Yes
+2026-12-01 05:26:57 pipe armed; WindowServer pid 198 started Tue Dec  1 05:26:46 2026    ; restarting it once
+503 WindowServer
+924 loginwindow
+online 1 active 1
+ 353141312 main 1 active 1 mirrors 0 bounds 1920x1080@0,0 mode 1920x1080 px 3840x2160 60Hz
+debug.nmxaccel_pipe_validate: 25
+debug.nmxaccel_pipe_perform: 25
+debug.nmxaccel_pipe_complete: 24
+debug.nmxaccel_flip_submitted: 0
+debug.nmxaccel_iop_ok: 24
+debug.nmxaccel_beam_ok: 0
+debug.nmxaccel_frametrace: transactions 25
+shutdown_stall_2026-12-01-052538_hamzas-Mac-Pro.shutdownStall
+shutdown_stall_2026-12-01-051233_hamzas-Mac-Pro.shutdownStall
+   1 [198:39b] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: Failed to obtain mode info from IOFBGetDisplayModeInformation()
+   1 [503:ba6] [com.apple.CoreDisplay:default] [WARN] - Can't run fallback without surface
+   1 [503:ba6] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: Failed to obtain mode info from IOFBGetDisplayModeInformation()
