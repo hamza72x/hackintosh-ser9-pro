@@ -54,6 +54,9 @@ The first `build.py` creates `local/smbios.json` (serial, MLB, UUID; ROM = the R
 3. Sound: if there's none, set `AUDIO_LAYOUT` in `tools/build.py` to 20, 23 or 28 and rebuild.
 4. When it's stable: `tools/build.py --release` (quiet boot, no log file) and copy the EFI again.
 5. Optional: map USB ports with USBToolBox (needs Windows or macOS) for correct port types and sleep power.
+6. **Display (owner's requirement, 2026-12-01):** the installer stays at 1920x1080 (`UEFI → Output → Resolution`). The installed macOS must run at the monitor's highest resolution and refresh rate that the 890M driver supports.
+   - Without a GPU driver, macOS only gets the firmware framebuffer. That is one fixed mode at about 60 Hz, drawn in software, and 3840x2160 made the UI crawl. So keep 1920x1080 until the driver works.
+   - With the 890M driver (Tahoe only, vetted first; see `logs/NOTES.md`), the driver sets the mode itself from the monitor's EDID. Read the monitor's native and maximum modes from Linux (`/sys/class/drm/card*-*/edid`, saved in `hardware/`), check them in macOS (System Settings → Displays, `system_profiler SPDisplaysDataType`), and pick the highest resolution at the highest refresh rate.
 
 ## Troubleshooting
 
