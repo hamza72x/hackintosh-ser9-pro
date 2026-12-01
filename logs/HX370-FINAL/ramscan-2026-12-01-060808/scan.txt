@@ -1,0 +1,2 @@
+211 marker hits, 24 clusters, 1 with >= 3 distinct markers
+  0x0013ABD5BE0-0x0013ABFCC90: 11 hits, 11 markers -> /tmp/tmp.wJyhGu2aAK/cluster00-0x0013ABD5BE0.txt

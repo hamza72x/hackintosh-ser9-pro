@@ -2,3 +2,13 @@
 2026-12-01 02:36:56 UTC+6  x86/amd: Previous system reset reason [0x02000800]: hardware watchdog timer expired
 2026-12-01 02:36:56 UTC+6  SUCCESS (RAM log): macOS Recovery UI ran: Nov 30 20:21:36 Mac-Pro Installer Progress[191]: [Window] Dock connection error: Connection invalid
 2026-12-01 02:37:03 UTC+6  Fedora back after 1077s, logs collected
+2026-12-01 06:10:31 UTC+6  rerun with Ethernet connected: reproduce HX370-FINAL's 'Examining volumes...' hang with RAM logging
+2026-12-01 06:10:31 UTC+6  started test of Q8-REPEAT (watchdog 0s)
+2026-12-01 06:28:07 UTC+6  x86/amd: Previous system reset reason [0x02000800]: hardware watchdog timer expired
+2026-12-01 06:28:07 UTC+6  SUCCESS (RAM log): macOS Recovery UI ran: Dec  1 00:24:30 Mac-Pro Language Chooser[390]: [CoreBluetooth] XPC connection interrupted, resetting
+2026-12-01 06:28:14 UTC+6  Fedora back after 1060s, logs collected
+2026-12-01 10:59:05 UTC+6  interactive diag: patched OpenCore (APIC 24 MHz); user presses Tab 5x slowly + moves mouse, then waits for the watchdog
+2026-12-01 10:59:06 UTC+6  started test of Q8-REPEAT (watchdog 0s)
+2026-12-01 11:16:31 UTC+6  x86/amd: Previous system reset reason [0x02000800]: hardware watchdog timer expired
+2026-12-01 11:16:31 UTC+6  SUCCESS (RAM log): macOS Recovery UI ran: Dec  1 05:06:38 Mac-Pro Language Chooser[392]: [Window] Dock connection error: Connection invalid
+2026-12-01 11:16:38 UTC+6  Fedora back after 1043s, logs collected

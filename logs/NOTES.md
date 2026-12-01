@@ -21,7 +21,20 @@ Photos: [1](photos/2026-12-01-round5-O-1cpu-panic-1.jpg), [2](photos/2026-12-01-
 
 Most likely the same firmware-runtime fault as O (it can't record a panic), unconfirmed.
 
-## 🔍 Input bursts (one Tab = 8-9 Tabs, mouse overshoots): OpenCore gives macOS a wrong APIC timer clock (2026-12-01)
+## 🔍 Input bursts: the real cause is Apple's xHCI driver on Strix Point's single-vector controllers (2026-12-01)
+
+Eliminated first, by measurement:
+- **Timer clock:** patched OpenCore (opencore/) now measures the APIC timer: `OCCPU: APIC timer 23999700 Hz`, `BusFCvtn2t = 103077926` (was 9.6 MHz / 9597351). macOS clock exact (775.3 s uptime = 775 s wall). Input unchanged → real bug, not this one.
+- **IOMMU:** Fedora with `amd_iommu=off` (firmware IOMMU state, plain MSI like macOS): stick reads 84 MB/s, 906 xHCI interrupts per 300 MB, no errors (vs 80 MB/s / 906 with IR).
+- **CPU clock:** with `cpufreq.off=1` (firmware CPPC defaults, CPPC disabled) the core still runs ~3.2 GHz under load, benchmark 0.83 s vs 0.84 s under amd-pstate (tools/cpuperf.py).
+- **Devices:** both are plain full-speed 1 kHz HID.
+
+Cause, from [thanhnndev/ga403wm-hackintosh](https://github.com/thanhnndev/ga403wm-hackintosh) `docs/USB-XHCI-LAG.md` (same CPU, same controllers 1022:151e/151f/151a/151b, macOS 15.6.1 Recovery): Apple's AppleUSBXHCI programs three interrupters and puts every non-isochronous transfer event (keyboard, mouse, storage) on interrupter 1; Strix Point's xHCI exposes one MSI vector and interrupter 1 never raises it, so those events are consumed only when interrupter 0 fires on the MFINDEX wrap, every 2.048 s (measured there: 2060 ms → 5 ms). Explains key releases ~2 s late (auto-repeat bursts), the jumpy pointer and the very slow Recovery/installer.
+Fix: `ItlXhciKick.kext` (their v1 release, Clear BSD, sha256 23c0a189…): calls Apple's own `IOFilterInterruptEventSource::signalInterrupt()` every 1 ms for AMD xHCI controllers; nothing patched or written except its `itlz0` statistics NVRAM variable. Added to the base config 2026-12-01 11:22 UTC+6.
+
+Also seen in every run: `bluetoothd` crash loop (UART transport never appears) filling Recovery's RAM disk (`ReportCrash: No space left on device`). Open item.
+
+## (superseded) Input bursts (one Tab = 8-9 Tabs, mouse overshoots): OpenCore gives macOS a wrong APIC timer clock (2026-12-01)
 
 - Symptom on HX370-FINAL / Q8 with all CPUs: keys auto-repeat many times per press, the pointer can't be placed. Not CPU speed: duplicated keystrokes mean timers fire early.
 - Linux on the same box: TSC constant/nonstop/synced on all 24 threads, clocksource `tsc`, 1996.249 MHz (OpenCore agrees: 1996.249 MHz). So the TSC is fine.

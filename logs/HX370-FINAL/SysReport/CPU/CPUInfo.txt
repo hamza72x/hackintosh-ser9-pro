@@ -22,15 +22,15 @@ MaxExtId 0x80000028
 PackageCount 1
 CoreCount 12
 ThreadCount 24
-ExternalClock 9
+ExternalClock 23
 ARTFrequency 0
-CPUFrequency 1996254457
-CPUFrequencyFromTSC 1996254457
+CPUFrequency 1996255611
+CPUFrequencyFromTSC 1996255611
 CPUFrequencyFromART 0
 TscAdjust 0
 CPUFrequencyFromApple 0
 CPUFrequencyFromVMT 0
-FSBFrequency 9597377
+FSBFrequency 23999895
 
 CPU00:
 

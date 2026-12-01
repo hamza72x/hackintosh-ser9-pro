@@ -1,0 +1,516 @@
+Dec  1 00:12:40 --- last message repeated 1 time ---
+Dec  1 00:12:40 localhost com.apple.SecurityServer[199]: Session 100000 created
+Dec  1 00:12:40 localhost distnoted[202]: # distnote server daemon  absolute time: 59.382162576   civil time: Tue Dec  1 00:12:40 2026   pid: 202 uid: 241  root: yes
+Dec  1 00:12:40 localhost fseventsd[178]: [daemon] could not open <<<private>>> (No such file or directory)
+Dec  1 00:12:40 localhost fseventsd[178]: [daemon] create_dls_callback: Could not open logging directory <2> [<private>] for mount[<private>] dev[16777217]
+Dec  1 00:12:40 localhost fseventsd[178]: [daemon] create_dls_callback: Could not open logging directory <2> [<private>] for mount[<private>] dev[872415233]
+Dec  1 00:12:40 localhost fseventsd[178]: [daemon] create_dls_callback: Could not open logging directory <2> [<private>] for mount[<private>] dev[872415234]
+Dec  1 00:12:40 localhost fseventsd[178]: [daemon] create_dls_callback: Could not open logging directory <2> [<private>] for mount[<private>] dev[872415235]
+Dec  1 00:12:40 localhost fseventsd[178]: [daemon] create_dls_callback: Use fallback log directory for read only root fs [<private>] for mount[<private>] dev[16777217]
+Dec  1 00:12:40 localhost fseventsd[178]: [daemon] Failed to load UUID.  Removing all old log files in <private>
+Dec  1 00:12:40 localhost fseventsd[178]: [daemon] log dir: <private> getting new uuid: <private>
+Dec  1 00:12:40 localhost fseventsd[178]: SecTaskLoadEntitlements: failed to get cs_flags, error=3, pid=0
+Dec  1 00:12:40 localhost kernel[0]: [   58.903790]: shared_region: 0x2d318d2af7ca2e55 [177(wifiFirmwareLoad)] check_np(0x7ff7b2f6ac48) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.906336]: shared_region: 0x2d318d2af7ca0e55 [203(dirhelper)] check_np(0x7ff7b5dd0c88) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.906511]: Forcing CS_RUNTIME for hardened entitlement
+Dec  1 00:12:40 localhost kernel[0]: [   58.906755]: shared_region: 0x2d318d2af7ca0e55 [203(dirhelper)] check_np(0x7ff7b5dcfc38) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.909511]: shared_region: 0x2d318d2af7cb23ed [201(displaypolicyd)] check_np(0x7ff7bb80bc88) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.910017]: AMFI: [non-fatal] unable to accelerate context: com.apple.Installer-Progress | 245
+Dec  1 00:12:40 localhost kernel[0]: [   58.910630]: shared_region: 0x2d318d2af7cb23ed [201(displaypolicyd)] check_np(0x7ff7bb80ac38) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.910654]: shared_region: 0x2d318d2af7ca63ed [176(smd)] check_np(0x7ff7b0b3dcb8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.910698]: shared_region: 0x2d318d2af7ca6e55 [206(recoveryosd)] check_np(0x7ff7b0239c98) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.910995]: shared_region: 0x2d318d2af7ca63ed [176(smd)] check_np(0x7ff7b0b3cc68) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.911035]: shared_region: 0x2d318d2af7cab8bd [175(UserEventAgent)] check_np(0x7ff7b98a5c88) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.911051]: shared_region: 0x2d318d2af7ca6e55 [206(recoveryosd)] check_np(0x7ff7b0238c48) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.911492]: shared_region: 0x2d318d2af7cab8bd [175(UserEventAgent)] check_np(0x7ff7b98a4c38) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.912471]: Forcing CS_RUNTIME for hardened entitlement
+Dec  1 00:12:40 localhost kernel[0]: [   58.913492]: shared_region: 0x2d318d2af7ca23ed [189(dfrRecoveryd)] check_np(0x7ff7b31bdc98) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.913915]: shared_region: 0x2d318d2af7ca23ed [189(dfrRecoveryd)] check_np(0x7ff7b31bcc48) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.916137]: shared_region: 0x2d318d2af7cc33ed [179(configd)] check_np(0x7ff7b2f32ca8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.916300]: shared_region: 0x2d318d2af7cc13ed [191(Installer Progre)] check_np(0x7ff7b2ba6c08) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.916586]: shared_region: 0x2d318d2af7cc33ed [179(configd)] check_np(0x7ff7b2f31c58) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.916653]: shared_region: 0x2d318d2af7cc13ed [191(Installer Progre)] check_np(0x7ff7b2ba5bb8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.917269]: Forcing CS_RUNTIME for hardened entitlement
+Dec  1 00:12:40 localhost kernel[0]: [   58.919235]: shared_region: 0x2d318d2af7cc48bd [187(imklaunchagent)] check_np(0x7ff7b7eadc38) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.919505]: shared_region: 0x2d318d2af7cc48bd [187(imklaunchagent)] check_np(0x7ff7b7eacbe8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.919890]: shared_region: 0x2d318d2af7cc68bd [183(amfid)] check_np(0x7ff7bdd02ca8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.920324]: shared_region: 0x2d318d2af7cc68bd [183(amfid)] check_np(0x7ff7bdd01c58) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.920655]: Forcing CS_RUNTIME for hardened entitlement
+Dec  1 00:12:40 localhost kernel[0]: [   58.923132]: Forcing CS_RUNTIME for hardened entitlement
+Dec  1 00:12:40 localhost kernel[0]: [   58.923966]: shared_region: 0x2d318d2af7c9ce55 [202(distnoted)] check_np(0x7ff7be06dbf8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.924467]: shared_region: 0x2d318d2af7c9ce55 [202(distnoted)] check_np(0x7ff7be06cba8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.928045]: shared_region: 0x2d318d2af7caae55 [195(opendirectoryd)] check_np(0x7ff7affd7c48) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.928045]: shared_region: 0x2d318d2af7cb38bd [188(findmydeviced)] check_np(0x7ff7bb412c98) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.928516]: shared_region: 0x2d318d2af7cb38bd [188(findmydeviced)] check_np(0x7ff7bb411c48) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.928580]: shared_region: 0x2d318d2af7caae55 [195(opendirectoryd)] check_np(0x7ff7affd6bf8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.929564]: shared_region: 0x2d318d2af7cc3e55 [182(remoted)] check_np(0x7ff7b38a0c48) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.929894]: shared_region: 0x2d318d2af7cc3e55 [182(remoted)] check_np(0x7ff7b389fbf8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.930056]: shared_region: 0x2d318d2af7ca03ed [208(usermanagerd)] check_np(0x7ff7b7eefc38) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.930508]: shared_region: 0x2d318d2af7ca03ed [208(usermanagerd)] check_np(0x7ff7b7eeebe8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.931501]: Forcing CS_RUNTIME for hardened entitlement
+Dec  1 00:12:40 localhost kernel[0]: [   58.933192]: shared_region: 0x2d318d2af7ca78bd [190(kernelmanagerd)] check_np(0x7ff7bc77ac98) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.933275]: shared_region: 0x2d318d2af7cd13ed [197(timed)] check_np(0x7ff7b8571c38) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.933593]: shared_region: 0x2d318d2af7ca78bd [190(kernelmanagerd)] check_np(0x7ff7bc779c48) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.933610]: shared_region: 0x2d318d2af7cd13ed [197(timed)] check_np(0x7ff7b8570be8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.938161]: shared_region: 0x2d318d2af7c9ee55 [200(locationd)] check_np(0x7ff7b7877bf8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.938676]: shared_region: 0x2d318d2af7c9ee55 [200(locationd)] check_np(0x7ff7b7876ba8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.977931]: Forcing CS_RUNTIME for hardened entitlement
+Dec  1 00:12:40 localhost kernel[0]: [   58.984569]: /usr/libexec/sandboxd[210] ==> com.apple.sandboxdshared_region: 0x2d318d2af7cf5e55 [210(sandboxd)] check_np(0x7ff7b3c29ca8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   58.985386]: shared_region: 0x2d318d2af7cf5e55 [210(sandboxd)] check_np(0x7ff7b3c28c58) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   59.181872]: filecache_entry_set_syspolicy_locked: invalidating <ptr>filecache_entry_set_syspolicy_locked: invalidating <ptr>filecache_entry_set_syspolicy_locked: invalidating <ptr>shared_region: 0x2d318d2af7c9f8bd [192(iconservicesd)] check_np(0x7ff7b6c82be8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   59.239539]: shared_region: 0x2d318d2af7c9f8bd [192(iconservicesd)] check_np(0x7ff7b6c81b98) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   59.280721]: Sandbox apply: notifyd[207] <bytes>filecache_entry_set_syspolicy_locked: invalidating <ptr>Sandbox apply: distnoted[202] <bytes>AppleCredentialManagerUserClient: start: SUID=-1.
+Dec  1 00:12:40 localhost kernel[0]: [   59.388702]: ACMTRM: _onDaemonStartedInBaseSystem: exiting with no task.
+Dec  1 00:12:40 localhost kernel[0]: [   59.535901]: shared_region: 0x2d318d2af7ccb3ed [212(xpcproxy)] check_np(0x7ff7ba194d08) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost kernel[0]: [   59.536307]: shared_region: 0x2d318d2af7ccb3ed [212(xpcproxy)] check_np(0x7ff7ba193cb8) vm_shared_region_start_address() failed
+Dec  1 00:12:40 localhost lightsoutmanagementRecoveryOSd[184]: Failed to find entry arm-io in device plane
+Dec  1 00:12:40 localhost syslogd[194]: ASL Sender Statistics
+Dec  1 00:12:41 localhost configd[179]: [loading] dlsym cannot find symbol stop_EAPOLController in CFBundle 0x600000c70000 </System/Library/SystemConfiguration/EAPOLController.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost configd[179]: [loading] dlsym cannot find symbol stop in CFBundle 0x600000c70000 </System/Library/SystemConfiguration/EAPOLController.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost kernel[0]: [   59.710645]: shared_region: 0x2d318d2af7c658bd [213(xpcproxy)] check_np(0x7ff7b5df9cc8) vm_shared_region_start_address() failed
+Dec  1 00:12:41 localhost kernel[0]: shared_region: 0x2d318d2af7c658bd [213(xpcproxy)] check_np(0x7ff7b5dfad18) vm_shared_region_start_address() failed
+Dec  1 00:12:41 localhost o
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_connection_options in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_ContextRelease in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_create_connection_options in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_locate_service in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_NodeCopyDetails in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_NodeCopySubnodeNames in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_NodeCopySupportedAttributes in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_NodeCopySupportedRecordTypes in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_NodeCopyUnreachableSubnodeNames in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_NodeCreateWithNameAndOptions in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_NodeCreateWithName in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_NodeCustomFunction in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_NodeRelease in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_parse_dynamic_destination in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_RecordCopyPolicies in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_recorddelete_auth in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_SessionCopyNodeNames in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_SessionCreate in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:41 localhost opendirectoryd[195]: [loading] dlsym cannot find symbol odm_SessionRelease in CFBundle 0x6000019b8000 </System/Library/OpenDirectory/Modules/PlistFile.bundle> (bundle, loaded): <private>
+Dec  1 00:12:50 --- last message repeated 1 time ---
+Dec  1 00:12:50 Mac-Pro kernel[0]: 
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.090676]: PMRD: power event 5 args 0x2d318d262bccbb55 0x0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.090890]: X86PlatformPlugin::configResourceCallback - DeepSleep is not supported!
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.090903]: X86PlatformPlugin::configResourceCallback - DeepSleep is not supported!
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.091502]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 10
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.091516]: PMRD: setAggressiveness(0) kPMMinutesToDim = 10
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.092994]: [AGPM][INFO ][CONTROLLER  ][start                   ] Entered AGPMController::start() 
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.093091]: [AGPM][INFO ][CONTROLLER  ][start                   ] init fSlotControl, fSlotControl = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.093206]: [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] machines_dict->getObject(modelName MacPro7,1)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.093282]: [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] gpuDict VGA
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.093359]: [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] build gpuDict by GPU VGA.
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.093499]: [AGPM][WARN ][CONTROLLER  ][createAGPMClass         ] GPU = VGA unknownPlatform (no matching vendor_id+device_id or GPU name); don't create AGPM class
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.093612]: [AGPM][ERROR][CONTROLLER  ][FindSlot                ] slot id not found!
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.093703]: [AGPM][INFO ][CONTROLLER  ][start                   ] fIsExternalGPU 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.093819]: [AGPM][ERROR][CONTROLLER  ][start                   ] start() failed. GPU = VGA fSlotID is invalid -1!
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.093921]: [AGPM][INFO ][CONTROLLER  ][start                   ] Exited AGPMController::start()
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.093954]: PMRD: power event 5 args 0x2d318d262bccbb55 0x0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.094623]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 10
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.094642]: PMRD: setAggressiveness(0) kPMMinutesToDim = 10
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.096676]: PMRD: power event 5 args 0x2d318d262bccbb55 0x0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.097185]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 10
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.097201]: PMRD: setAggressiveness(0) kPMMinutesToDim = 10
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.098971]: PMRD: power event 5 args 0x2d318d262bccbb55 0x0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.099401]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 10
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.099418]: PMRD: setAggressiveness(0) kPMMinutesToDim = 10
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.100047]: +- AppleHDADriver::layoutLoadCallback ( <ptr>, 1, 0, <ptr> , 895 )
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.101888]: + IOAudioDevice[<ptr>]::start(<ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.101901]: +-IOAudioDevice[<ptr>]::initHardware(<ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.101903]: + IOAudioDevice[<ptr>]::setDeviceName(<ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.101907]: - IOAudioDevice[<ptr>]::setDeviceName(<ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.101908]: + IOAudioDevice[<ptr>]::setDeviceShortName(<ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.101910]: - IOAudioDevice[<ptr>]::setDeviceShortName(<ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.101911]: + IOAudioDevice[<ptr>]::setManufacturerName(<ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.101913]: - IOAudioDevice[<ptr>]::setManufacturerName(<ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.102711]: + IOAudioEngine[<ptr>]::init(0)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.102717]:   properties(0) == NULL
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.102740]: +-IOAudioEngine[<ptr>]::setState(0x0. oldState=0)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.102744]: - IOAudioEngine[<ptr>]::init(0)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.104361]: + IOAudioEngine[<ptr>]::init(0)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.104365]:   properties(0) == NULL
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.104379]: +-IOAudioEngine[<ptr>]::setState(0x0. oldState=0)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.104381]: - IOAudioEngine[<ptr>]::init(0)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.108564]: + IOAudioEngine[<ptr>]::start(<ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.108568]: + IOAudioEngine[<ptr>]::start(<ptr>, <ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.108571]: +-IOAudioEngine[<ptr>]::initHardware(<ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.108727]: +-IOAudioEngine[<ptr>]::setSampleRate(<ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114081]: + IOAudioEngine[<ptr>]::addAudioStream(<ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114102]: - IOAudioEngine[<ptr>]::addAudioStream(<ptr>) returns 0x0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114103]: + IOAudioStream[<ptr>]::validateFormat(<ptr>, 0, <ptr>)
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114104]:   4: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114105]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114106]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114107]:   16: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114107]:   16: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114108]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114109]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114110]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114110]:   4: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114111]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114111]:   16: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114112]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114112]:   16: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114113]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114113]:   4: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114114]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114114]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114115]:   16: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114115]:   16: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114116]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114116]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114117]:   4: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114118]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114118]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114119]:   20: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114120]:   32: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114121]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114122]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114122]:   4: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114123]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114124]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114124]:   20: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114125]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114125]:   32: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114126]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114127]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114127]:   4: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114128]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114128]:   20: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114129]:   32: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114130]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114130]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114131]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114131]:   4: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114132]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114132]:   24: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114133]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114133]:   32: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114134]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114134]:   4: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114135]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114135]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114136]:   24: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114137]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114137]:   32: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114138]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114138]:   4: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114139]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114139]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114140]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114140]:   24: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114140]:   32: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114141]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114142]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114142]:   2: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114143]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114143]:   16: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114144]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114144]:   16: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114145]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114145]:   2: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114146]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114147]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114147]:   16: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114148]:   16: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114149]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114149]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114150]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114150]:   2: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114151]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114152]:   16: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114152]:   16: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114153]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114154]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114154]:   2: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114155]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114155]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114156]:   20: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114157]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114157]:   32: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114158]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114158]:   2: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114159]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114159]:   0x73696e74: streamFormat->fNumericRepresentation = 0x73696e74
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114160]:   20: streamFormat->fBitDepth = 24
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114160]:   32: streamFormat->fBitWidth = 32
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114161]:   0: streamFormat->fAlignment = 0
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114161]:   1: streamFormat->fByteOrder = 1
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114162]:   0x6c70636d: streamFormat->fSampleFormat = 0x6c70636d
+Dec  1 00:12:50 Mac-Pro kernel[0]: [   69.114162]:   2: streamFormat->fNumChannels = 2
+Dec  1 00:12:50 Mac-Pro kernelmanagerd[190]: Error occurred while handling request RequestResource(arguments: Optional(["CFBundleIdentifier": com.apple.driver.AppleHDA, "Name": layout7.xml.zlib, "Request Tag": 1])): Deserialization failed: Received an unexpected null/empty response for request: 20373 bytes
+Dec  1 00:12:50 Mac-Pro kernelmanagerd[190]: Error occurred while handling request RequestResource(arguments: Optional(["CFBundleIdentifier": com.apple.driver.AppleHDA, "Name": Platforms.xml.zlib, "Request Tag": 2])): Deserialization failed: Received an unexpected null/empty response for request: 20169 bytes
+Dec  1 00:12:50 Mac-Pro kernelmanagerd[190]: Error occurred while handling request RequestResource(arguments: Optional(["Name": Mac-27AD2F918AE68F61.plist, "Request Tag": 0, "CFBundleIdentifier": com.apple.driver.X86PlatformPlugin])): Deserialization failed: Received an unexpected null/empty response for request: 20113 bytes
+Dec  1 00:12:50 Mac-Pro kernelmanagerd[190]: helper could not generate load report: <XPCKMError: 0x600002bdd3e0>
+Dec  1 00:12:50 Mac-Pro kernelmanager_helper[317]: Could not process load notification in helper: Could not find: Did not find identifier (as.vit9696.VirtualSMC) in helper to process load notification
+Dec  1 00:12:50 Mac-Pro kernelmanager_helper[317]: Could not process load notification in helper: Could not find: Did not find identifier (com.insanelymac.LucyRTL8125Ethernet) in helper to process load notification
+Dec  1 00:12:50 Mac-Pro powerd[180]: [batteryhealth] Invalid battery data
+Dec  1 00:12:52 --- last message repeated 3 times ---
+Dec  1 00:12:52 Mac-Pro coreservicesd[253]: [sharedcache] _SCUniverseAllocateAndInitSegment Unexpectedly, 2/0 segment=0x2400001513
+Dec  1 00:12:52 Mac-Pro iconservicesagent[367]: [access] send_message_with_reply_sync(): XPC_ERROR_CONNECTION_INVALID for message 0x600002355380
+Dec  1 00:12:52 Mac-Pro iconservicesagent[367]: [access] TCCAccessRequest_block_invoke: Connection invalid
+Dec  1 00:12:52 Mac-Pro iconservicesagent[367]: [api] No accelerated OpenGL renderer available.
+Dec  1 00:12:52 Mac-Pro iconservicesagent[367]: [api] No Metal renderer available.
+Dec  1 00:12:52 Mac-Pro iconservicesagent[367]: [default] failed to resolve server port
+Dec  1 00:12:52 Mac-Pro iconservicesagent[367]: [default] Invalid display 0x00000000
+Dec  1 00:12:52 Mac-Pro iconservicesagent[367]: [default] Server root port lookup error at fallback - bootstrap: not privileged
+Dec  1 00:12:52 Mac-Pro iconservicesagent[367]: [default] Server root port lookup error - bootstrap: not privileged
+Dec  1 00:12:52 Mac-Pro iconservicesagent[367]: [default] This user is not allowed access to the window system right now.
+Dec  1 00:12:52 Mac-Pro kernel[0]: [   70.614462]: <dict ID="0"><key>IORegistryEntryID</key><integer size="64" ID="1">0x100000582</integer><key>IOName</key><string ID="2">AppleUserUSBHostHIDDevice</string><key>Transport</key><string ID="3">USB</string><key>VendorID</key><integer size="64" ID="4">0x3837</integer><key>ProductID</key><integer size="64" ID="5">0x4245</integer><key>VersionNumber</key><integer size="64" ID="6">0x271</integer><key>Manufacturer</key><string ID="7">YJX-CHIP</string><key>Product</key><string ID="8">MCHOSE G3 V2</string><key>LocationID</key><integer size="32" ID="9">0x300000</integer><key>CountryCode</key><integer size="64" ID="10">0x21</integer><key>SerialNumber</key><string ID="11">D1K_251010b271_S72V1</string><key>ReportDescriptor</key><data ID="12">BgH/CRChARUAJv8AGQEpCJVAdQiBAhkBKQiRAsA=</data></dict>
+Dec  1 00:12:52 Mac-Pro kernel[0]: [   70.614504]: <dict ID="0"><key>IORegistryEntryID</key><integer size="64" ID="1">0x100000582</integer><key>IOName</key><string ID="2">AppleUserUSBHostHIDDevice</string><key>Transport</key><string ID="3">USB</string><key>VendorID</key><integer size="64" ID="4">0x3837</integer><key>ProductID</key><integer size="64" ID="5">0x4245</integer><key>VersionNumber</key><integer size="64" ID="6">0x271</integer><key>Manufacturer</key><string ID="7">YJX-CHIP</string><key>Product</key><string ID="8">MCHOSE G3 V2</string><key>LocationID</key><integer size="32" ID="9">0x300000</integer><key>CountryCode</key><integer size="64" ID="10">0x21</integer><key>SerialNumber</key><string ID="11">D1K_251010b271_S72V1</string><key>ReportDescriptor</key><data ID="12">BgH/CRChARUAJv8AGQEpCJVAdQiBAhkBKQiRAsA=</data></dict>
+Dec  1 00:12:52 Mac-Pro kernel[0]: [   70.614617]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:12:52 Mac-Pro kernel[0]: [   70.614914]: [IOUserUSBHostHIDDevice.cpp:340][0x100000582] inPipe:1  inputReportSize:64 inMaxPacketSize:64 inBufferSize:64
+Dec  1 00:12:52 Mac-Pro kernel[0]: [   70.614944]: [IOUserUSBHostHIDDevice.cpp:383][0x100000582] outPipe:1  outMaxPacketSize:64
+Dec  1 00:12:52 Mac-Pro kernel[0]: [   70.615160]: [AppleUserUSBHostHIDDevice.cpp:126][0x100000582] Start ret: 0x0
+Dec  1 00:12:52 Mac-Pro kernel[0]: [   70.615197]: DK: AppleUserUSBHostHIDDevice-0x100000582::start(IOUSBHostInterface-0x100000350) ok
+Dec  1 00:12:52 Mac-Pro kernel[0]: [   70.615564]: [IOUserUSBHostHIDDevice.cpp:1156][0x100000584] bulk pipe support:0 (reason: vendorID (14391))
+Dec  1 00:12:52 Mac-Pro kernel[0]: [   70.615603]: [IOUserUSBHostHIDDevice.cpp:552][0x100000584] Open interface: 0x10000034d
+Dec  1 00:12:52 Mac-Pro kernel[0]: [   70.617835]: [IOUserUSBHostHIDDevice.cpp:1222][0x100000584] found in pipe (addr:129, type:3)
+Dec  1 00:12:52 Mac-Pro kernel[0]: [   70.621781]: AppleUserUSBHostHIDDevice:0x100000582 creating interfaces
+Dec  1 00:12:52 Mac-Pro kernel[0]: [   70.621820]: IOHIDInterface:0x1000005da start for AppleUserUSBHostHIDDevice:0x100000582
+Dec  1 00:12:52 Mac-Pro kernel[0]: [   70.800243]: shared_region: 0x2d318d2af7a03e55 [369(xpcproxy)] check_np(0x7ff7b108ecc8) vm_shared_region_start_address() failed
+Dec  1 00:12:52 Mac-Pro kernel[0]: shared_region: 0x2d318d2af7a03e55 [369(xpcproxy)] check_np(0x7ff7b108fd18) vm_shared_region_start_address() failed
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Filesystem]:createBucketIndexFile} | unable to write bucket index to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Filesystem_History.txt | error:Error Domain=NSCocoaErrorDomain Code=4 "The folder 
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Filesystem]:makeSureHistoryDirectoryExists} | unable to create base history directory | error:Error Domain=NSCocoaErrorDomain Code=642 "You can
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Filesystem]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Filesystem_History_00.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Filesystem]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Filesystem_History_01.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Filesystem]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Filesystem_History_02.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Filesystem]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Filesystem_History_03.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Filesystem]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Filesystem_History_04.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Filesystem]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Filesystem_History_05.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Filesystem]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Filesystem_History_06.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Filesystem]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Filesystem_History_07.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Filesystem]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Filesystem_History_08.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Filesystem]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Filesystem_History_09.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Locker]:createBucketIndexFile} | unable to write bucket index to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Locker_History.txt | error:Error Domain=NSCocoaErrorDomain Code=4 "The folder 
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Locker]:makeSureHistoryDirectoryExists} | unable to create base history directory | error:Error Domain=NSCocoaErrorDomain Code=642 "You can
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Locker]:recordFormattedHistoryEntry} | unable to
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Locker]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Locker_History_00.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Locker]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Locker_History_01.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Locker]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Locker_History_02.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Locker]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Locker_History_03.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Locker]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Locker_History_04.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [AutoHistory] {AUTO-HISTORY-TRACKER[Locker]:recordFormattedHistoryEntry} | unable to get handle to bucket file:/System/Library/AssetsV2/history/MAAutoAsset_Locker_History_05.log
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [] nehelper sent invalid response: <dictionary: 0x1098d2520> { count = 1, transaction: 0, voucher = 0x0, contents =
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [] NEHelperSettingsSetArray failed with error: 22
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [SU] [RestoreVersion] Init: failed to create restore version when no version string was provided
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [V2] getPlistDictionary: Extracted object for key AnalyticsData is invalid/not a dictionary
+Dec  1 00:12:52 Mac-Pro mobileassetd[315]: [V2] getPlistDictionary: Unable to extract plist object for key AnalyticsData from dict
+Dec  1 00:20:09 --- last message repeated 1 time ---
+Dec  1 00:20:09 --- last message repeated 3 times ---
+Dec  1 00:20:09 Mac-Pro airportd[357]: [] [corewifi] @[507.508359] [iflist] Did NOT find matching WiFi interface after interface list refresh (name=(null), role=undefined/infra, uuid=6E7ED)
+Dec  1 00:20:09 Mac-Pro BlueTool[375]: [BlueTool] Could not find btaddress param
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [ExposureNotification] Failed to set tek buffer, res = -65001
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [ExposureNotification] readTEKsFromKeychain empty kContactTracingTEKBuffer, will generate a new TEK when advertising starts
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.Audio] Stack not started, cannot register for role change callbacks
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.Core] Error getting Application State for <private>: <private>, 3
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.Core] LMP Routing is disabled
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.Core] [MacUserClient][kSetBTLPOffTrapID] -- IOConnectTrap0 (kSetBTLPOffTrapID) returned 0xE00002C7 error -- HIDShim
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.Core] [MacUserClient][SetBTPUTrap] -- IOConnectTrap0 (kSetBTPUTrapID) returned 0xE00002C7 error -- HIDShim
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.Core] [PowerManager][powerOn] -- MacUserClient::getInstance()->SetBTLPOffTrap() failed
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.Core] [PowerManager][powerOn] -- MacUserClient::getInstance()->SetBTPUTrap() failed
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.LE.Security] Generating new Cloud Nonce
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.LE.Security] Generating new encryption root
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.LE.Security] Generating new identity root
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.LE.Security] Generating new local static random
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.Security] _BTKCGetDataCopy returned -25300
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.Security] CFMutableDictionaryRef BT::_BTKCGetDataCopy(OSStatus *, const char *, CFStringRef, bool, BTAddress) - keychain is unavailable in basesystem
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [Server.Security] OSStatus BT::_BTKCSetData(const char *, const char *, CFMutableDictionaryRef, CFStringRef, bool, BTAddress, bool, bool) - keychain is unavailable in basesystem
+Dec  1 00:20:09 Mac-Pro bluetoothd[441]: [User Defaults] Couldn't write values for keys (
+Dec  1 00:20:09 Mac-Pro cfprefsd[212]: [cfprefsd] rejecting write of key(s) defaultAirplaneModePowerState in { com.apple.BTServer, root, kCFPreferencesAnyHost, /var/root/Library/Preferences/com.apple.BTServer.plist, managed: 0 } from process 441 (bluetoothd) because Path not accessible
+Dec  1 00:20:09 Mac-Pro cfprefsd[212]: [cfprefsd] rejecting write of key(s) defaultPoweredState in { com.apple.BTServer, root, kCFPreferencesAnyHost, /var/root/Library/Preferences/com.apple.BTServer.plist, managed: 0 } from process 441 (bluetoothd) because Path not accessible
+Dec  1 00:20:09 Mac-Pro cfprefsd[212]: [cfprefsd] rejecting write of key(s) MajorOSVersion in { com.apple.BTServer, root, kCFPreferencesAnyHost, /var/root/Library/Preferences/com.apple.BTServer.plist, managed: 0 } from process 441 (bluetoothd) because Path not accessible
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.479879]: PMRD: changePowerStateWithTagToPriv(ON_STATE, 820008)
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.479900]: PMRD: PowerChangeOverride (ON_STATE->ON_STATE, f, 0x2) tag 0x820008
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.479905]: PMRD: PowerChangeDone: ON_STATE->ON_STATE
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.481311]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 10
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.481618]: PMRD: aggressiveness changed: system 0->10, display 10
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.481628]: PMRD: idle time -> 0 ms (ena 1)
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.481633]: PMRD: idle sleep timer enabled
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.481905]: **** [IOBluetoothHCIUserClient][SetBTLPOffWL] -- mBluetoothFamily->mACPIMethods->SetBTLP (OFF) returned 0xE00002C7 error
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.482050]: **** [IOBluetoothHCIUserClient][SetBTLPOffWL] -- mBluetoothFamily->mACPIMethods->SetBTLP (OFF) returned 0xE00002C7 error
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.482433]: **** [IOBluetoothHCIUserClient][SetBTPUWL] -- mBluetoothFamily->mACPIMethods->SetBTPU() returned 0xE00002C7 error
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.482569]: **** [IOBluetoothHCIUserClient][SetBTPUWL] -- mBluetoothFamily->mACPIMethods->SetBTPU() returned 0xE00002C7 error
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.483602]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.483841]: PMRD: aggressiveness changed: system 10->0, display 10
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.483851]: PMRD: idle time -> 0 ms (ena 0)
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.483855]: PMRD: idle sleep timer disabled
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.483861]: PMRD: changePowerStateWithTagToPriv(ON_STATE, 830008)
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.483874]: PMRD: PowerChangeOverride (ON_STATE->ON_STATE, f, 0x2) tag 0x830008
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.483878]: PMRD: PowerChangeDone: ON_STATE->ON_STATE
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.485119]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 10
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.485394]: PMRD: aggressiveness changed: system 0->10, display 10
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.485403]: PMRD: idle time -> 0 ms (ena 1)
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.485407]: PMRD: idle sleep timer enabled
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.487436]: "AppleKeyStore":7825:441: unexpected session uid: -1 requested by: bluetoothd (441)
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.487455]: "AppleKeyStore":12667:441: operation failed (sel: 7 ret: e00002c2, -1)
+Dec  1 00:20:09 Mac-Pro kernel[0]: [  507.487811]: "AppleKeyStore":12667:441: operation failed (sel: 7 ret: e00002f0, -1)
+Dec  1 00:20:09 Mac-Pro kernel[0]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:09 Mac-Pro runningboardd[255]: [jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(0) returned -1 22 (Invalid argument)
+Dec  1 00:20:09 Mac-Pro runningboardd[255]: [jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(-1) returned -1 22 (Invalid argument)
+Dec  1 00:20:09 Mac-Pro runningboardd[255]: [process] Kernel call to get coalition roles for PID 441, resource coalition id: 73, jetsam coalition id: 74, failed: ret -1, errno 2.
+Dec  1 00:20:10 Mac-Pro diagnosticservicesd[408]: [general] Unable to parse payload for <private> in namespace DIAGNOSTIC_PATTERN_MATCHING_CRASH as type CrashPatternDefinition
+Dec  1 00:20:10 Mac-Pro kernel[0]: [  508.174570]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:10 Mac-Pro kernel[0]: [  508.674717]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:10 Mac-Pro kernel[0]: [  508.934641]: Corpse released, count at 0
+Dec  1 00:20:10 Mac-Pro kernel[0]: [  508.942804]: hfs: set VeryLowDisk: vol:untitled, freeblks:4, dangerlimit:5
+Dec  1 00:20:10 Mac-Pro kernel[0]: [  508.943961]: hfs: clear VeryLowDisk: vol:untitled, freeblks:6, dangerlimit:5
+Dec  1 00:20:10 Mac-Pro KernelEventAgent[205]: [general log] <private> <private>
+Dec  1 00:20:10 Mac-Pro osanalyticshelper[409]: Sandbox extension token was missing.
+Dec  1 00:20:10 Mac-Pro ReportCrash[404]: [general] Encountered write failure 28 No space left on device
+Dec  1 00:20:11 --- last message repeated 1 time ---
+Dec  1 00:20:11 Mac-Pro kernel[0]: [  509.174784]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:11 Mac-Pro kernel[0]: [  509.674900]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:12 Mac-Pro kernel[0]: [  510.174932]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:12 Mac-Pro kernel[0]: [  510.675032]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:13 Mac-Pro kernel[0]: [  511.175074]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:13 Mac-Pro kernel[0]: [  511.675169]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:14 Mac-Pro kernel[0]: [  512.175223]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:14 Mac-Pro kernel[0]: [  512.675312]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:15 Mac-Pro kernel[0]: [  513.175365]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:15 Mac-Pro kernel[0]: [  513.675450]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:15 Mac-Pro RecoveryOS Agent[384]: [Window] Dock connection error: Connection invalid
+Dec  1 00:20:15 Mac-Pro Recovery Springboard[395]: [Window] Dock connection error: Connection invalid
+Dec  1 00:20:16 Mac-Pro kernel[0]: [  514.175517]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:16 Mac-Pro kernel[0]: [  514.675594]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:17 Mac-Pro kernel[0]: [  515.175662]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:17 Mac-Pro kernel[0]: [  515.675738]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:18 Mac-Pro kernel[0]: [  516.175801]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:18 Mac-Pro kernel[0]: [  516.675868]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:19 Mac-Pro kernel[0]: [  517.175920]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:19 Mac-Pro kernel[0]: [  517.675968]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:20:19 Mac-Pro KeyRecoveryAssistant[397]: [Window] Dock connection error: Connection invalid
+Dec  1 00:20:20 Mac-Pro kernel[0]: [  518.176035]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageCl
+Dec  1 00:24:30 Mac-Pro airportd[357]: [] [corewifi] @[768.951872] [iflist] Did NOT find matching WiFi interface after interface list refresh (name=(null), role=undefined/infra, uuid=022F3)
+Dec  1 00:24:30 Mac-Pro airportd[357]: [] [corewifi] @[768.953534] [iflist] Did NOT find matching WiFi interface after interface list refresh (name=(null), role=undefined/infra, uuid=139A3)
+Dec  1 00:24:30 Mac-Pro kernel[0]: [  768.949015]: **** [IOBluetoothFamily][RemoveHIDShimSharedMemoryRingBuffers] -- Removed output shared memory for HIDShim
+Dec  1 00:24:30 Mac-Pro kernel[0]: [  768.949041]: **** [IOBluetoothFamily][DetachUserClients] -- HIDShim userclient has been terminated
+Dec  1 00:24:30 Mac-Pro kernel[0]: [  768.955698]: shared_region: 0x2d318d2af7c23e55 [461(xpcproxy)] check_np(0x7ff7b2168d18) vm_shared_region_start_address() failed
+Dec  1 00:24:30 Mac-Pro kernel[0]: [  768.956383]: shared_region: 0x2d318d2af7c23e55 [461(xpcproxy)] check_np(0x7ff7b2167cc8) vm_shared_region_start_address() failed
+Dec  1 00:24:30 Mac-Pro Language Chooser[390]: [CoreBluetooth] XPC connection interrupted, resetting
+Dec  1 00:24:30 Mac-Pro locationd[200]: [CBAdvertiser] ### Interrupted
+Dec  1 00:24:31 --- last message repeated 1 time ---
+Dec  1 00:24:31 Mac-Pro airportd[357]: [] [corewifi] @[770.013549] [iflist] Did NOT find matching WiFi interface after interface list refresh (name=(null), role=undefined/infra, uuid=E5E2E)
+Dec  1 00:24:31 Mac-Pro BlueTool[375]: [BlueTool] Could not find btaddress param
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [ExposureNotification] Failed to set tek buffer, res = -65001
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [ExposureNotification] readTEKsFromKeychain empty kContactTracingTEKBuffer, will generate a new TEK when advertising starts
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [logging-persist] cannot open file at line 49362 of [1b37c146ee]
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [logging-persist] os_unix.c:49363: (2) open(/Library/Bluetooth/com.apple.MobileBluetooth.ledevices.paired.db) - No such file or directory
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.AppRestoration] No restoration data to read
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.AppRestoration] Reading state restoration data failed with error Error Domain=NSCocoaErrorDomain Code=642 "You can
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Audio] Stack not started, cannot register for role change callbacks
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.BTDaemon] RegulatoryDomain RDEstimate not available
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Coex] WirelessCoexManager not available, not checking in
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Coex] WirelessCoexManager not available, not creating service
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Core] Could not create directory with error Error Domain=NSCocoaErrorDomain Code=642 UserInfo={NSFilePath=/Library/Bluetooth/Library/Preferences/, NSURL=<private>, NSUnderlyingError=0x600003f6b2a0 {Error Domain=NSPOSIXErrorDomain Code=30}}
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Core] [MacUserClient][kSetBTLPOffTrapID] -- IOConnectTrap0 (kSetBTLPOffTrapID) returned 0xE00002C7 error -- HIDShim
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Core] [MacUserClient][SetBTRBOffTrap] -- IOConnectTrap0 (kSetBTRBOffTrapID) returned 0xE00002C7 error -- HIDShim
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Core] [MacUserClient][SetBTRSTrap] -- IOConnectTrap0 (kSetBTRSTrapID) returned 0xE00002C7 error -- HIDShim
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Core] No keys in device cache, creating a new directory for CFPrefs for com.apple.MobileBluetooth.devices
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Core] PurpleMetrics not available
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Core] SystemSettings::isROMBoot false
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.LE] Could not create directory at path "<private>" with error You can
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.LE] Failed to create 'paired devices' cache at "<private>" with error 14 (unable to open database file, 14)
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.LE] Failed to load device caches - device information will not be persisted
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.LE] Failed to load 'paired devices' cache
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.LE.Security] Generating new Cloud Nonce
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.LE.Security] Generating new encryption root
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.LE.Security] Generating new identity root
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.LE.Security] Generating new local static random
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Security] _BTKCGetDataCopy returned -25300
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Security] CFMutableDictionaryRef BT::_BTKCGetDataCopy(OSStatus *, const char *, CFStringRef, bool, BTAddress) - keychain is unavailable in basesystem
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Security] NSDictionary<NSUUID *,NSNumber *> *BT::_BTKCGetAllLEAddressesAndUuidsFromService(CFStringRef, bool, int, BTAddress) - keychain is unavailable in basesystem
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [Server.Security] OSStatus BT::_BTKCSetData(const char *, const char *, CFMutableDictionaryRef, CFStringRef, bool, BTAddress, bool, bool) - keychain is unavailable in basesystem
+Dec  1 00:24:31 Mac-Pro bluetoothd[461]: [User Defaults] Couldn't write values for keys (
+Dec  1 00:24:31 Mac-Pro cfprefsd[212]: [cfprefsd] rejecting write of key(s) OSBuildVersion in { com.apple.BTServer, root, kCFPreferencesAnyHost, /var/root/Library/Preferences/com.apple.BTServer.plist, managed: 0 } from process 461 (bluetoothd) because Path not accessible
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  769.220902]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  769.454846]: shared_region: 0x2d318d2af7a393ed [461(bluetoothd)] check_np(0x7ff7bf85ec88) vm_shared_region_start_address() failed
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  769.455549]: shared_region: 0x2d318d2af7a393ed [461(bluetoothd)] check_np(0x7ff7bf85dc38) vm_shared_region_start_address() failed
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  769.721061]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.003884]: "AppleKeyStore":7825:461: unexpected session uid: -1 requested by: bluetoothd (461)
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.003909]: "AppleKeyStore":12667:461: operation failed (sel: 7 ret: e00002c2, -1)
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.035203]: **** [IOBluetoothFamily][newUserClient] -- created userclient for HIDShim
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.035339]: **** [IOBluetoothFamily][AddHCIEventNotification] -- Added notification port for HIDShim
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.035470]: **** [IOBluetoothFamily][CreateHIDShimSharedMemoryRingBuffer] -- Created input shared memory for HIDShim
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.035520]: **** [IOBluetoothFamily][CreateHIDShimSharedMemoryRingBuffer] -- Created output shared memory for HIDShim
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.036423]: **** [IOBluetoothHCIUserClient][SetBTRBOffWL] -- mBluetoothFamily->mACPIMethods->SetBTRB (OFF) returned 0xE00002C7 error
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.036581]: **** [IOBluetoothHCIUserClient][SetBTRBOffWL] -- mBluetoothFamily->mACPIMethods->SetBTRB (OFF) returned 0xE00002C7 error
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.036704]: **** [IOBluetoothHCIUserClient][SetBTLPOffWL] -- mBluetoothFamily->mACPIMethods->SetBTLP (OFF) returned 0xE00002C7 error
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.036860]: **** [IOBluetoothHCIUserClient][SetBTLPOffWL] -- mBluetoothFamily->mACPIMethods->SetBTLP (OFF) returned 0xE00002C7 error
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.036982]: **** [IOBluetoothHCIUserClient][SetBTRSWL] -- mBluetoothFamily->mACPIMethods->SetBTRS() returned 0xE00002C7 error
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.037129]: **** [IOBluetoothHCIUserClient][SetBTRSWL] -- mBluetoothFamily->mACPIMethods->SetBTRS() returned 0xE00002C7 error
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.089700]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.090242]: PMRD: aggressiveness changed: system 10->0, display 10
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.090258]: PMRD: idle time -> 0 ms (ena 0)
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.090263]: PMRD: idle sleep timer disabled
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.090270]: PMRD: changePowerStateWithTagToPriv(ON_STATE, a20008)
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.090298]: PMRD: PowerChangeOverride (ON_STATE->ON_STATE, f, 0x2) tag 0xa20008
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.090304]: PMRD: PowerChangeDone: ON_STATE->ON_STATE
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.091584]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 10
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.091957]: **** [IOBluetoothHCIUserClient][SetBTLPOffWL] -- mBluetoothFamily->mACPIMethods->SetBTLP (OFF) returned 0xE00002C7 error
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.091963]: PMRD: aggressiveness changed: system 0->10, display 10
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.091975]: PMRD: idle time -> 0 ms (ena 1)
+Dec  1 00:24:31 Mac-Pro kernel[0]: [  770.091979]: PMRD: idle sleep timer 
+Dec  1 00:24:31 Mac-Pro runningboardd[255]: [jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(0) returned -1 22 (Invalid argument)
+Dec  1 00:24:31 Mac-Pro runningboardd[255]: [jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(-1) returned -1 22 (Invalid argument)
+Dec  1 00:25:20 --- last message repeated 1 time ---
+Dec  1 00:25:20 Mac-Pro airportd[357]: [] [corewifi] @[819.074694] [iflist] Did NOT find matching WiFi interface after interface list refresh (name=(null), role=undefined/infra, uuid=81388)
+Dec  1 00:25:20 Mac-Pro BlueTool[375]: [BlueTool] Could not find btaddress param
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [ExposureNotification] Failed to set tek buffer, res = -65001
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [ExposureNotification] readTEKsFromKeychain empty kContactTracingTEKBuffer, will generate a new TEK when advertising starts
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [logging-persist] cannot open file at line 49362 of [1b37c146ee]
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [logging-persist] os_unix.c:49363: (2) open(/Library/Bluetooth/com.apple.MobileBluetooth.ledevices.paired.db) - No such file or directory
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.AppRestoration] No restoration data to read
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.AppRestoration] Reading state restoration data failed with error Error Domain=NSCocoaErrorDomain Code=642 "You can
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Audio] Stack not started, cannot register for role change callbacks
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.BTDaemon] RegulatoryDomain RDEstimate not available
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Coex] WirelessCoexManager not available, not checking in
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Coex] WirelessCoexManager not available, not creating service
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Core] Could not create directory with error Error Domain=NSCocoaErrorDomain Code=642 UserInfo={NSFilePath=/Library/Bluetooth/Library/Preferences/, NSURL=<private>, NSUnderlyingError=0x6000032ee460 {Error Domain=NSPOSIXErrorDomain Code=30}}
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Core] [MacUserClient][kSetBTLPOffTrapID] -- IOConnectTrap0 (kSetBTLPOffTrapID) returned 0xE00002C7 error -- HIDShim
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Core] [MacUserClient][SetBTRBOffTrap] -- IOConnectTrap0 (kSetBTRBOffTrapID) returned 0xE00002C7 error -- HIDShim
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Core] [MacUserClient][SetBTRSTrap] -- IOConnectTrap0 (kSetBTRSTrapID) returned 0xE00002C7 error -- HIDShim
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Core] No keys in device cache, creating a new directory for CFPrefs for com.apple.MobileBluetooth.devices
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Core] PurpleMetrics not available
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Core] SystemSettings::isROMBoot false
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.LE] Could not create directory at path "<private>" with error You can
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.LE] Failed to create 'paired devices' cache at "<private>" with error 14 (unable to open database file, 14)
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.LE] Failed to load device caches - device information will not be persisted
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.LE] Failed to load 'paired devices' cache
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.LE.Security] Generating new Cloud Nonce
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.LE.Security] Generating new encryption root
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.LE.Security] Generating new identity root
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.LE.Security] Generating new local static random
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Security] _BTKCGetDataCopy returned -25300
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Security] CFMutableDictionaryRef BT::_BTKCGetDataCopy(OSStatus *, const char *, CFStringRef, bool, BTAddress) - keychain is unavailable in basesystem
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Security] NSDictionary<NSUUID *,NSNumber *> *BT::_BTKCGetAllLEAddressesAndUuidsFromService(CFStringRef, bool, int, BTAddress) - keychain is unavailable in basesystem
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [Server.Security] OSStatus BT::_BTKCSetData(const char *, const char *, CFMutableDictionaryRef, CFStringRef, bool, BTAddress, bool, bool) - keychain is unavailable in basesystem
+Dec  1 00:25:20 Mac-Pro bluetoothd[464]: [User Defaults] Couldn't write values for keys (
+Dec  1 00:25:20 Mac-Pro cfprefsd[212]: [cfprefsd] rejecting write of key(s) OSBuildVersion in { com.apple.BTServer, root, kCFPreferencesAnyHost, /var/root/Library/Preferences/com.apple.BTServer.plist, managed: 0 } from process 464 (bluetoothd) because Path not accessible
+Dec  1 00:25:20 Mac-Pro Installer Progress[191]: [Window] Dock connection error: Connection invalid
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  818.682437]: shared_region: 0x2d318d2af7b72e55 [464(bluetoothd)] check_np(0x7ff7ba191c88) vm_shared_region_start_address() failed
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  818.682936]: shared_region: 0x2d318d2af7b72e55 [464(bluetoothd)] check_np(0x7ff7ba190c38) vm_shared_region_start_address() failed
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  818.730526]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.064898]: "AppleKeyStore":7825:464: unexpected session uid: -1 requested by: bluetoothd (464)
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.064919]: "AppleKeyStore":12667:464: operation failed (sel: 7 ret: e00002c2, -1)
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.088194]: **** [IOBluetoothFamily][newUserClient] -- created userclient for HIDShim
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.088285]: **** [IOBluetoothFamily][AddHCIEventNotification] -- Added notification port for HIDShim
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.088381]: **** [IOBluetoothFamily][CreateHIDShimSharedMemoryRingBuffer] -- Created input shared memory for HIDShim
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.088418]: **** [IOBluetoothFamily][CreateHIDShimSharedMemoryRingBuffer] -- Created output shared memory for HIDShim
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.089154]: **** [IOBluetoothHCIUserClient][SetBTRBOffWL] -- mBluetoothFamily->mACPIMethods->SetBTRB (OFF) returned 0xE00002C7 error
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.089297]: **** [IOBluetoothHCIUserClient][SetBTRBOffWL] -- mBluetoothFamily->mACPIMethods->SetBTRB (OFF) returned 0xE00002C7 error
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.089392]: **** [IOBluetoothHCIUserClient][SetBTLPOffWL] -- mBluetoothFamily->mACPIMethods->SetBTLP (OFF) returned 0xE00002C7 error
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.089527]: **** [IOBluetoothHCIUserClient][SetBTLPOffWL] -- mBluetoothFamily->mACPIMethods->SetBTLP (OFF) returned 0xE00002C7 error
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.089617]: **** [IOBluetoothHCIUserClient][SetBTRSWL] -- mBluetoothFamily->mACPIMethods->SetBTRS() returned 0xE00002C7 error
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.089745]: **** [IOBluetoothHCIUserClient][SetBTRSWL] -- mBluetoothFamily->mACPIMethods->SetBTRS() returned 0xE00002C7 error
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.127148]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.127579]: PMRD: aggressiveness changed: system 10->0, display 10
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.127593]: PMRD: idle time -> 0 ms (ena 0)
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.127598]: PMRD: idle sleep timer disabled
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.127605]: PMRD: changePowerStateWithTagToPriv(ON_STATE, a80008)
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.127626]: PMRD: PowerChangeOverride (ON_STATE->ON_STATE, f, 0x2) tag 0xa80008
+Dec  1 00:25:20 Mac-Pro kernel[0]: [  819.127635]: PMRD: PowerChangeDone: ON_STATE->ON_STATE
+Dec  1 00:25:20 Mac-Pro Language Chooser[390]: [Window] Dock connection error: Connection invalid
+Dec  1 00:25:20 Mac-Pro runningboardd[255]: [jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(0) returned -1 22 (Invalid argument)
+Dec  1 00:25:20 Mac-Pro runningboardd[255]: [jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(-1) returned -1 22 (Invalid argument)

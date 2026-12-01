@@ -60,6 +60,10 @@
     "AppleMCEReporterDisabler": {
       "url": "https://github.com/acidanthera/bugtracker/files/3703498/AppleMCEReporterDisabler.kext.zip",
       "sha256": "470417c4958dd6ecb982182140a6b76cf85f847c15f1b0f6f59617d5abcc5f76"
+    },
+    "ItlXhciKick": {
+      "url": "https://github.com/thanhnndev/ga403wm-hackintosh/releases/download/v1/ItlXhciKick.kext.zip",
+      "sha256": "23c0a189ffc35103e0d72a8304efb2b18f554324cd9b951230030fbf5cf47ec9"
     }
   }
 }

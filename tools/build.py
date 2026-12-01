@@ -58,6 +58,12 @@ KEXTS = [
     # MacPro7,1; this plist-only kext out-matches it for the MacPro7,1/iMacPro1,1 board IDs.
     ("AppleMCEReporterDisabler", "AppleMCEReporterDisabler", "19.0.0", "", "Stops AppleMCEReporter panics on AMD"),
     ("LucyRTL8125Ethernet", "LucyRTL8125Ethernet", "", "", "Realtek RTL8125 2.5GbE"),
+    # Strix Point xHCI has one MSI vector; Apple's driver puts keyboard/mouse/storage transfer
+    # events on interrupter 1, which never raises it, so they wait for the 2.048 s MFINDEX wrap
+    # (key releases ~2 s late = auto-repeat bursts, jumpy pointer, slow installer). This kext
+    # signals Apple's own interrupt event source every 1 ms (public IOKit API, nothing patched).
+    # thanhnndev/ga403wm-hackintosh v1, docs/USB-XHCI-LAG.md; same controllers 1022:151e/f/a/b.
+    ("ItlXhciKick", "ItlXhciKick", "21.0.0", "", "Strix Point xHCI ring-1 events: USB input 2 s late without it"),
     ("itlwm", "itlwm", "", "", "Intel AX200 Wi-Fi (use with the HeliPort app)"),
     ("BlueToolFixup", "BrcmPatchRAM", "21.0.0", "", "Bluetooth stack fix, macOS 12+"),
     ("IntelBluetoothFirmware", "IntelBluetooth", "", "", "Intel AX200 Bluetooth firmware"),
