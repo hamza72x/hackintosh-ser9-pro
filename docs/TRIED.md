@@ -65,6 +65,10 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 | 42 | Full stack built and installed: RADV (Mesa bffd919 + patches + our nmxmap), plugin, translator, Vulkan loader 1.4.369; sandbox rule in a blessed snapshot; SIP 0x0A43 | installed | `gpu/userland.sh`, `gpu/boot-helpers.sh` |
 | 43 | Full-stack test (NMXAccel armed) | ❌ froze during NMXGPU's 4K modeset; NMXAccel had started before it (as in #30) | NMXAccel must not start before NMXAMDFB publishes: patch `nmxaccel-defer-until-fb.py` |
 
+| 44 | Full stack with NMXAccel deferred until NMXAMDFB publishes; re-offer on a thread call | ✅ no freeze; pipe armed (`RADV-IOSurface-copy-to-DCN35`), 4K desktop | layer 2 passes |
+| 45 | `mtlprobe` on that boot | ❌ 0 Metal devices: RADV instance created, `vkEnumeratePhysicalDevices` = 0 | cause: libdrm reads clone-node minors (`0xcc80`) as DRM minors, drops the device; patched (`hx370-libdrm.patch`, `minor()` = low 8 bits) |
+| 46 | Iteration change: watchdog petted by a LaunchDaemon while the gateway answers (sysctl `debug.hx370_wdt_pet`) | built | test boots stay up for live userland work; a freeze still resets |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).

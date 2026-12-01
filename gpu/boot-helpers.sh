@@ -15,6 +15,8 @@
 # local.hx370.nmxaccel-rearm (every boot, after 180 s of uptime): NMXAccel starts only when NVRAM nmxaccel-arm=1 and
 #   consumes the flag (gpu/patches/0002); this puts it back after a boot that stayed up, so a boot that crashes during
 #   the GPU takeover is followed by one without NMXAccel instead of another crash.
+# local.hx370.wdt-pet (GPU test boots only): keeps the chipset watchdog from firing while the network answers (see
+#   gpu/wdtstop/HX370WdtStop.cpp), so a healthy test boot stays up for live userland work over SSH.
 set -euo pipefail
 D=/Library/HX370; LD=/Library/LaunchDaemons
 
@@ -69,7 +71,20 @@ case " $BA " in *" hxtest=1 "*)
   echo "$(date '+%F %T') GPU test boot: consumed nmxamd=1 hxtest=1 (boot-args now: $NEW)" >> /Library/HX370/gpu-oneshot.log ;;
 esac
 EOS
-  sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh"
+  sudo tee "$D/wdt-pet.sh" >/dev/null <<'EOS'
+#!/bin/bash
+# GPU test boots only: restart the chipset watchdog (HX370WdtStop's sysctl) every 20 s while the default gateway
+# answers. A healthy, reachable test boot stays up for live work; a frozen or unreachable one is reset within 300 s.
+/usr/sbin/sysctl -n kern.bootargs | grep -q 'hxtest=1' || exit 0
+while true; do
+  GW=$(/sbin/route -n get default 2>/dev/null | awk '/gateway:/{print $2}')
+  if [ -n "$GW" ] && /sbin/ping -c1 -t2 "$GW" >/dev/null 2>&1; then
+    /usr/sbin/sysctl -w debug.hx370_wdt_pet=1 >/dev/null 2>&1 && date +%s > /Library/HX370/wdt-pet.last
+  fi
+  sleep 20
+done
+EOS
+  sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh" "$D/wdt-pet.sh"
   for name in ${HX_DAEMONS:-ws-sandbox-dri nmxaccel-rearm gpu-oneshot}; do
     sudo tee "$LD/local.hx370.$name.plist" >/dev/null <<EOP
 <?xml version="1.0" encoding="UTF-8"?>

@@ -3,8 +3,10 @@
 //
 // Normal boot (no "hxtest=1" in boot-args): stop the watchdog at once.
 // GPU test boot ("hxtest=1", set one-shot together with nmxamd=1 and removed again by local.hx370.gpu-oneshot): never
-// stop it. Every test boot ends with a chipset reset after 300 s (WdtArm.efi), frozen or not, so no test can leave the
-// machine stuck without a working network; the result is read afterwards from NMXGPU's NVRAM breadcrumbs.
+// stop it, but let user space restart its 300 s countdown through sysctl debug.hx370_wdt_pet (write any value).
+// The LaunchDaemon local.hx370.wdt-pet does that every 20 s while the default gateway answers a ping, so a test boot
+// that is healthy and reachable over SSH stays up for live work, and one that freezes or loses the network is reset
+// by the chipset within 300 s. Its result is read afterwards from NMXGPU's NVRAM breadcrumbs.
 //
 // Registers (sp5100_tco, tools/wdt.py): watchdog at 0xFEB00000 (alias 0xFED80B00), CONTROL +0 (bit0 start/stop,
 // bit7 trigger), COUNT +4. Stopping = CONTROL with bit0 cleared (tco_timer_stop).
@@ -12,6 +14,8 @@
 #include <IOKit/IOLib.h>
 #include <IOKit/IOMemoryDescriptor.h>
 #include <kern/thread_call.h>
+#include <sys/sysctl.h>
+#include <sys/errno.h>
 
 class HX370WdtStop : public IOService {
     OSDeclareDefaultStructors(HX370WdtStop)
@@ -21,6 +25,7 @@ public:
     void stop(IOService *provider) override;
     static void later(thread_call_param_t p0, thread_call_param_t);
     static bool stopWatchdog(const char *why);
+    static bool pet();
 };
 OSDefineMetaClassAndStructors(HX370WdtStop, IOService)
 
@@ -54,6 +59,33 @@ bool HX370WdtStop::stopWatchdog(const char *why)
     return false;
 }
 
+// restart the countdown: CONTROL with TRIGGER (bit 7) set, only while the watchdog runs (sp5100_tco tco_timer_ping)
+bool HX370WdtStop::pet()
+{
+    static const IOPhysicalAddress bases[] = {0xFEB00000ULL, 0xFED80B00ULL};
+    for (IOPhysicalAddress base : bases) {
+        uint32_t c = 0; IOMemoryMap *m = nullptr;
+        if (!readBase(base, &c, &m)) continue;
+        if (c == 0xFFFFFFFFu) { m->release(); continue; }
+        bool running = c & 1u;
+        if (running) *(volatile uint32_t *)m->getVirtualAddress() = c | 0x80u;
+        m->release();
+        return running;
+    }
+    return false;
+}
+
+static int hxPetHandler SYSCTL_HANDLER_ARGS
+{
+    int v = 0;
+    int err = sysctl_handle_int(oidp, &v, 0, req);
+    if (err || !req->newptr) return err;
+    return HX370WdtStop::pet() ? 0 : ENODEV;
+}
+SYSCTL_PROC(_debug, OID_AUTO, hx370_wdt_pet, CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_LOCKED, nullptr, 0, hxPetHandler, "I",
+            "HX370: restart the FCH watchdog countdown (GPU test boots only)");
+static bool hxPetRegistered;
+
 void HX370WdtStop::later(thread_call_param_t, thread_call_param_t)
 {
     stopWatchdog("GPU test boot healthy for 150 s");
@@ -67,13 +99,15 @@ bool HX370WdtStop::start(IOService *provider)
         stopWatchdog("normal boot");
         return true;
     }
-    IOLog("HX370WdtStop: GPU test boot (hxtest=1): watchdog left running, the chipset resets this boot\n");
+    sysctl_register_oid(&sysctl__debug_hx370_wdt_pet); hxPetRegistered = true;
+    IOLog("HX370WdtStop: GPU test boot (hxtest=1): watchdog left running; debug.hx370_wdt_pet restarts it\n");
     registerService();
     return true;
 }
 
 void HX370WdtStop::stop(IOService *provider)
 {
+    if (hxPetRegistered) { sysctl_unregister_oid(&sysctl__debug_hx370_wdt_pet); hxPetRegistered = false; }
     if (fCall) { thread_call_cancel(fCall); thread_call_free(fCall); fCall = nullptr; }
     IOService::stop(provider);
 }

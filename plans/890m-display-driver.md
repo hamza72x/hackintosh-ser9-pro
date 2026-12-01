@@ -1,6 +1,7 @@
 # Radeon 890M display driver on macOS Tahoe
 
-Status: in progress, started 2026-12-01 (UTC+6). Owner asked for the display driver before the onboard network fix.
+Status: in progress, started 2026-12-01 (UTC+6). Display works (4K through NMXGPU); acceleration is at layer 3 of 6
+(see "Acceleration ladder"). Updated 2026-12-01 18:46 UTC+6.
 
 ## Goal
 
@@ -40,6 +41,46 @@ Licence: PolyForm Noncommercial (personal use is fine). Built binaries stay out 
 4. OpenCore variant: NMXGPU + VFCT kext in `Kernel → Add`, `nmxamd=1`. Boot, read the kernel log (`sender == "NMXGPU"`).
 5. Milestone 1: the 890M lights the M32UC over HDMI at a native mode, WindowServer on the NMX framebuffer.
 6. Phase 2: NMXAccel + Metal plugin + RADV; needs AMFI off and a SIP decision, asked first.
+
+## Acceleration ladder (plan A)
+
+Metal on the 890M is six layers stacked on each other. Each has one test that proves it, and work moves up only when
+the layer below passes, so a failure always points at one layer instead of "the GPU".
+
+| # | Layer | Proof | State (2026-12-01) |
+|---|---|---|---|
+| 1 | NMXGPU kernel driver (Linux amdgpu port) | breadcrumbs reach `hold released`, 4K on the M32UC | ✅ 4 of 6 boots; the other 2 freeze at the first 4K modeset (separate bug, step 7) |
+| 2 | NMXAccel (IOAccelerator) + display pipe | `NMXDisplayPipeArmed = Yes` | ✅ test 4, after the start-after-framebuffer fix |
+| 3 | libdrm finds the GPU (`/dev/dri`) | `drmprobe` lists 1002:150e with a render node | 🔄 bug found: clone-node minors (`0xcc80`) were read as DRM minors; patched |
+| 4 | RADV (Vulkan) creates a device | `vkEnumeratePhysicalDevices` count 1 | ⏳ |
+| 5 | Metal plugin + translator | `mtlprobe` lists a device and its compute kernel returns correct numbers | ⏳ |
+| 6 | WindowServer draws through Metal | CoreDisplay without "Failed to create MetalDevice"; smooth desktop | ⏳ |
+| 7 | Every boot, no test flags | `nmxamd=1` permanent; the modeset freeze fixed | ⏳ |
+
+## Plan B and plan C
+
+- **Plan B: usable without Metal**, if layer 5 or 6 can't carry WindowServer. Keep NMXGPU for real display modes, run
+  the desktop at 2560x1440 or 1920x1080 at 1x (a quarter to a half of the 4K pixels the CPU composites today), reduce
+  transparency and motion, and raise CPU clocks with a CPPC driver (3.2 GHz today, up to 5.1 GHz). Smoother, but still
+  no Metal for apps.
+- **Plan C: other hardware**, if real Metal is a must and plan A fails. No other driver exists for this GPU: Apple's
+  AMD drivers stop at RDNA2 (gfx10.3) and the 890M is RDNA3.5 (gfx1150, DCN 3.5), so a device-ID spoof cannot work;
+  NootedRed covers only Vega iGPUs, NootRX only RDNA2 cards; macOS has no eGPU support on AMD USB4. The options are
+  macOS on Apple hardware, or Linux on this machine (full acceleration out of the box).
+
+## How each attempt runs
+
+- **Userland layers (3 to 6) are fixed live, with no reboot.** One test boot (`nmxamd=1 hxtest=1`) stays up while it
+  answers on the network: the LaunchDaemon `local.hx370.wdt-pet` restarts the chipset watchdog every 20 s through
+  HX370WdtStop's sysctl. On that boot: patch libdrm, RADV, the plugin or the translator on the Mac, build (minutes),
+  install into `/Library/GPUBundles`, run the probe for that layer. No clicks, no reboots.
+- **Kernel layers (1, 2) need a reboot**, and NMXAccel and NMXAGDC also need an Allow click per rebuild (OpenCore can't
+  inject kexts that depend on IOGraphicsFamily). Kernel changes are batched to keep those rare.
+- **A freeze costs nothing**: the watchdog resets the Mac within 300 s and the one-shot flags are gone, so it comes back
+  as a normal boot.
+- **FileVault is the last manual step**: with it on, every boot waits at the unlock screen and the network can't start
+  before that. Turning it off and enabling automatic login makes reboots fully unattended (owner's decision).
+- Every attempt goes into `docs/TRIED.md` before the next one, with its result and what not to repeat.
 
 ## Risks
 
