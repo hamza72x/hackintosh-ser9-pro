@@ -547,6 +547,36 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
             cfg["UEFI"]["Drivers"].insert(0, {
                 "Arguments": "", "Comment": f"TEST ONLY: chipset watchdog resets after {secs} s",
                 "Enabled": True, "HideVerbose": False, "LoadEarly": False, "Path": "WdtArm.efi"})
+        if variant.get("vfct_kext"):
+            # The 890M's VBIOS for NMXGPU: Tahoe no longer publishes the ACPI tables in the registry, and amdgpu
+            # finds its VBIOS in the VFCT table. A code-free kext publishes "ACPI Tables" = {VFCT} on IOResources,
+            # where NMXGPU's nmx_xnu_acpi_table() looks (same shape as GA403WM's StrixVFCT). The table is this
+            # machine's own dump (hardware/acpi/VFCT, AMD firmware: git-ignored, never published).
+            raw = (ROOT / "hardware" / "acpi" / "VFCT").read_bytes()
+            if raw[:4] != b"VFCT" or int.from_bytes(raw[4:8], "little") != len(raw) or sum(raw) & 0xFF:
+                die("hardware/acpi/VFCT is not a whole VFCT table with a valid checksum")
+            kb = ocdir / "Kexts" / "HX370VFCT.kext" / "Contents"
+            kb.mkdir(parents=True)
+            with (kb / "Info.plist").open("wb") as f:
+                plistlib.dump({
+                    "CFBundleDevelopmentRegion": "English", "CFBundleIdentifier": "local.hx370.VFCT",
+                    "CFBundleInfoDictionaryVersion": "6.0", "CFBundleName": "HX370VFCT", "CFBundlePackageType": "KEXT",
+                    "CFBundleShortVersionString": "1.0", "CFBundleVersion": "1.0", "OSBundleRequired": "Root",
+                    "IOKitPersonalities": {"HX370VFCT": {
+                        "CFBundleIdentifier": "local.hx370.VFCT", "IOClass": "IOService",
+                        "IOProviderClass": "IOResources", "IOMatchCategory": "HX370VFCT",
+                        "ACPI Tables": {"VFCT": raw}}},
+                }, f)
+            cfg["Kernel"]["Add"].append(kext_entry(ocdir / "Kexts", "HX370VFCT", "25.0.0", "",
+                                                   "890M VBIOS (this machine's VFCT) for NMXGPU"))
+        for lk in variant.get("local_kexts", []):
+            # A kext built outside deps.json (NMXGPU from the fork's source on the Mac), copied into .cache/.
+            src = ROOT / lk["path"]
+            if not (src / "Contents" / "Info.plist").exists():
+                die(f"variant {variant['label']}: local kext {src} is missing (build it first)")
+            shutil.copytree(src, ocdir / "Kexts" / src.name, symlinks=True)
+            cfg["Kernel"]["Add"].append(kext_entry(ocdir / "Kexts", src.name[:-len(".kext")],
+                                                   lk.get("min", ""), lk.get("max", ""), lk["comment"]))
         # Make the running variant visible in the OpenCore picker.
         cfg["Misc"]["Tools"][0]["Name"] = f"UEFI Shell [config {variant['label']}]"
     with (ocdir / "config.plist").open("wb") as f:
@@ -554,7 +584,7 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
     if variant:
         (efi.parent / "VARIANT.txt").write_text(
             f"{variant['label']}: {variant['desc']}\n"
-            + json.dumps({k: variant[k] for k in ("set", "boot_args", "boot_args_append", "mmio_whitelist", "wdt_efi", "drop_kexts", "enable_kexts")
+            + json.dumps({k: variant[k] for k in ("set", "boot_args", "boot_args_append", "mmio_whitelist", "wdt_efi", "drop_kexts", "enable_kexts", "vfct_kext", "local_kexts")
                           if k in variant}, indent=2) + "\n")
 
     ocvalidate = oc / "Utilities" / "ocvalidate" / "ocvalidate.linux"
