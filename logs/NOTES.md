@@ -21,6 +21,16 @@ Photos: [1](photos/2026-12-01-round5-O-1cpu-panic-1.jpg), [2](photos/2026-12-01-
 
 Most likely the same firmware-runtime fault as O (it can't record a panic), unconfirmed.
 
+## 🔍 Input bursts (one Tab = 8-9 Tabs, mouse overshoots): OpenCore gives macOS a wrong APIC timer clock (2026-12-01)
+
+- Symptom on HX370-FINAL / Q8 with all CPUs: keys auto-repeat many times per press, the pointer can't be placed. Not CPU speed: duplicated keystrokes mean timers fire early.
+- Linux on the same box: TSC constant/nonstop/synced on all 24 threads, clocksource `tsc`, 1996.249 MHz (OpenCore agrees: 1996.249 MHz). So the TSC is fine.
+- Linux's `lapic` clockevent: mult 6438155, shift 32 → 1.499 MHz at Linux's divide-by-16 → **APIC timer input clock ≈ 23.98 MHz**.
+- OpenCore told macOS `FSBFrequency 9597351 Hz` (`OCAK: BusFreq = 9597351Hz`, `Setting FSB and TSC for Family 0xF and ExtFamily 0xB`).
+- XNU (no TSC-deadline timer on this CPU) arms every timer as `lapic_set_timer_fast(tmrCvt(count, busFCvtn2t))` with divide-by-1 (osfmk/i386/rtclock_native.c), so all kernel timers fire ~2.5x early.
+- Cause, OpenCore 1.0.8 `Library/OcCpuLib/OcCpuLib.c`, Family 1Ah branch: reads `K10_PSTATE_STATUS` (current P-state *index*), treats bits 0-11 as a frequency ID, x5, truncates to UINT8, `FSBFrequency = CPUFrequency / that`. `ProvideCurrentCpuInfo` writes the result into the kernel's busFCvt constants; `PlatformInfo → DataHub → FSBFrequency` doesn't reach that path.
+- Fix: patched OpenCore whose Family 1Ah path measures the local APIC timer against the TSC at boot (opencore/ in this repo).
+
 ## Speed: 1920x1080 framebuffer (2026-12-01)
 
 The UI was slow because macOS draws every pixel on the CPU into the firmware framebuffer, which OpenCore had set to the monitor's 3840x2160 (`OCAE: Set screen resolution to 3840x2160`). UMA/"VRAM" size is irrelevant (macOS never uses the iGPU; the 4K framebuffer is ~33 MB). Base config now `UEFI → Output → Resolution = 1920x1080` (GOP mode 9; modes offered include 2560x1440 too). Stick partition 1's config.plist was swapped in place: the only diff was `Max` -> `1920x1080`.
