@@ -1,0 +1,20 @@
+== 05:14:25  5:14  up 1 min, 1 user, load averages: 6.03 1.96 0.74
+nmxaccel-stage	36567:fam-start|36572:newdm|36573:fam-ok|36573:registered|36573:enable|36573:enabled|36573:layout-ok|36574:fbwatch|36574:arm|36574:query 0 #0|36574:regfb|36574:newpipe|36574:PIPE-ARMED|
+nmxgpu-stage	31886:hw vpe_v6_1|31888:ip_init done|31888:ip_late_init|31892:attached|31893:registered, fb publish|35500:fb modeset|35532:fb modeset done|35564:fb published|35715:hold released|
++-o HX370BootFBGuard  <class HX370BootFBGuard, id 0x1000002e6, !registered, !matched, active, busy 0, retain 4>
++-o NMXAMDFB  <class NMXAMDFB, id 0x100000552, registered, matched, active, busy 0 (5 ms), retain 23>
+TID]
+198 WindowServer
+203 loginwindow
+464 Dock
+online 1 active 1
+ 353141312 main 1 active 1 mirrors 0 bounds 1920x1080@0,0 mode 1920x1080 px 3840x2160 60Hz
+debug.nmxaccel_frametrace: transactions 0
+seq sid entry_ns cpend_us gend_us pdone_us fence_us sub_us latch_us sig_us waited
+
+debug.nmxaccel_pipe_perform: 0
+debug.nmxaccel_pipe_complete: 0
+debug.nmxaccel_flip_submitted: 0
+debug.nmxaccel_iop_ok: 0
+shutdown_stall_2026-12-01-051233_hamzas-Mac-Pro.shutdownStall
+WindowServer-2026-12-01-050530.ips

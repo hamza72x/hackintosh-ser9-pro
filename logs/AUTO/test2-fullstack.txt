@@ -1,0 +1,9 @@
+== 04:02:02  4:02  up 33 secs, 0 users, load averages: 2.54 0.59 0.21
+nmxaccel-stage	32857:probe|33424:probe|33424:armed-start|33424:fam-start|33427:newdm|33427:fam-ok|33427:registered|33427:enable|33428:enabled|33428:layout-ok|33428:fbwatch|
+nmxgpu-stage	33415:hw sdma_v6_0|33415:hw vcn_v4_0_5|33417:hw jpeg_v4_0_5|33417:hw mes_v11_0|33417:hw vpe_v6_1|33419:ip_init done|33419:ip_late_init|33423:attached|33423:registered, fb publish|
+debug.nmxaccel_armed: 0
+      Metal: Supported
+"NMXDisplayPipeArmed" = No
+"NMXAccelHeadless" = Yes
+Metal devices: 0
+FAIL: no default Metal device

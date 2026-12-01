@@ -1,0 +1,51 @@
+ 2:44  up 33 secs, 0 users, load averages: 2.36 0.55 0.20
+nmxaccel-arm	0
+Filtering the log data using "process == "kernel""
+Timestamp               Ty Process[PID:TID]
+2026-12-01 02:44:58.332 Df kernel[0:858] tcp connected: [<IPv4-redacted>:49158<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 627 t_state: ESTABLISHED process: apsd:134 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 0 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa4e3b905
+2026-12-01 02:44:58.420 Df kernel[0:440] tcp_connection_summary (tcp_usrclosed:3249)[<IPv4-redacted>:49157<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 620 t_state: FIN_WAIT_1 process: apsd:134 Duration: 0.468 sec Conn_Time: 0.274 sec bytes in/out: 0/1542 pkts in/out: 0/2 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 274.000 ms rttvar: 137.000 ms base rtt: 274 ms so_error: 0 svc/tc: 0 flow: 0xa5afc649
+2026-12-01 02:44:58.420 Df kernel[0:440] tcp_connection_summary [<IPv4-redacted>:49157<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 620 t_state: FIN_WAIT_1 process: apsd:134 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+2026-12-01 02:44:58.420 Df kernel[0:440] tcp_connection_summary (tcp_usrclosed:3249)[<IPv4-redacted>:49158<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 627 t_state: FIN_WAIT_1 process: apsd:134 Duration: 0.367 sec Conn_Time: 0.279 sec bytes in/out: 0/1542 pkts in/out: 0/2 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 279.000 ms rttvar: 139.500 ms base rtt: 279 ms so_error: 0 svc/tc: 0 flow: 0xa4e3b905
+2026-12-01 02:44:58.420 Df kernel[0:440] tcp_connection_summary [<IPv4-redacted>:49158<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 627 t_state: FIN_WAIT_1 process: apsd:134 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+2026-12-01 02:44:58.702 Df kernel[0:59a] tcp_connection_summary (tcp_usrclosed:3259)[<IPv4-redacted>:49156<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 603 t_state: LAST_ACK process: apsd:134 Duration: 0.854 sec Conn_Time: 0.277 sec bytes in/out: 7561/1861 pkts in/out: 3/5 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 277.531 ms rttvar: 79.437 ms base rtt: 276 ms so_error: 0 svc/tc: 0 flow: 0x8b63a8fe
+2026-12-01 02:44:58.702 Df kernel[0:59a] tcp_connection_summary [<IPv4-redacted>:49156<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 603 t_state: LAST_ACK process: apsd:134 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 1/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+2026-12-01 02:44:58.706 Df kernel[0:464] PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+2026-12-01 02:44:58.706 Df kernel[0:463] PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+2026-12-01 02:44:58.884 Df kernel[0:59f] SK[12]: flow_entry_alloc               fe "0 proc kernel_task(0)apsd nx_port 1 flow_uuid EE670E86-5635-4272-A4CC-BAD7D237EEB9 flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.49159,dst=<IPv4-redacted>.5223,proto=0x06 mask=0x0000003f,hash=0x63b62856 tp_proto=0x06"
+2026-12-01 02:44:58.884 Df kernel[0:59f] tcp connect outgoing: [<IPv4-redacted>:49159<-><IPv4-redacted>:5223] interface: en0 (skipped: 0)
+so_gencnt: 726 t_state: SYN_SENT process: apsd:134 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 0 ms error: 0 so_error: 0 svc/tc: 300 flow: 0x8ed42efa
+2026-12-01 02:44:59.004 Df kernel[0:858] tcp connected: [<IPv4-redacted>:49159<-><IPv4-redacted>:5223] interface: en0 (skipped: 0)
+so_gencnt: 726 t_state: ESTABLISHED process: apsd:134 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 0 ms error: 0 so_error: 0 svc/tc: 300 flow: 0x8ed42efa
+2026-12-01 02:44:59.100 Df kernel[0:87b] (AppleMobileFileIntegrity) AMFI: [non-fatal] unable to accelerate context: com.apple.XProtectFramework.plugins.CertPrune | 65285
+2026-12-01 02:44:59.132 E  kernel[0:3f6] (Sandbox) Sandbox: apsd(134) deny(1) user-preference-write com.apple.apsd
+2026-12-01 02:44:59.224 Df kernel[0:4cc] bpf0 closed and detached from en0 fcount 12 dcount 0 by configd:103
+2026-12-01 02:44:59.263 Df kernel[0:464] PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+2026-12-01 02:44:59.286 Df kernel[0:465] PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+2026-12-01 02:45:00.232 E  kernel[0:2d6] (Sandbox) 1 duplicate report for Sandbox: apsd(134) deny(1) user-preference-write com.apple.apsd
+2026-12-01 02:45:00.232 E  kernel[0:2d6] (Sandbox) Sandbox: dasd(145) deny(1) mach-lookup com.apple.OSIntelligence.charging
+2026-12-01 02:45:00.646 Df kernel[0:858] tcp connect incoming: [<IPv4-redacted>:22<-><IPv4-redacted>:33126] interface: en0 (skipped: 0)
+so_gencnt: 741 t_state: SYN_RCVD process: launchd:1 SYN in/out: 1/0 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 1 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8b3b3e6a
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1
+2026-12-01 02:45:00.646 Df kernel[0:858] SK[8]: flow_entry_alloc               fe "0 proc kernel_task(0)launchd nx_port 1 flow_uuid A2EDA06C-AB34-4FD2-BC08-83648C8B1A3B flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.22,dst=<IPv4-redacted>.33126,proto=0x06 mask=0x0000003f,hash=0x62aa675b tp_proto=0x06"
+2026-12-01 02:45:00.648 Df kernel[0:858] tcp connected: [<IPv4-redacted>:22<-><IPv4-redacted>:33126] interface: en0 (skipped: 0)
+so_gencnt: 741 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 1 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8b3b3e6a
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1
+2026-12-01 02:45:00.648 Df kernel[0:259] tcp accept: [<IPv4-redacted>:22<-><IPv4-redacted>:33126] interface: en0 (skipped: 0)
+so_gencnt: 741 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 22/0 pkts in/out: 1/0 rtt: 2.0 ms rttvar: 1.0 ms base_rtt: 1 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8b3b3e6a
+2026-12-01 02:45:00.663 Df kernel[0:9be] process_is_plugin_host: running binary "sshd" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validation
+2026-12-01 02:45:00.674 Df kernel[0:810] (NMXGPU) <6>[drm] pre_validate_dsc:1601 MST_DSC dsc precompute is not needed
+2026-12-01 02:45:00.679 Df kernel[0:9c0] process_is_plugin_host: running binary "sshd-session" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validation
+2026-12-01 02:45:00.692 Df kernel[0:9c3] process_is_plugin_host: running binary "sshd-auth" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validation
+2026-12-01 02:45:00.729 Df kernel[0:810] (NMXGPU) NullMoth display: 3840x2160, pitch 15360, phys 0x87c000000, 594000 kHz pixel clock
+2026-12-01 02:45:00.732 Df kernel[0:810] (IOGraphicsFamily) GTrace synchronization point 3
+Timeout, server <mac-lan-ip> not responding.

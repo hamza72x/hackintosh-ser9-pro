@@ -1,0 +1,26 @@
+ 5:00  up 12 mins, 1 user, load averages: 2.30 2.90 2.06
+7557 WindowServer
+7565 loginwindow
+/Library/Logs/DiagnosticReports/:
+WindowServer_2026-12-01-045715_hamzas-Mac-Pro.userspace_watchdog_timeout.spin
+WindowServer-2026-12-01-045713.ips
+shutdown_stall_2026-12-01-044740_hamzas-Mac-Pro.shutdownStall
+shutdown_stall_2026-12-01-042638_hamzas-Mac-Pro.shutdownStall
+shutdown_stall_2026-12-01-040049_hamzas-Mac-Pro.shutdownStall
+shutdown_stall_2026-12-01-035917_hamzas-Mac-Pro.shutdownStall
+shutdown_stall_2026-12-01-035729_hamzas-Mac-Pro.shutdownStall
+2026-12-01 04:59:25.919 Df WindowServer[7557:61d7] [com.apple.BackBoard:EventDelivery] flushing changes: {
+2026-12-01 04:59:25.922 Df launchd[1:65c5] [loginwindow/7565/com.apple.preference.displays.MirrorDisplays [7836]:] exited due to exit(0), ran for 1248ms
+2026-12-01 04:59:25.922 Df launchd[1:65c5] [loginwindow/7565/com.apple.preference.displays.MirrorDisplays [7836]:] service state: exited
+2026-12-01 04:59:25.922 Df launchd[1:65c5] [loginwindow/7565/com.apple.preference.displays.MirrorDisplays [7836]:] internal event: EXITED, code = 0
+2026-12-01 04:59:25.922 Df launchd[1:65c5] [loginwindow/7565/com.apple.preference.displays.MirrorDisplays [7836]:] job state = exited
+2026-12-01 04:59:26.999 Df loginwindow[7565:6255] [com.apple.AppKit:Screen] NSApplication._react(to:) displaySetChanges=9
+2026-12-01 04:59:28.962 Df loginwindow[7565:6255] [com.apple.AppKit:Screen] NSApplication._react(to:) displaySetChanges=1
+2026-12-01 04:59:30.969 Df loginwindow[7565:6255] [com.apple.AppKit:Screen] NSApplication._react(to:) displaySetChanges=9
+2026-12-01 04:59:36.919 Df WindowServer[7557:61d7] [com.apple.BackBoard:EventDelivery] flushing changes: {
+2026-12-01 04:59:36.922 Df launchd[1:691b] [loginwindow/7565/com.apple.preference.displays.MirrorDisplays [7867]:] exited due to exit(0), ran for 1274ms
+2026-12-01 04:59:36.922 Df launchd[1:691b] [loginwindow/7565/com.apple.preference.displays.MirrorDisplays [7867]:] service state: exited
+2026-12-01 04:59:36.922 Df launchd[1:691b] [loginwindow/7565/com.apple.preference.displays.MirrorDisplays [7867]:] internal event: EXITED, code = 0
+2026-12-01 04:59:36.922 Df launchd[1:691b] [loginwindow/7565/com.apple.preference.displays.MirrorDisplays [7867]:] job state = exited
+2026-12-01 04:59:43.411 Df WindowServer[7557:61d7] (NVMTLDriver) NVMTL: buffer texture: 6144 command buffers used shadowed buffer textures (69 shadows made, 69 of them one-copy, 38 live; 6606 row uploads, 0 skipped at an unchanged
+2026-12-01 05:00:05.361 Df WindowServer[7557:61d7] (NVMTLDriver) NVMTL: buffer texture: 7168 command buffers used shadowed buffer textures (86 shadows made, 86 of them one-copy, 39 live; 7759 row uploads, 0 skipped at an unchanged

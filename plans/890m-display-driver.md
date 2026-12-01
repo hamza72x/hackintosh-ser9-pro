@@ -1,7 +1,7 @@
 # Radeon 890M display driver on macOS Tahoe
 
-Status: in progress, started 2026-12-01 (UTC+6). Display works (4K through NMXGPU); Metal compute works; next is layer 6 (WindowServer)
-(see "Acceleration ladder"). Updated 2026-12-01 18:46 UTC+6.
+Status: GPU desktop works (layers 1-6), default boot with a safety net (layer 7 in progress). Updated 2026-12-01
+20:02 UTC+6. How-to for others: `gpu/README.md`.
 
 ## Goal
 
@@ -54,8 +54,8 @@ the layer below passes, so a failure always points at one layer instead of "the 
 | 3 | libdrm finds the GPU (`/dev/dri`) | `drmprobe` lists 1002:150e with a render node | ✅ fixed (clone-node minors, TRIED #47) |
 | 4 | RADV (Vulkan) creates a device | `vkEnumeratePhysicalDevices` count 1 | ✅ (TRIED #48) |
 | 5 | Metal plugin + translator | `mtlprobe` lists a device and its compute kernel returns correct numbers | ✅ PASS (TRIED #49) |
-| 6 | WindowServer draws through Metal | CoreDisplay without "Failed to create MetalDevice"; smooth desktop | ⏳ |
-| 7 | Every boot, no test flags | `nmxamd=1` permanent; the modeset freeze fixed | ⏳ |
+| 6 | WindowServer draws through Metal | CoreDisplay without "Failed to create MetalDevice"; smooth desktop | ✅ zero-copy flips, owner confirmed (TRIED #59-64) |
+| 7 | Every boot, no test flags | `nmxamd=1` permanent; the modeset freeze fixed | 🔄 default with fallback installed (TRIED #65); modeset freeze still open |
 
 ## Plan B and plan C
 

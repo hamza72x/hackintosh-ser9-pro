@@ -1,20 +1,19 @@
 # Installing macOS on the SER9
 
-> [!WARNING]
-> Nobody has published a working macOS install on a Zen 5 Strix Point (Ryzen AI 300) chip yet, as far as I could find (2026-11-30). This EFI is built from the device's own ACPI tables and the standard AMD recipe, and `ocvalidate` passes, but the first boot is the real test. Expect to iterate with the troubleshooting table below.
+Done on a Beelink SER9 Pro (HX 370) with macOS 26.7.3 Tahoe on the internal NVMe, 2026-12-01. Tahoe is the target
+because the Radeon 890M driver needs it ([gpu/README.md](../gpu/README.md)).
 
-> [!WARNING]
-> The Radeon 890M has **no macOS driver** (RDNA 3.5; NootedRed covers Vega iGPUs only). macOS will run on the plain UEFI framebuffer: no Metal, no video decode, one display at the resolution chosen at boot, a slow UI. A monitor (or HDMI dummy plug) must be connected when OpenCore starts, or there is no framebuffer at all. Fine for Screen Sharing / SSH / build jobs; poor as a desktop.
+> [!NOTE]
+> Until the GPU setup is done, macOS runs on the firmware framebuffer: no Metal, one display at the resolution chosen at
+> boot, a slow UI. A monitor must be connected when OpenCore starts, or there is no framebuffer at all.
 
 ## 0. Where macOS goes (decide first)
 
-Fedora uses the whole 1 TB NVMe, with XFS on LVM. **XFS cannot be shrunk**, so there is no way to free space for macOS without reinstalling Fedora. Options:
-
 | Option | Notes |
 |---|---|
-| A. A second NVMe (if your SER9 has the second M.2 slot free) | Cleanest: Fedora untouched, pick the OS in OpenCore's menu. |
-| B. A USB SSD | Works; macOS boots from it through OpenCore on the stick or the SSD's own ESP. Slower. |
-| C. Wipe and repartition the internal disk | Reinstall Fedora with a smaller root, give the rest to macOS. |
+| A. The whole internal disk | What this machine runs. Simplest; erases any other OS. |
+| B. A second NVMe (if the second M.2 slot is free) | Keeps the other OS; pick in OpenCore's menu. |
+| C. A partition next to another OS | Only if that OS's filesystem can shrink (XFS can't). |
 
 ## 1. BIOS settings (`Del` at power-on; boot menu `F7`)
 
@@ -32,7 +31,7 @@ IOMMU shows greyed out at Auto on this board and can't be changed; that's fine f
 ```bash
 tools/get-iasl.sh            # only if `iasl` isn't installed (dnf install acpica-tools)
 tools/build.py               # -> build/EFI (DEBUG OpenCore, verbose boot, log file)
-tools/fetch-recovery.sh      # -> build/com.apple.recovery.boot (macOS 15 Sequoia)
+tools/fetch-recovery.sh tahoe   # -> build/com.apple.recovery.boot (macOS 26 Tahoe)
 sudo tools/make-usb.sh /dev/sdX   # erases the stick; checks it's USB and asks you to type the path
 ```
 
@@ -40,9 +39,9 @@ The first `build.py` creates `local/smbios.json` (serial, MLB, UUID; ROM = the R
 
 ## 3. Boot the installer
 
-1. **Plug in an Ethernet cable.** Recovery downloads macOS from Apple, and Wi-Fi (itlwm) is disabled because it breaks the all-CPU boot. The RTL8125 driver works; without a cable the log only says `Link down on en0`.
+1. **Use a USB Ethernet adapter** (USB-C or USB-A; macOS has drivers for the common ones). Recovery downloads macOS from Apple; the onboard RTL8125 and the AX200 Wi-Fi don't work under Tahoe yet (their PCI config space reads back empty), and Wi-Fi's kext breaks the all-CPU boot anyway.
 2. Leave the stick in the port it was written in (XHC0, USB 3). Connect the monitor to whichever output shows the BIOS logo: macOS reuses exactly that framebuffer.
-3. `F7` → the stick's **partition 1** (`HX370-FINAL` on the round-8 stick). Its OpenCore auto-boots the installer after 5 s; the picker entry is named after the partition (`HX370-FINAL (external) (dmg)`). Don't pick **NO NAME**: that's Fedora's EFI partition.
+3. `F7` → the stick's **partition 1**. Its OpenCore auto-boots the installer after 5 s; the picker entry is named after the partition (`<label> (external) (dmg)`).
 4. Verbose text scrolls. Expect the language picker after **~2.5 minutes**; the UI is slow (no GPU acceleration).
 5. Disk Utility → View → Show All Devices → erase the target disk as **APFS, GUID Partition Map**.
 6. Reinstall macOS. It reboots several times: always pick **macOS Installer** in OpenCore until it says the disk name.
@@ -50,17 +49,14 @@ The first `build.py` creates `local/smbios.json` (serial, MLB, UUID; ROM = the R
 ## 4. After the install
 
 1. Copy `EFI/` from the stick to the macOS disk's EFI partition (`sudo diskutil mount disk0s1` on the target, then copy), or keep booting from the stick.
-2. Install `build/HeliPort.dmg` for Wi-Fi (itlwm is a plain network driver; HeliPort is its Wi-Fi menu).
-3. Sound: if there's none, set `AUDIO_LAYOUT` in `tools/build.py` to 20, 23 or 28 and rebuild.
-4. When it's stable: `tools/build.py --release` (quiet boot, no log file) and copy the EFI again.
-5. Optional: map USB ports with USBToolBox (needs Windows or macOS) for correct port types and sleep power.
-6. **Display (owner's requirement, 2026-12-01):** the installer stays at 1920x1080 (`UEFI → Output → Resolution`). The installed macOS must run at the monitor's highest resolution and refresh rate that the 890M driver supports.
-   - Without a GPU driver, macOS only gets the firmware framebuffer. That is one fixed mode at about 60 Hz, drawn in software, and 3840x2160 made the UI crawl. So keep 1920x1080 until the driver works.
-   - With the 890M driver (Tahoe only, vetted first; see `logs/NOTES.md`), the driver sets the mode itself from the monitor's EDID. Read the monitor's native and maximum modes from Linux (`/sys/class/drm/card*-*/edid`, saved in `hardware/`), check them in macOS (System Settings → Displays, `system_profiler SPDisplaysDataType`), and pick the highest resolution at the highest refresh rate.
+2. Sound: if there's none, set `AUDIO_LAYOUT` in `tools/build.py` to 20, 23 or 28 and rebuild.
+3. When it's stable: `tools/build.py --release` (quiet boot, no log file) and copy the EFI again.
+4. Optional: map USB ports with USBToolBox (needs Windows or macOS) for correct port types and sleep power.
+5. **Display:** the installer stays at 1920x1080 (`UEFI → Output → Resolution`): the firmware framebuffer is drawn in software, and 3840x2160 makes the UI crawl. The GPU driver then sets the monitor's own mode from its EDID (4K60 over HDMI here): [gpu/README.md](../gpu/README.md).
 
 ## Troubleshooting
 
-Every DEBUG boot writes `opencore-*.txt` (OpenCore + Apple boot.efi log) to the root of the partition it started from; a kernel panic is saved as `panic-*.txt` at the next boot. After a failed boot, start Fedora (F7 → the NVMe entry) with the stick still in and run:
+Every DEBUG boot writes `opencore-*.txt` (OpenCore + Apple boot.efi log) to the root of the partition it started from; a kernel panic is saved as `panic-*.txt` at the next boot. After a failed boot, start any Linux (F7) with the stick still in and run:
 
 ```bash
 tools/collect-logs.sh     # copies every log off every stick partition into logs/<label>/,

@@ -1,33 +1,49 @@
 # hackintosh-hx370
 
-OpenCore EFI and tooling to boot macOS on a **Beelink SER9** (AMD Ryzen AI 9 HX 370, "Strix Point", Zen 5).
+OpenCore EFI, tooling and a GPU driver setup to run **macOS 26 Tahoe** on a **Beelink SER9 Pro** (AMD Ryzen AI 9 HX 370,
+"Strix Point", Zen 5, Radeon 890M). Other Ryzen AI 300 mini PCs and laptops are close enough to start from here, but
+every ACPI table, PCI path and quirk below was checked on this one machine.
 
-**Status (2026-12-01 02:20 UTC+6): macOS 15 Recovery boots to its language picker on all 24 threads** (confirmed from macOS's own log, recovered from RAM; see [logs/NOTES.md](logs/NOTES.md)). Not installed yet. Target: macOS 15 Sequoia, SMBIOS `MacPro7,1`, OpenCore 1.0.8.
+**Status 2026-12-01 20:02 UTC+6: macOS 26.7.3 installed on the internal NVMe, all 24 threads and 32 GB, and a
+GPU-accelerated 4K desktop on the Radeon 890M** (experimental; see [gpu/README.md](gpu/README.md)).
 
-What it took, in order (each step proven on the hardware):
+| | Item | State |
+|---|---|---|
+| ✅ | Boot and install (OpenCore 1.0.8, AMD_Vanilla, SMBIOS `MacPro7,1`) | Works, from USB and from the internal disk |
+| ✅ | 24 threads, 32 GB RAM | Works |
+| ✅ | USB (keyboard, mouse, storage) | Works (`ItlXhciKick` fixes the Strix xHCI interrupt) |
+| ✅ | Radeon 890M: 4K desktop drawn by the GPU, Metal | **Experimental**: [gpu/README.md](gpu/README.md) |
+| ✅ | Network over a USB-C Ethernet adapter | Works |
+| ⚠️ | CPU clock | Fixed at ~3.2 GHz (no CPPC driver yet); macOS shows "2 GHz" |
+| ❌ | Onboard 2.5 GbE (RTL8125) and Wi-Fi (Intel AX200) | Not yet: their PCI config space reads back empty under Tahoe (`logs/NOTES.md`) |
+| ❌ | Bluetooth | Off (its kexts break the all-CPU boot) |
+| ❓ | Audio (AppleALC, Conexant) | Not verified |
+| ❌ | Sleep, HDMI audio, USB4/Thunderbolt, the NPU, AirDrop/Handoff | Not supported |
+
+## Quick start
+
+```bash
+tools/build.py                    # build/EFI  (downloads pinned deps, sha256-checked)
+tools/fetch-recovery.sh tahoe     # build/com.apple.recovery.boot  (macOS 26 from Apple)
+sudo tools/make-usb.sh /dev/sdX   # erases that USB stick, writes EFI + recovery
+```
+
+Then [docs/INSTALL.md](docs/INSTALL.md) (BIOS settings, install, after the install), then
+[gpu/README.md](gpu/README.md) for the GPU. Before changing anything, read [docs/TRIED.md](docs/TRIED.md): every attempt
+so far, numbered, with its result and what not to repeat.
+
+## What made it boot
 
 | Problem | Fix |
 |---|---|
 | boot.efi: `EB.MM.AKM ... STOP 0x16` (no room for the kernel) | `DevirtualiseMmio` + `SetupVirtualMap` |
 | macOS found no CPUs (no `AppleACPICPU` line), froze | `SSDT-CPUR` with unconditional `Processor` objects (Dortania form) |
 | firmware NVRAM runtime code page-faulted on `0xFED802B0` | `MmioWhitelist` 0xFD000000 / 0xFEE00000 / 0xFEE01000 |
-| with all CPUs, Recovery never reached its UI | itlwm + Intel Bluetooth kexts disabled (to be fixed separately) |
+| Zen 5 APIC timer | OpenCore 1.0.8 with the Zen 5 timer patch |
+| USB input lagged or died | `ItlXhciKick` (Apple's xHCI misses ring-1 interrupts on Strix) |
+| with all CPUs, Recovery never reached its UI | itlwm + Intel Bluetooth kexts disabled |
+| Tahoe panic `IPI timeout` | `debug=0x100`, never `debug=0x8` (kprintf to a UART that doesn't exist) |
 | AppleMCEReporter panic risk (Kernel→Block can't reach it) | `AppleMCEReporterDisabler.kext` |
-
-> [!WARNING]
-> Two hard limits, read [docs/INSTALL.md](docs/INSTALL.md) before starting:
-> - **No graphics acceleration, ever.** The Radeon 890M (RDNA 3.5) has no macOS driver. macOS runs on the UEFI framebuffer: slow UI, no Metal, one screen, monitor must be on at boot.
-> - **No free disk.** Fedora fills the 1 TB NVMe on XFS, which can't shrink. macOS needs a second NVMe, a USB SSD, or a reinstall.
-
-## Quick start
-
-```bash
-tools/build.py                    # build/EFI  (downloads pinned deps, sha256-checked)
-tools/fetch-recovery.sh           # build/com.apple.recovery.boot  (macOS 15 from Apple)
-sudo tools/make-usb.sh /dev/sdX   # erases that USB stick, writes EFI + recovery
-```
-
-Then follow [docs/INSTALL.md](docs/INSTALL.md): BIOS settings, boot, install, troubleshooting.
 
 ## What's in the EFI
 
@@ -40,30 +56,37 @@ Then follow [docs/INSTALL.md](docs/INSTALL.md): BIOS settings, boot, install, tr
 | `AppleMCEReporterDisabler.kext` | AppleMCEReporter panics on AMD with `MacPro7,1` (it's in the System KC, so `Kernel → Block` can't remove it) |
 | `ProvideCurrentCpuInfo`, `DummyPowerManagement` | standard AMD requirements |
 | Lilu, VirtualSMC, RestrictEvents | base, SMC, hides MacPro7,1 warnings |
+| `ItlXhciKick` | Strix xHCI interrupt fix |
 | AppleALC, `layout-id` 21 on `Pci(0x8,0x1)/Pci(0x0,0x6)` | Conexant CX20632 on the AMD HDA controller |
-| LucyRTL8125Ethernet | 2.5GbE |
-| itlwm (+ `build/HeliPort.dmg`) | Intel AX200 Wi-Fi: **shipped disabled** (breaks the all-CPU boot) |
-| IntelBluetoothFirmware, IntelBTPatcher, BlueToolFixup | AX200 Bluetooth: **shipped disabled** (same) |
 | NVMeFix | NVMe power management |
-
-Not supported, and nothing to add: GPU acceleration, HDMI audio, USB4/Thunderbolt, the NPU, AirDrop/Handoff (Intel Wi-Fi). Sleep is unlikely to work (the firmware is Modern Standby only).
+| itlwm, Intel Bluetooth kexts, LucyRTL8125 | shipped **disabled** (see the status table) |
+| Variant `A2` adds: `HX370VFCT`, `HX370WdtStop`, `HX370BootFBGuard`, `WdtArm.efi`, SIP `0x0A43`, boot-args from NVRAM | the GPU setup and its safety net ([gpu/README.md](gpu/README.md)) |
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `tools/build.py` | the whole build; hardware constants at the top, config in `make_config()` |
+| `tools/build.py` | the whole EFI build; hardware constants at the top, config in `make_config()` |
+| `variants.json` | config variants (`build.py --variants`); `A2` is the daily GPU config |
 | `deps.json` | pinned URLs + sha256 of OpenCore, kexts, AMD patches |
 | `acpi/*.dsl` | SSDT sources (compiled at build time with `iasl`) |
-| `hardware/` | inventory and the device's raw ACPI tables (MSDM left out) |
-| `tools/dump-hw.sh` | re-dump ACPI + MAC from the device (after a BIOS update) |
-| `variants.json` | config variants for testing several Booter setups in one session (`build.py --variants`, `make-usb.sh --variants`) |
-| `tools/collect-logs.sh`, `tools/summarize-oclog.py` | pull boot logs off the stick, summarise each boot, keep `logs/INDEX.md` |
-| `tools/test-variant.sh`, `tools/run-queue.sh` | unattended tests: BootNext into a stick partition, wait, scan RAM for macOS's log, collect everything |
-| `efi/wdtarm/` (`WdtArm.efi`), `tools/wdt.py` | AMD FCH hardware watchdog: resets a hung test boot (test variants only) |
-| `tools/ramscan.py` | recovers macOS's syslog from RAM after the reset (DRAM survives it) |
-| `tools/collect-nvram.sh`, `tools/decode-panic.py` | Apple NVRAM variables, panic reports |
-| `logs/` | every boot's OpenCore log + summary, `INDEX.md` (generated), `NOTES.md` (findings per round) |
-| `tools/fetch-recovery.sh`, `tools/make-usb.sh` | installer media |
-| `tools/get-iasl.sh` | builds `iasl` locally if `acpica-tools` isn't installed |
+| `gpu/` | the Radeon 890M stack: build and install scripts, our patches, small kexts, test tools ([gpu/README.md](gpu/README.md)) |
+| `efi/wdtarm/` (`WdtArm.efi`), `tools/wdt.py` | AMD FCH hardware watchdog: resets a hung boot |
+| `docs/INSTALL.md`, `docs/TRIED.md` | install guide; every attempt and its result |
+| `plans/` | the GPU plan and its layer-by-layer status |
+| `hardware/` | inventory, BIOS settings, monitor EDID notes (personal tables like MSDM and VFCT are git-ignored) |
+| `tools/collect-logs.sh`, `tools/summarize-oclog.py`, `tools/test-variant.sh`, `tools/run-queue.sh`, `tools/ramscan.py` | boot logs off the stick, unattended test boots, macOS's log recovered from RAM after a reset |
+| `tools/decode-panic.py`, `tools/ips-threads.py`, `tools/collect-nvram.sh` | panic reports, crash/hang stacks, Apple NVRAM variables |
+| `tools/fetch-recovery.sh`, `tools/make-usb.sh`, `tools/get-iasl.sh` | installer media, `iasl` |
+| `tools/check-privacy.py`, `.githooks/pre-push` | blocks pushes that contain serials, MACs, addresses or personal paths |
 | `local/` (git-ignored) | `smbios.json` (serial, MLB, UUID, ROM): keep it, never commit it |
+
+## Privacy
+
+Your SMBIOS identity (`local/smbios.json`), the MSDM (Windows key) and VFCT (VBIOS) tables, MAC addresses and photos'
+EXIF never belong in a commit. `git config core.hooksPath .githooks` turns on the pre-push check.
+
+## Credits
+
+OpenCore (Acidanthera), AMD_Vanilla (AMD-OSX), Dortania's guide; the GPU stack's credits are in
+[gpu/README.md](gpu/README.md#credits-and-licences).

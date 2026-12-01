@@ -1,0 +1,5 @@
+== after:  3:53  up 37 secs, 1 user, load averages: 3.30 0.78 0.28
+keepsyms=1 debug=0x100 -v 
+boot-args	keepsyms=1 debug=0x100 -v
+2026-12-01 03:47:51 GPU test boot: consumed nmxamd=1 hxtest=1 (boot-args now: keepsyms=1 debug=0x100 -v)
+nmxaccel-stage	32398:probe|

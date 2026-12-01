@@ -19,3 +19,5 @@ hardware/acpi/BGRT
 tools/.run-*
 tools/__pycache__/
 logs/LOGIN-FREEZE/stream.txt
+# kexts built on the Mac by gpu/*/build.sh
+gpu/*/out/

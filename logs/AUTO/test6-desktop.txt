@@ -1,0 +1,18 @@
+== 05:05:50  5:05  up 2 mins, 1 user, load averages: 3.61 1.35 0.53
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 
+nmxaccel-stage	38482:fam-start|38485:newdm|38486:fam-ok|38486:registered|38486:enable|38486:enabled|38486:layout-ok|38486:fbwatch|38486:arm|38487:query 0 #0|38487:regfb|38487:newpipe|38487:PIPE-ARMED|
+nmxgpu-stage	33802:hw vpe_v6_1|33804:ip_init done|33804:ip_late_init|33808:attached|33809:registered, fb publish|37413:fb modeset|37448:fb modeset done|37480:fb published|37626:hold released|
+712 WindowServer
+716 loginwindow
+online 2 active 1
+ 353141313 main 1 active 1 mirrors 0 bounds 1920x1080@0,0 mode 1920x1080 px 3840x2160 60Hz
+ 1535231424 main 0 active 0 mirrors 0 bounds 1920x1080@2944,0 mode 1920x1080 px 1920x1080 0Hz
+online 0 active 0
+WindowServer-2026-12-01-050530.ips
+WindowServer_2026-12-01-045715_hamzas-Mac-Pro.userspace_watchdog_timeout.spin
+WindowServer-2026-12-01-045713.ips
+[198:9ad] (NVMTLDriver) NVMTL:   WindowServer: this GPU owns the display (NMX pipe armed) -- Metal device on it
+[712:16d2] (NVMTLDriver) NVMTL:   WindowServer: this GPU owns the display (NMX pipe armed) -- Metal device on it
+[712:16d2] (NVMTLDriver) NVMTL: frame census 30 s: 1992 commits, 1992 commitAndWaitUntilSubmitted (presents), waits: 1991 scheduled 0 completed; 1992 vkQueueSubmit; per present: 1.00 commits,
+compute: 1048576 values, 0 wrong, 1.46 ms (GPU 0.000 ms)
+PASS

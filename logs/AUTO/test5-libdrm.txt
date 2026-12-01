@@ -1,0 +1,33 @@
+== 04:49:50  4:49  up 56 secs, 1 user, load averages: 8.93 2.21 0.80
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 
+debug.hx370_wdt_pet: 0
+1796129385
+nmxaccel-stage	36540:fam-start|36546:newdm|36546:fam-ok|36547:registered|36547:enable|36547:enabled|36547:layout-ok|36547:fbwatch|36547:arm|36547:query 0 #0|36547:regfb|36547:newpipe|36547:PIPE-ARMED|
+nmxgpu-stage	32493:hw vpe_v6_1|32495:ip_init done|32495:ip_late_init|32499:attached|32499:registered, fb publish|35474:fb modeset|35505:fb modeset done|35537:fb published|35741:hold released|
+total 10
+dr-xr-xr-x  2 root  wheel          31 Dec  1 04:49 .
+dr-xr-xr-x  4 root  wheel        4539 Dec  1 04:48 ..
+crw-------  1 root  wheel  0x1501c400 Dec  1 04:49 card0
+crw-rw-rw-  1 root  wheel  0x1501c380 Dec  1 04:49 renderD128
+-- drmprobe
+drmGetDevices2: 1
+ dev 0 bus 0 nodes 0x4 [/dev/dri/renderD128] pci 1002:150e rev c1
+-- mtlprobe
+radv: info: Created an instance.
+radv: info: Found device '/dev/dri/renderD128'.
+amdgpu: drmGetDevice2 failed.
+amdgpu: ac_drm_query_pci_bus_info failed.
+Metal devices: 0
+FAIL: no default Metal device
+sd[536:14fb] (NVMTLDriver) NVMTL:   NVK did not come up in this process - refusing to be the Metal device for mediaanalysisd
+:198b] (NVMTLDriver) NVMTL: NVMTLDevice +load in pid 797 (static class, image-owned) image C8D19723-F9EC-385D-AA6E-8ACD682C84CD /Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver at 2026-12-01T04:
+:198b] (NVMTLDriver) NVMTL: NVMTLForward: forwarding net installed on 30 classes (was: log-then-abort on 20)
+:198b] (NVMTLDriver) NVMTL: -[NVMTLDevice initWithAcceleratorPort:11011] in mtlprobe
+:198b] (NVMTLDriver) NVMTL:   GPU vendor 1002 (AMD, RADV)
+:198b] (NVMTLDriver) NVMTL: MTLIOAccelDevice's initWithAcceleratorPort: -> 0x7fda20008000
+:198b] (NVMTLDriver) NVMTL:   hw resource pools: NVMTL_HWPOOL unset, leaving slot 2 NULL
+:198b] (NVMTLDriver) NVMTL: vk: GPU wait budget 60000 ms for mtlprobe (WindowServer keeps 5000 - a frozen desktop is worse than a dropped frame)
+:198b] (NVMTLDriver) NVMTL: vk: driver opened directly: /Library/GPUBundles/nvmtl/libvulkan_radeon.dylib (image 3AE8B3E3-DC4D-3495-88F3-84A5E45C0A04 /Library/GPUBundles/nvmtl/libvulkan_radeon.dylib)
+:198b] (NVMTLDriver) NVMTL: vk: NVK messages ON: its own warnings and errors land here as "nvk-reason:"
+:198b] (NVMTLDriver) NVMTL: vk: zero physical devices through this ICD — vkEnumeratePhysicalDevices -> VkResult 0, count 0, in mtlprobe (uid 501 euid 501): the enumeration SUCCEEDED and found no device through
+:198b] (NVMTLDriver) NVMTL:   NVK did not come up in this process - refusing to be the Metal device for mtlprobe

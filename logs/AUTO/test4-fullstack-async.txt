@@ -1,0 +1,195 @@
+approved 18:26:33
+== normal boot  4:27  up 35 secs, 1 user, load averages: 10.42 2.25 0.80
+24733775-5268-371E-A937-22B7D5CA7CEF
+nmxaccel-arm	1
+Shutdown NOW!
+Connection to <mac-lan-ip> closed by remote host.
+== test 04:29:13  4:29  up 33 secs, 0 users, load averages: 2.75 0.65 0.24
+nmxaccel-stage	31675:defer-until-fb|
+nmxgpu-stage	31665:hw sdma_v6_0|31665:hw vcn_v4_0_5|31668:hw jpeg_v4_0_5|31668:hw mes_v11_0|31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:29:30  4:29  up 50 secs, 1 user, load averages: 5.74 1.50 0.55
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	50375 ms beat 16 irq 1244 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:29:46  4:29  up 1 min, 1 user, load averages: 5.48 1.65 0.62
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	66386 ms beat 32 irq 2259 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:30:03  4:30  up 1 min, 1 user, load averages: 4.71 1.67 0.64
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	74393 ms beat 40 irq 2739 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:30:19  4:30  up 2 mins, 1 user, load averages: 4.11 1.68 0.67
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	74393 ms beat 40 irq 2739 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:30:36  4:30  up 2 mins, 1 user, load averages: 3.66 1.73 0.71
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	74393 ms beat 40 irq 2739 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:30:53  4:30  up 2 mins, 1 user, load averages: 3.51 1.80 0.75
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	74393 ms beat 40 irq 2739 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:31:09  4:31  up 2 mins, 1 user, load averages: 3.17 1.80 0.77
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	74393 ms beat 40 irq 2739 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:31:26  4:31  up 3 mins, 1 user, load averages: 3.80 2.03 0.87
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	74393 ms beat 40 irq 2739 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:31:43  4:31  up 3 mins, 1 user, load averages: 3.63 2.08 0.91
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	74393 ms beat 40 irq 2739 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:32:00  4:32  up 3 mins, 1 user, load averages: 3.14 2.04 0.91
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	74393 ms beat 40 irq 2739 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:32:16  4:32  up 4 mins, 1 user, load averages: 3.65 2.24 1.01
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	74393 ms beat 40 irq 2739 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:32:33  4:32  up 4 mins, 1 user, load averages: 3.29 2.23 1.03
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	74393 ms beat 40 irq 2739 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:32:50  4:32  up 4 mins, 1 user, load averages: 3.00 2.22 1.05
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	74393 ms beat 40 irq 2739 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== test 04:33:06  4:33  up 4 mins, 1 user, load averages: 2.92 2.25 1.09
+nmxaccel-stage	36370:fam-start|36376:newdm|36376:fam-ok|36376:registered|36377:enable|36377:enabled|36377:layout-ok|36377:fbwatch|36377:arm|36377:query 0 #0|36377:regfb|36377:newpipe|36378:PIPE-ARMED|
+nmxgpu-alive	74393 ms beat 40 irq 2739 nvrm -
+nmxgpu-stage	31668:hw vpe_v6_1|31670:ip_init done|31670:ip_late_init|31674:attached|31674:registered, fb publish|35310:fb modeset|35347:fb modeset done|35367:fb published|35367:hold released|
+      Metal: Supported
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          Main Display: Yes
+"NMXPresentationPath" = "RADV-IOSurface-copy-to-DCN35"
+"NMXDisplayPipeArmed" = Yes
+"NMXAccelHeadless" = No
+Metal devices: 0
+FAIL: no default Metal device
+== after  4:34  up 33 secs, 1 user, load averages: 1.16 0.30 0.11
+nmxgpu-stage	31072:start|31072:port_start|31075:port_started|31075:fw ok, hold, attach|31075:ip_early_init|31082:ip_init|31082:hw soc21_common|

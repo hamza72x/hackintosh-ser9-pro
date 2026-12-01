@@ -1,0 +1,176 @@
+== test boot reachable:  3:47  up 37 secs, 0 users, load averages: 1.98 0.49 0.18
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	37093 ms beat 2 irq 135 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:48  up 42 secs, 1 user, load averages: 2.78 0.68 0.25
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	43096 ms beat 8 irq 495 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:48  up 48 secs, 1 user, load averages: 3.76 0.92 0.33
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	48097 ms beat 13 irq 795 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:48  up 53 secs, 1 user, load averages: 3.62 0.93 0.34
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	53101 ms beat 18 irq 1095 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:48  up 58 secs, 1 user, load averages: 4.05 1.07 0.39
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	59104 ms beat 24 irq 1455 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:48  up 1 min, 1 user, load averages: 4.04 1.12 0.41
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	64107 ms beat 29 irq 1756 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:48  up 1 min, 1 user, load averages: 4.20 1.20 0.45
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	70113 ms beat 35 irq 2116 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:48  up 1 min, 1 user, load averages: 4.10 1.27 0.48
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:48  up 1 min, 1 user, load averages: 3.93 1.29 0.49
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:48  up 1 min, 1 user, load averages: 3.77 1.30 0.50
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:48  up 2 mins, 1 user, load averages: 3.87 1.36 0.53
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:48  up 2 mins, 1 user, load averages: 3.72 1.37 0.53
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:49  up 2 mins, 1 user, load averages: 3.42 1.35 0.53
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:49  up 2 mins, 1 user, load averages: 3.39 1.37 0.54
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:49  up 2 mins, 1 user, load averages: 4.96 1.73 0.68
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:49  up 2 mins, 1 user, load averages: 4.72 1.74 0.68
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:49  up 2 mins, 1 user, load averages: 4.58 1.76 0.70
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:49  up 2 mins, 1 user, load averages: 4.38 1.76 0.70
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:49  up 2 mins, 1 user, load averages: 5.15 1.96 0.78
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:49  up 2 mins, 1 user, load averages: 4.58 1.95 0.79
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:49  up 2 mins, 1 user, load averages: 4.30 1.93 0.79
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:49  up 3 mins, 1 user, load averages: 4.11 1.93 0.80
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:49  up 3 mins, 1 user, load averages: 4.02 1.95 0.81
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:50  up 3 mins, 1 user, load averages: 4.26 2.03 0.85
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:50  up 3 mins, 1 user, load averages: 4.16 2.05 0.86
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:50  up 3 mins, 1 user, load averages: 3.99 2.05 0.86
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:50  up 3 mins, 1 user, load averages: 3.83 2.05 0.87
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:50  up 3 mins, 1 user, load averages: 3.68 2.05 0.88
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:50  up 3 mins, 1 user, load averages: 3.55 2.05 0.88
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:50  up 3 mins, 1 user, load averages: 3.42 2.04 0.89
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:50  up 3 mins, 1 user, load averages: 3.20 2.04 0.90
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:50  up 3 mins, 1 user, load averages: 3.11 2.04 0.91
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:50  up 4 mins, 1 user, load averages: 2.94 2.02 0.91
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:50  up 4 mins, 1 user, load averages: 2.86 2.02 0.92
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:51  up 4 mins, 1 user, load averages: 2.71 2.01 0.92
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:51  up 4 mins, 1 user, load averages: 2.65 2.01 0.92
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:51  up 4 mins, 1 user, load averages: 2.60 2.01 0.93
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:51  up 4 mins, 1 user, load averages: 2.55 2.00 0.93
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:51  up 4 mins, 1 user, load averages: 2.51 2.00 0.94
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:51  up 4 mins, 1 user, load averages: 2.47 2.00 0.95
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:51  up 4 mins, 1 user, load averages: 2.43 2.00 0.95
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:51  up 4 mins, 1 user, load averages: 2.64 2.05 0.98
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:51  up 4 mins, 1 user, load averages: 2.54 2.05 0.99
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|
+== test boot reachable:  3:51  up 5 mins, 1 user, load averages: 2.49 2.05 0.99
+keepsyms=1 debug=0x100 -v nmxamd=1 hxtest=1 
+nmxgpu-alive	75118 ms beat 40 irq 2416 nvrm -
+nmxgpu-stage	32942:hw vpe_v6_1|32944:ip_init done|32944:ip_late_init|32948:attached|32948:registered, fb publish|36020:fb modeset|36056:fb modeset done|36088:fb published|36092:hold released|

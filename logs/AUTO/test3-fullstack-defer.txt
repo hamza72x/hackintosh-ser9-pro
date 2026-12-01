@@ -1,0 +1,6 @@
+== normal boot  4:12  up 34 secs, 1 user, load averages: 1.95 0.46 0.17
+(0.1)
+71F7E293-087E-3F56-8FE8-2408B931A751
+nmxaccel-arm	1
+Shutdown NOW!
+Connection to <mac-lan-ip> closed by remote host.

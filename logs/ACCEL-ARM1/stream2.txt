@@ -1,0 +1,40 @@
+Filtering the log data using "process == "kernel" OR process == "WindowServer" OR process == "loginwindow""
+Timestamp               Ty Process[PID:TID]
+2026-12-01 02:51:38.545 Df kernel[0:9d9] (apfs) apfs_mount:30419: disk1s4 EALREADY; rooted from snap, apfs <decode: bad range for [%p] got [offs:19 len:0 within:0]>
+2026-12-01 02:51:38.549 Df kernel[0:9d9] (apfs) apfs_log_op_with_proc:3197: disk1s4 mounting volume Mackintosh HD, requested by: mount_apfs (pid 397); parent: com.apple.Mobile (pid 337)
+2026-12-01 02:51:38.553 Df kernel[0:9d9] (apfs) authapfs_seal_break:504: disk1s4 integrity protection will be disabled (from xid: 13783)
+2026-12-01 02:51:38.559 Df kernel[0:9d9] (apfs) apfs_mount_livefs:30113: disk1 mount no firmlinks
+2026-12-01 02:51:38.562 Df kernel[0:9d9] (apfs) revert_to_snapshot:1614: disk1s4 Reverting to snapshot w/xid 281 and old sblock oid 1303891.
+2026-12-01 02:51:38.566 Df kernel[0:9d9] (apfs) revert_extents_to_snapshot:1426: disk1s4 free'ing extents in main extentref tree 1158176
+2026-12-01 02:51:38.569 Df kernel[0:843] tcp connected: [<IPv4-redacted>:49158<-><IPv4-redacted>:5223] interface: en0 (skipped: 0)
+so_gencnt: 782 t_state: ESTABLISHED process: apsd:134 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 0 ms error: 0 so_error: 0 svc/tc: 300 flow: 0xb6579380
+2026-12-01 02:51:38.570 Df kernel[0:9d9] (apfs) free_allocated_snapshot_extents:1338: disk1s4 processed 0 extents and free'd 0 blocks
+2026-12-01 02:51:38.583 Df kernel[0:9d9] (apfs) supplemental_tree_revert:311: disk1s4 reverted supplemental tree (type 5): 1158186 -> 1160146
+2026-12-01 02:51:38.596 Df kernel[0:9fb] (apfs) omap_cleanup:1565: disk1s4 started cleaning snapshots 13784-13784
+2026-12-01 02:51:38.619 Df kernel[0:9fb] (apfs) omap_cleanup:1790: disk1s4 completed cleaning snapshot 13784, om_snap_count 1 om_most_recent_snap 13784
+2026-12-01 02:51:38.624 Df kernel[0:9fb] (apfs) obj_cache_remove_reverted_fs_objects:1870: disk1s4 removing reverted fs objects for fs 1299: 282 - 13784
+2026-12-01 02:51:38.628 Df kernel[0:9d9] (apfs) revert_to_snapshot:1718: disk1s4 DONE reverting to snapshot w/xid 281
+2026-12-01 02:51:38.629 E  kernel[0:3c2] (Sandbox) Sandbox: apsd(134) deny(1) user-preference-write com.apple.apsd
+2026-12-01 02:51:38.632 Df kernel[0:9d9] (apfs) authapfs_seal_break:504: disk1s4 integrity protection will be disabled (from xid: 13786)
+2026-12-01 02:51:38.639 Df kernel[0:9d9] (apfs) handle_mount:890: disk1s4 vol-uuid: FE01008D-B334-4082-AA5E-1ED623B15FC7 block size: 4096 block count: 244139436 (unencrypted; flags: 0x201; features: 21.0.12)
+2026-12-01 02:51:38.643 Df kernel[0:9d9] (apfs) handle_mount:903: disk1s4 setting dev block size to 4096 from 512
+2026-12-01 02:51:38.647 Df kernel[0:9d9] (apfs) apfs_log_op_with_proc:3197: disk1s4 mount-complete volume Mackintosh HD, requested by: mount_apfs (pid 397); parent: com.apple.Mobile (pid 337)
+2026-12-01 02:51:38.652 Df kernel[0:9d9] ioqueue_depth = 256,   ioscale = 8
+2026-12-01 02:51:38.661 Df kernel[0:8c3] (apfs) apfs_log_op_with_proc:3197: disk1s4 unmounting volume Mackintosh HD, requested by: com.apple.MobileSoftwareUpdate. (pid 337); parent: launchd (pid 1)
+2026-12-01 02:51:38.666 Df kernel[0:8c3] (apfs) apfs_vfsop_unmount:3378: disk1s4 waiting for purgatory cleaner to finish
+2026-12-01 02:51:38.670 Df kernel[0:8c3] (apfs) authapfs_seal_restore:604: disk1s4 integrity protection will be re-enabled
+2026-12-01 02:51:38.674 Df kernel[0:8c3] (apfs) apfs_vfsop_unmount:3708: disk1 nx_num_vols_mounted is 5
+2026-12-01 02:51:38.678 Df kernel[0:8c3] (apfs) apfs: total mem allocated: 150088691 (143 mb);
+2026-12-01 02:51:38.682 Df kernel[0:8c3] (apfs) apfs_vfsop_unmount:3721: all done.  going home.  (numMountedAPFSVolumes 6)
+2026-12-01 02:51:38.686 Df kernel[0:a03] (IOPCIFamily) [PCIe:0 33711031802 ns] [childPublished()] child Mackintosh HD(0x100000321) published
+2026-12-01 02:51:38.690 Df kernel[0:467] PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+2026-12-01 02:51:38.706 Df kernel[0:467] PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+2026-12-01 02:51:38.952 Df kernel[0:474] bpf0 closed and detached from en0 fcount 16 dcount 0 by configd:103
+2026-12-01 02:51:39.257 Df kernel[0:89c] (AppleMobileFileIntegrity) AMFI: [non-fatal] unable to accelerate context: com.apple.XProtectFramework.plugins.CertPrune | 65285
+2026-12-01 02:51:39.900 E  kernel[0:256] (Sandbox) 1 duplicate report for Sandbox: apsd(134) deny(1) user-preference-write com.apple.apsd
+2026-12-01 02:51:39.900 E  kernel[0:256] (Sandbox) Sandbox: dasd(145) deny(1) mach-lookup com.apple.OSIntelligence.charging
+2026-12-01 02:51:40.078 Df kernel[0:7f7] (NMXGPU) <6>[drm] pre_validate_dsc:1601 MST_DSC dsc precompute is not needed
+2026-12-01 02:51:40.136 Df kernel[0:7f7] (NMXGPU) NullMoth display: 3840x2160, pitch 15360, phys 0x87c000000, 594000 kHz pixel clock
+2026-12-01 02:51:40.140 Df kernel[0:7f7] (IOGraphicsFamily) GTrace synchronization point 3
+2026-12-01 02:51:40.143 Df kernel[0:7f7] (NMXGPU) NullMoth display: paging wake setup failed (gate 0 call 1 tap 1)
+Timeout, server <mac-lan-ip> not responding.

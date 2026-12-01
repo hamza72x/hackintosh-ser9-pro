@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Boot-time helpers for the 890M stack ON THE MAC (sudo). Nothing here needs a login or the network.
 #
-#   gpu/boot-helpers.sh install     installs both LaunchDaemons below
+#   gpu/boot-helpers.sh install     installs the default set: ws-sandbox-dri gpu-oneshot wdt-pet nmx-flip gpu-default
+#                                   (HX_DAEMONS="a b ..." picks others). ws-sandbox-dri reboots the Mac once.
 #   gpu/boot-helpers.sh uninstall
 #
 # local.hx370.ws-sandbox-dri (one shot, RunAtLoad): adds one rule to WindowServer's sandbox profile so RADV in
@@ -161,7 +162,7 @@ case " $($SC -n kern.bootargs) " in
 esac
 EOS
   sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh" "$D/wdt-pet.sh" "$D/ws-after-pipe.sh" "$D/nmx-flip.sh" "$D/gpu-default.sh"
-  for name in ${HX_DAEMONS:-ws-sandbox-dri nmxaccel-rearm gpu-oneshot}; do
+  for name in ${HX_DAEMONS:-ws-sandbox-dri gpu-oneshot wdt-pet nmx-flip gpu-default}; do
     sudo tee "$LD/local.hx370.$name.plist" >/dev/null <<EOP
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

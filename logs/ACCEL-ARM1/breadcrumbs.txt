@@ -1,0 +1,6 @@
+==  2:51  up 32 secs, 0 users, load averages: 1.16 0.30 0.11
+arm=nmxaccel-arm	0
+nmxaccel-stage	31229:probe|32144:probe|32144:armed-start|32144:fam-start|32148:newdm|32148:fam-ok|32148:registered|32148:enable|32148:enabled|32148:layout-ok|32148:fbwatch|
+nmxgpu-stage	31929:hw sdma_v6_0|31929:hw vcn_v4_0_5|31932:hw jpeg_v4_0_5|31932:hw mes_v11_0|31932:hw vpe_v6_1|31935:ip_init done|31938:ip_late_init|32143:attached|32144:registered, fb publish|
+com.nullmoth.NMXGPU
+com.nullmoth.NMXAccel

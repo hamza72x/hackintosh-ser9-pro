@@ -1,0 +1,23 @@
+diff --git a/gpu-port/xkpi/xnu/nmx_fb.cpp b/gpu-port/xkpi/xnu/nmx_fb.cpp
+index 48bc620..9397fcf 100644
+--- a/gpu-port/xkpi/xnu/nmx_fb.cpp
++++ b/gpu-port/xkpi/xnu/nmx_fb.cpp
+@@ -802,7 +802,8 @@ public:
+          * NMXAccel's first mode change then faults in getAttributeExt (CR2 0x120, 10 s into the boot), and without it
+          * WindowServer's pipe never goes active (black panel). The source build lost the personality key that the
+          * Step80 installer had written into Info.plist, which is exactly that. Opt out only with an explicit false. */
+-        const bool owned = internalPanel && !foreign && provider->getProperty("NMXOwnsDisplay") != kOSBooleanFalse;
++        /* hx370: own any display NMXGPU drives (external HDMI/DP too), not only the 2880x1800 internal panel */
++        const bool owned = !foreign && provider->getProperty("NMXOwnsDisplay") != kOSBooleanFalse;
+         fForeign = foreign;
+         setProperty("IOFBDependentIndex", foreign ? 4ULL : 0ULL, 32);
+         if (foreign) {
+@@ -816,7 +817,7 @@ public:
+             setProperty("NMXOwnsDisplay", kOSBooleanTrue);
+         }
+         if (foreign || owned) {
+-            setProperty("built-in", kOSBooleanTrue);
++            if (fDisplay.internal) setProperty("built-in", kOSBooleanTrue);   /* hx370: an external monitor is not built-in */
+             // Frozen AGDC K5 timing wire format, actual selected DRM timing (Hz/milli-Hz).
+             // No synthetic timing or HDR capability. Consumers validate this tagged 13-word record.
+             if (fInfo.pclk_khz && fInfo.pclk_khz <= 0xffffffffU / 1000) {
