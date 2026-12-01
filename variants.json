@@ -19,6 +19,13 @@
       "drop_kexts": [
         "itlwm"
       ]
+    },
+    "I": {
+      "label": "INTERNAL",
+      "desc": "HX370-FINAL for the internal disk's ESP: OpenCore registers its own UEFI boot entry (LauncherOption Full), so the stick is not needed",
+      "set": {
+        "Misc.Boot.LauncherOption": "Full"
+      }
     }
   }
 }
