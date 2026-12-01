@@ -94,6 +94,8 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 
 | 64 | Test 10 (clean, no WindowServer restart): loginwindow stable, pipe presents, but the desktop is black with a stuck cursor. Cause: `debug.nmxaccel_flip=0` (default) copies every 4K frame with the CPU, 3.6 s a frame here (`beam_copy_us`). Mode 2 (copy + flip): flips latch, still ~0.7 s copies. **Mode 1 (zero copy)**: 280 flips in 15 s, 0 copy time, 0 failures | ✅ | daemon `local.hx370.nmx-flip` sets mode 1 on GPU boots (GA403WM uses a similar default daemon, mode 2) |
 
+| 65 | GPU desktop by default: `local.hx370.gpu-default` re-arms `nmxamd=1 hxtest=1` + `nmxaccel-arm` every boot, stops the watchdog once a GPU boot is healthy (new sysctl `debug.hx370_wdt_stop`), counts failed GPU boots and stays normal after 3 in a row | installed; first unattended GPU reboot pending | off switch: `/Library/HX370/gpu-default.off` |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).

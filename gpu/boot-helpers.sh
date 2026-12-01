@@ -18,6 +18,8 @@
 # local.hx370.wdt-pet (GPU test boots only): keeps the chipset watchdog from firing while the network answers (see
 #   gpu/wdtstop/HX370WdtStop.cpp), so a healthy test boot stays up for live userland work over SSH.
 # local.hx370.nmx-flip (GPU boots only): turns on NMXAccel's zero-copy page flips (TRIED #64).
+# local.hx370.gpu-default (every boot): GPU desktop by default; stops the watchdog once a GPU boot is healthy, re-arms
+#   the GPU for the next boot, and gives up after 3 failed GPU boots in a row (TRIED #65).
 # local.hx370.ws-after-pipe (GPU boots only, DO NOT INSTALL: TRIED #61): restarts WindowServer once after NMXAccel's
 #   display pipe is armed. At the login window this leaves loginwindow half-connected and looping through fast logouts;
 #   since NMXGPU owns the external display (TRIED #59-60) WindowServer binds to the pipe without it.
@@ -118,7 +120,47 @@ for i in $(seq 1 480); do
 done
 echo "$(date '+%F %T') debug.nmxaccel_flip never appeared" >> /Library/HX370/nmx-flip.log
 EOS
-  sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh" "$D/wdt-pet.sh" "$D/ws-after-pipe.sh" "$D/nmx-flip.sh"
+  sudo tee "$D/gpu-default.sh" >/dev/null <<'EOS'
+#!/bin/bash
+# Every boot: the GPU desktop is the default, with a way back.
+# - GPU boot (nmxamd=1): once it is healthy (180 s up, NMXAccel's pipe armed, flips latching, WindowServer running) stop
+#   the chipset watchdog for this boot (HX370WdtStop's debug.hx370_wdt_stop) and arm the GPU again for the next boot.
+#   A GPU boot that freezes never gets here: the watchdog resets it, and gpu-oneshot already took the flags out.
+# - Normal boot: if a GPU boot was pending, it failed: count it. Below 3 failures in a row arm the GPU for the next
+#   boot (the takeover freeze is intermittent), else stay on the normal desktop until `sudo nvram -d hx-gpu-fails`.
+# Off switch: touch /Library/HX370/gpu-default.off
+L=/Library/HX370/gpu-default.log; NV=/usr/sbin/nvram; SC=/usr/sbin/sysctl
+log() { echo "$(date '+%F %T') $*" >> $L; }
+[ -e /Library/HX370/gpu-default.off ] && { log "off (gpu-default.off)"; exit 0; }
+arm_next() {
+  cur=$($NV boot-args 2>/dev/null | cut -f2-)
+  case " $cur " in *" nmxamd=1 "*) ;; *) $NV boot-args="$(echo "$cur nmxamd=1 hxtest=1" | sed 's/^ *//')";; esac
+  $NV nmxaccel-arm=1; $NV hx-gpu-pending=1
+}
+up() { echo $(( $(date +%s) - $($SC -n kern.boottime | sed -E 's/^.*sec = ([0-9]+),.*$/\1/') )); }
+fails=$($NV hx-gpu-fails 2>/dev/null | cut -f2); fails=${fails:-0}
+case " $($SC -n kern.bootargs) " in
+*" nmxamd=1 "*)
+  for i in $(seq 1 600); do
+    if [ "$(up)" -ge 180 ] && $NV nmxaccel-stage 2>/dev/null | grep -q PIPE-ARMED &&
+       [ "$($SC -n debug.nmxaccel_flip_latched 2>/dev/null || echo 0)" -gt 0 ] && /usr/bin/pgrep -x WindowServer >/dev/null; then
+      $SC -w debug.hx370_wdt_stop=1 >/dev/null 2>&1; w=$?
+      $NV hx-gpu-fails=0; arm_next
+      log "GPU boot healthy at $(up) s: watchdog stop rc $w, GPU armed for the next boot"; exit 0
+    fi
+    sleep 5
+  done
+  log "GPU boot not healthy after 50 min: left to the watchdog" ;;
+*)
+  sleep 60   # gpu-oneshot runs first at boot; arming before it would be undone
+  if [ "$($NV hx-gpu-pending 2>/dev/null | cut -f2)" = "1" ]; then
+    fails=$((fails + 1)); $NV hx-gpu-fails=$fails; $NV -d hx-gpu-pending; log "previous GPU boot failed ($fails in a row)"
+  fi
+  if [ "$fails" -lt 3 ]; then arm_next; log "normal boot: GPU armed for the next boot"
+  else log "$fails failed GPU boots in a row: staying on the normal desktop (sudo nvram -d hx-gpu-fails to retry)"; fi ;;
+esac
+EOS
+  sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh" "$D/wdt-pet.sh" "$D/ws-after-pipe.sh" "$D/nmx-flip.sh" "$D/gpu-default.sh"
   for name in ${HX_DAEMONS:-ws-sandbox-dri nmxaccel-rearm gpu-oneshot}; do
     sudo tee "$LD/local.hx370.$name.plist" >/dev/null <<EOP
 <?xml version="1.0" encoding="UTF-8"?>

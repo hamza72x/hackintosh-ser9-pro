@@ -84,6 +84,18 @@ static int hxPetHandler SYSCTL_HANDLER_ARGS
 }
 SYSCTL_PROC(_debug, OID_AUTO, hx370_wdt_pet, CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_LOCKED, nullptr, 0, hxPetHandler, "I",
             "HX370: restart the FCH watchdog countdown (GPU test boots only)");
+
+// stop the watchdog for good on this boot (local.hx370.gpu-default writes it once a GPU boot is healthy, so a network
+// outage later can't reset a working machine)
+static int hxStopHandler SYSCTL_HANDLER_ARGS
+{
+    int v = 0;
+    int err = sysctl_handle_int(oidp, &v, 0, req);
+    if (err || !req->newptr) return err;
+    return HX370WdtStop::stopWatchdog("GPU boot healthy (debug.hx370_wdt_stop)") ? 0 : ENODEV;
+}
+SYSCTL_PROC(_debug, OID_AUTO, hx370_wdt_stop, CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_LOCKED, nullptr, 0, hxStopHandler, "I",
+            "HX370: stop the FCH watchdog for the rest of this boot");
 static bool hxPetRegistered;
 
 void HX370WdtStop::later(thread_call_param_t, thread_call_param_t)
@@ -99,7 +111,7 @@ bool HX370WdtStop::start(IOService *provider)
         stopWatchdog("normal boot");
         return true;
     }
-    sysctl_register_oid(&sysctl__debug_hx370_wdt_pet); hxPetRegistered = true;
+    sysctl_register_oid(&sysctl__debug_hx370_wdt_pet); sysctl_register_oid(&sysctl__debug_hx370_wdt_stop); hxPetRegistered = true;
     IOLog("HX370WdtStop: GPU test boot (hxtest=1): watchdog left running; debug.hx370_wdt_pet restarts it\n");
     registerService();
     return true;
@@ -107,7 +119,7 @@ bool HX370WdtStop::start(IOService *provider)
 
 void HX370WdtStop::stop(IOService *provider)
 {
-    if (hxPetRegistered) { sysctl_unregister_oid(&sysctl__debug_hx370_wdt_pet); hxPetRegistered = false; }
+    if (hxPetRegistered) { sysctl_unregister_oid(&sysctl__debug_hx370_wdt_pet); sysctl_unregister_oid(&sysctl__debug_hx370_wdt_stop); hxPetRegistered = false; }
     if (fCall) { thread_call_cancel(fCall); thread_call_free(fCall); fCall = nullptr; }
     IOService::stop(provider);
 }
