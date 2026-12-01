@@ -102,6 +102,8 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 | 69 | Audio: macOS 26 has no AppleHDA, so AppleALC (layout 21) drives nothing (`HDEF` has no `AppleHDAController`; only a USB device in CoreAudio). SimpleHDA v1.0.1 (zip hash = GA403WM's, 10/10 files match, source reviewed) after AppleALC, HAL plugin (Apple-signed bundle, package has no scripts), `shda-lang=en` | installed, reboot pending | `deps.json`, `tools/build.py` |
 | 70 | "AMD Radeon 890M" label: `model` + `VRAM,totalMB` 512 on the GPU in A2 (no `#display` rename) | installed, reboot pending | About This Mac showed "Display 31 MB" |
 
+| 71 | Reboot with SimpleHDA + HAL plugin + GPU `model`/`VRAM,totalMB` (A2, 20:24 UTC+6) | ❌ boot loop: network comes up (ping answers) but macOS never finishes starting (SSH refused, the GPU one-shot daemon never runs), so the watchdog resets every ~5 min into the same boot. Needs hands at the machine | the safety net can't catch a hang after the network but before launch daemons. Recover: OpenCore menu -> UEFI Shell -> copy `EFI.bak-20261201-062323\OC\config.plist` over `EFI\OC\config.plist`. Then test SimpleHDA and the label separately, on a normal (non-GPU) boot first |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).
