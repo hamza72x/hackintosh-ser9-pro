@@ -71,9 +71,12 @@ KEXTS = [
 ]
 
 # Shipped in Kexts/ but disabled by default: with all CPUs, macOS Recovery never reached its UI
-# while these were loaded (rounds 6-7: N6, N7, R7; bluetoothd never started), and did in ~2.5 min
-# without them (Q7). One CPU hid the problem (P6). Variants re-enable them with "enable_kexts".
-KEXTS_DISABLED = {"itlwm", "BlueToolFixup", "IntelBluetoothFirmware", "IntelBTPatcher"}
+# while itlwm and the Bluetooth kexts were loaded together (rounds 6-7: N6, N7, R7), and did in
+# ~2.5 min without them (Q7). Round 8 bisected it: itlwm alone (T8-ITLWM) reached the UI and
+# scanned; Bluetooth alone too, but bluetoothd crash-loops (UART transport never appears).
+# Owner, 2026-12-01: Wi-Fi on, Bluetooth off until both are fixed. Variants re-enable with
+# "enable_kexts" and drop with "drop_kexts".
+KEXTS_DISABLED = {"BlueToolFixup", "IntelBluetoothFirmware", "IntelBTPatcher"}
 
 OC_DRIVERS = ["OpenRuntime.efi", "ResetNvramEntry.efi"]  # plus HfsPlus.efi from OcBinaryData
 OC_TOOLS = ["OpenShell.efi"]

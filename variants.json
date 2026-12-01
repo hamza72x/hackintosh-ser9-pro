@@ -1,36 +1,23 @@
 {
   "_comment": "Config variants for A/B testing on the real machine. tools/build.py --variants builds each into build/variants/<KEY>/EFI (base config + 'set' overrides, 'boot_args' replaces the boot-args, 'boot_args_append' adds to them, 'mmio_whitelist' keeps firmware MMIO regions runtime-mapped). tools/make-usb.sh --variants puts each on its own stick partition labelled <label>; tools/test-variant.sh <label> boots one unattended (BootNext) and collects its logs when Fedora is back. Labels are FAT volume labels: at most 11 ASCII characters. Earlier rounds: git history and logs/NOTES.md.",
-  "round": 8,
-  "_logging": "Round 8: base config = Q7 (all CPUs, Wi-Fi/BT kexts disabled), which reached the Recovery UI in ~2.5 min. A-FINAL is the installer config exactly as tools/build.py builds it (no watchdog, no test logging). B-D: watchdog 900 s + PCI log, to confirm Q7 and bisect the Wi-Fi/BT kexts.",
+  "round": 9,
+  "_logging": "Round 9: base = round 8 + ItlXhciKick (USB input fix, confirmed by the owner) + itlwm on (Bluetooth still off). A is the installer config. B checks the combination unattended: Recovery UI reached, itlwm firmware/scan, ItlXhciKick statistics (itlz0 NVRAM: kicks/hits per controller). C is the fallback if itlwm causes trouble.",
   "variants": {
     "A": {
       "label": "HX370-FINAL",
-      "desc": "The installer config: base build, all CPUs, Wi-Fi/BT kexts off, no watchdog"
+      "desc": "The installer config: all CPUs, ItlXhciKick, Wi-Fi (itlwm) on, Bluetooth off, no watchdog"
     },
     "B": {
-      "label": "Q8-REPEAT",
-      "desc": "Q7 again (reproducibility), watchdog 900 s",
-      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632",
-      "wdt_efi": 900
+      "label": "R9-WIFI",
+      "desc": "A with watchdog 600 s and verbose logging: confirms itlwm + ItlXhciKick together",
+      "boot_args": "-v keepsyms=1 debug=0x8",
+      "wdt_efi": 600
     },
     "C": {
-      "label": "T8-ITLWM",
-      "desc": "All CPUs + itlwm only (BT kexts off)",
-      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632",
-      "wdt_efi": 900,
-      "enable_kexts": [
+      "label": "R9-NOWIFI",
+      "desc": "Fallback: A without itlwm",
+      "drop_kexts": [
         "itlwm"
-      ]
-    },
-    "D": {
-      "label": "T8-BT",
-      "desc": "All CPUs + Intel BT kexts only (itlwm off)",
-      "boot_args": "-v keepsyms=1 debug=0x8 pci_log_mode=0x3 pci_log=0x632",
-      "wdt_efi": 900,
-      "enable_kexts": [
-        "BlueToolFixup",
-        "IntelBluetoothFirmware",
-        "IntelBTPatcher"
       ]
     }
   }
