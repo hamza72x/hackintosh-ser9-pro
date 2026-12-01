@@ -108,6 +108,9 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 
 | 73 | Why FileVault won't turn off (-69595), from the log of the 19:27 attempt | cause: `apfs_filevault_allowed: ... Filevault is not allowed when ARV seal is broken`. The WindowServer `/dev/dri` sandbox rule (TRIED #42) is a patched, blessed system snapshot, so APFS refuses FileVault changes either way | way out: boot the last sealed snapshot (`bless --mount / --last-sealed-snapshot`, GPU off for that boot), `fdesetup disable`, let decryption finish, then re-add the sandbox rule (`gpu/boot-helpers.sh install`) and turn on automatic login |
 
+| 74 | AmdCppc: CPPC on (`debug.amdcppc.cppc=1`), EPP 128 and 0 | no gain: 1 thread 3.3 GHz, 24 threads ~3.25 GHz avg (max 3.8) both before and after; Tctl 85-89 °C, package 22-27 W under full load | not the CPPC request. Likely cause (GA403WM saw the same): idle cores only HLT, no CC6, so there is no boost headroom; fixing that is an idle-state driver, not a setting. AmdCppc stays (read-only sensors: `debug.amdcppc.freq`, `.sensors`) |
+| 75 | FileVault off: bless the last sealed snapshot (`bless --mount / --bootefi --last-sealed-snapshot`), boot it with the GPU off, `fdesetup disable -inputplist` | ✅ "FileVault has been disabled", decryption ~8 %/min | then automatic login, re-add the sandbox rule, GPU back on |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).
