@@ -55,7 +55,9 @@ if [[ -n ${COLLECT_ONLY:-} ]]; then
   # The boot was already started (or this script was interrupted after it): only wait and collect.
   echo "[$(now)] $label: COLLECT_ONLY, waiting for $host"
   start=$(date +%s)
+  boot_t=${BOOT_EPOCH:-$(( start - 900 ))}   # when the boot began (epoch); default: 15 min ago
 else
+boot_t=$(date +%s)
 if (( wdt > 0 )); then /usr/bin/scp -q "$root/tools/wdt.py" "$host:hackintosh-usb/wdt.py"; fi
 echo "[$(now)] $label: setting BootNext$( (( wdt > 0 )) && echo " + watchdog ${wdt}s") and rebooting $host"
 "${ssh[@]}" "bash -s -- '$label' '$wdt'" <<<"$RS"$'\n'"$remote_boot"
@@ -88,6 +90,23 @@ python3 -I "$root/tools/redact.py" "$rs" >/dev/null || true
 # lines; keep them as one sorted timeline (deduplicated) next to the raw clusters.
 grep -h -E '^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) +[0-9]+ [0-9:]{8} ' "$rs"/cluster*.txt 2>/dev/null \
   | sort -u > "$rs/TIMELINE.txt" || true
+# RAM keeps text from earlier boots too: keep only lines stamped after this boot began (macOS logs
+# in UTC), the rest goes to TIMELINE-older.txt, so an old run can't count as this run's success.
+python3 -I - "$rs/TIMELINE.txt" "$boot_t" <<'PY' || true
+import sys, time, calendar
+path, t0 = sys.argv[1], int(sys.argv[2]) - 60
+year = time.gmtime().tm_year
+new, old = [], []
+for line in open(path, errors="replace"):
+    try:
+        t = calendar.timegm(time.strptime(f"{year} {line[:15]}", "%Y %b %d %H:%M:%S"))
+    except ValueError:
+        old.append(line); continue
+    (new if t >= t0 else old).append(line)
+open(path, "w").writelines(new)
+open(path.replace("TIMELINE.txt", "TIMELINE-older.txt"), "w").writelines(old)
+print(f"timeline: {len(new)} lines from this boot, {len(old)} older lines set aside", file=sys.stderr)
+PY
 echo "[$(now)] recovered $(wc -l < "$rs/TIMELINE.txt") syslog lines; last: $(tail -1 "$rs/TIMELINE.txt" | cut -c1-120)"
 # Success = the macOS Recovery UI ran (the SER9 has no Ethernet cable, so the LAN check can't see it).
 if grep -q -E ' (Language Chooser|Installer Progress|Recovery|macOS Utilities)\[[0-9]+\]' "$rs/TIMELINE.txt"; then
