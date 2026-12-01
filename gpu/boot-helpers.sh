@@ -17,6 +17,8 @@
 #   the GPU takeover is followed by one without NMXAccel instead of another crash.
 # local.hx370.wdt-pet (GPU test boots only): keeps the chipset watchdog from firing while the network answers (see
 #   gpu/wdtstop/HX370WdtStop.cpp), so a healthy test boot stays up for live userland work over SSH.
+# local.hx370.ws-after-pipe (GPU boots only): restarts WindowServer once after NMXAccel's display pipe is armed, so
+#   CoreDisplay binds the desktop to it (WindowServer starts before NMXGPU's framebuffer exists).
 set -euo pipefail
 D=/Library/HX370; LD=/Library/LaunchDaemons
 
@@ -84,7 +86,20 @@ while true; do
   sleep 20
 done
 EOS
-  sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh" "$D/wdt-pet.sh"
+  sudo tee "$D/ws-after-pipe.sh" >/dev/null <<'EOS'
+#!/bin/bash
+# GPU boots only (nmxamd=1): WindowServer starts before NMXGPU publishes its framebuffer (~37 s) and builds its display
+# list without NMXAccel's display pipe, so it renders on the GPU but never presents. Once the pipe is armed, restart
+# WindowServer once so CoreDisplay binds the desktop to it. Runs before the login in practice (the pipe arms ~38 s).
+/usr/sbin/sysctl -n kern.bootargs | grep -q 'nmxamd=1' || exit 0
+L=/Library/HX370/ws-after-pipe.log
+for i in $(seq 1 240); do /usr/sbin/nvram nmxaccel-stage 2>/dev/null | grep -q PIPE-ARMED && break; sleep 1; done
+/usr/sbin/nvram nmxaccel-stage 2>/dev/null | grep -q PIPE-ARMED || { echo "$(date '+%F %T') pipe never armed" >> $L; exit 0; }
+sleep 3
+echo "$(date '+%F %T') pipe armed; WindowServer pid $(pgrep -x WindowServer) started $(ps -o lstart= -p $(pgrep -x WindowServer)); restarting it once" >> $L
+/usr/bin/killall -HUP WindowServer
+EOS
+  sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh" "$D/wdt-pet.sh" "$D/ws-after-pipe.sh"
   for name in ${HX_DAEMONS:-ws-sandbox-dri nmxaccel-rearm gpu-oneshot}; do
     sudo tee "$LD/local.hx370.$name.plist" >/dev/null <<EOP
 <?xml version="1.0" encoding="UTF-8"?>

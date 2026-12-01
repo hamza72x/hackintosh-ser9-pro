@@ -1,0 +1,85 @@
+2026-12-01 05:11:22.071 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+2026-12-01 05:11:22.072 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+2026-12-01 05:11:22.076 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x41dc9d00 main in CGXMainDisplayDevice 	
+2026-12-01 05:11:22.229 Df WindowServer[198:397] [com.apple.CoreDisplay:default] [WARN] - Creating FB 1 of 1
+2026-12-01 05:11:22.240 Df WindowServer[198:397] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: Setting mode 0x0 with depth 0x0 on displayID: 0x0 fbRegID: 0x100000460
+2026-12-01 05:11:22.240 Df WindowServer[198:397] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: IOService:/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/GPPA@8,1/IOPP/VGA@0-756e6b6e-717-0
+2026-12-01 05:11:22.240 Df WindowServer[198:397] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: Failed to obtain mode info from IOFBGetDisplayModeInformation()
+2026-12-01 05:11:22.247 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - 	
+2026-12-01 05:11:22.248 Df WindowServer[198:397] [com.apple.CoreDisplay:default] [WARN] - Created FB 1 of 1
+2026-12-01 05:11:22.251 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Error: No property 'FB_Triage', or property isn't a string.
+2026-12-01 05:11:22.251 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Error: Can't get value for key 'Triage'.
+2026-12-01 05:11:22.251 Df WindowServer[198:397] [com.apple.CoreDisplay:default] [WARN] - GPU: FB: 1 of 1 opened
+2026-12-01 05:11:22.252 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in AddCGXDisplayDeviceToDeviceList 	
+2026-12-01 05:11:22.262 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - isBroadwellOrLater_block_invoke: sysctlbyname fail with error status 0x00000000
+2026-12-01 05:11:22.262 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - isSkylakeOrLater_block_invoke: sysctlbyname fail with error status 0x00000000
+2026-12-01 05:11:22.262 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - isCannonLakeOrLater_block_invoke: sysctlbyname fail with error status 0x00000000
+2026-12-01 05:11:22.263 Df WindowServer[198:397] [com.apple.CoreDisplay:default] [WARN] - get_display_device_info: force8BPC = YES
+2026-12-01 05:11:22.263 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Display id 0x00000000 -> 0x5b81c5c0
+2026-12-01 05:11:22.263 Df WindowServer[198:397] [com.apple.CoreDisplay:default] [WARN] - get_display_device_info: Display 0x5b81c5c0 force8BPC=YES isBDW=YES isSKL=NO isCNL=YES isAcc=NO isMUX=NO isBuiltIn=NO isMobile=YES isSkylakeMacBook=NO
+2026-12-01 05:11:22.263 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - device_preserves_framebuffer: IOFBNeedsRefresh key not found in IORegistry
+2026-12-01 05:11:22.263 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - device_preserves_framebuffer: needs_refresh = NO
+2026-12-01 05:11:23.615 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+2026-12-01 05:11:23.615 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+2026-12-01 05:11:23.615 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+2026-12-01 05:11:23.615 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+2026-12-01 05:11:23.616 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+2026-12-01 05:11:23.616 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+2026-12-01 05:11:23.616 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+2026-12-01 05:11:23.616 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+2026-12-01 05:11:23.616 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+2026-12-01 05:11:23.617 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+2026-12-01 05:11:23.619 Df WindowServer[198:397] (CoreDisplay) CDN - Bootstrap Port: 2819
+2026-12-01 05:11:23.619 Df WindowServer[198:397] (CoreDisplay) CDN - Local Port: 59523 (com.apple.CoreDisplay.Notification)
+2026-12-01 05:11:23.620 Df WindowServer[198:8d1] [com.apple.iohid:default] Connection added: IOHIDEventSystemConnection uuid:9FC105CA-A2A3-4D5E-B665-E24642E62196 pid:198 process:WindowServer type:Rate Controlled entitlements:0x3 caller:SkyLight: _ZN2WS8Display
+2026-12-01 05:11:23.675 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Reconfiguration started
+2026-12-01 05:11:23.675 Df WindowServer[198:397] [com.apple.CoreDisplay:default] [WARN] - CGXDisplaysWillReconfigure: Posting kCGSDisplayWillReconfigure
+2026-12-01 05:11:23.692 Df WindowServer[198:397] [com.apple.CoreDisplay:default] [WARN] - CGXDisplaysDidReconfigure: Posting kCGSDisplayDidReconfigure
+2026-12-01 05:11:23.692 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Reconfiguration finished
+2026-12-01 05:11:24.969 Df WindowServer[198:397] [com.apple.CoreDisplay:default] [WARN] - CGXRestoreDisplayConfiguration: Deferring and no saved conf and kCGXLoginServiceType; starting with layout:
+2026-12-01 05:12:28.696 Df WindowServer[198:1dec] [com.apple.iohid:default] Connection removed: IOHIDEventSystemConnection uuid:9FC105CA-A2A3-4D5E-B665-E24642E62196 pid:198 process:WindowServer type:Rate Controlled entitlements:0x3 caller:SkyLight: _ZN2WS8Disp
+2026-12-01 05:12:28.699 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x5b81c5c0 offline 	
+2026-12-01 05:12:28.700 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Unable to find display pipe for IOFB service / regID: 0xf443 / 0x100000460
+2026-12-01 05:12:28.701 E  WindowServer[198:397] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x5b81c5c0 offline 	
+2026-12-01 05:13:42.625 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+2026-12-01 05:13:42.626 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+2026-12-01 05:13:42.632 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x41dc9d00 main in CGXMainDisplayDevice 	
+2026-12-01 05:13:42.856 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - Creating FB 1 of 1
+2026-12-01 05:13:42.870 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: Setting mode 0x0 with depth 0x0 on displayID: 0x0 fbRegID: 0x100000552
+2026-12-01 05:13:42.870 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: IOService:/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/GPPA@8,1/IOPP/VGA@0-1c54-3209-31ff2fdee1467948
+2026-12-01 05:13:42.870 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: Failed to obtain mode info from IOFBGetDisplayModeInformation()
+2026-12-01 05:13:42.881 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - 	
+2026-12-01 05:13:42.882 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - Created FB 1 of 1
+2026-12-01 05:13:42.887 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Error: No property 'FB_Triage', or property isn't a string.
+2026-12-01 05:13:42.887 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Error: Can't get value for key 'Triage'.
+2026-12-01 05:13:42.887 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - GPU: FB: 1 of 1 opened
+2026-12-01 05:13:42.889 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in AddCGXDisplayDeviceToDeviceList 	
+2026-12-01 05:13:42.905 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - isBroadwellOrLater_block_invoke: sysctlbyname fail with error status 0x00000000
+2026-12-01 05:13:42.905 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - isSkylakeOrLater_block_invoke: sysctlbyname fail with error status 0x00000000
+2026-12-01 05:13:42.905 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - isCannonLakeOrLater_block_invoke: sysctlbyname fail with error status 0x00000000
+2026-12-01 05:13:42.905 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - get_display_device_info: force8BPC = YES
+2026-12-01 05:13:42.906 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Display id 0x00000000 -> 0x150c8240
+2026-12-01 05:13:42.906 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - get_display_device_info: Display 0x150c8240 force8BPC=YES isBDW=YES isSKL=NO isCNL=YES isAcc=NO isMUX=NO isBuiltIn=NO isMobile=YES isSkylakeMacBook=NO
+2026-12-01 05:13:42.906 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - device_preserves_framebuffer: IOFBNeedsRefresh key not found in IORegistry
+2026-12-01 05:13:42.906 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - device_preserves_framebuffer: needs_refresh = NO
+2026-12-01 05:13:43.262 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+2026-12-01 05:13:43.263 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+2026-12-01 05:13:43.263 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+2026-12-01 05:13:43.264 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+2026-12-01 05:13:43.264 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+2026-12-01 05:13:43.264 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+2026-12-01 05:13:43.265 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+2026-12-01 05:13:43.265 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+2026-12-01 05:13:43.265 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+2026-12-01 05:13:43.266 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+2026-12-01 05:13:43.269 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: Setting mode 0x1 with depth 0x0 on displayID: 0x150c8240 fbRegID: 0x100000552
+2026-12-01 05:13:43.269 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: IOService:/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/GPPA@8,1/IOPP/VGA@0-1c54-3209-31ff2fdee1467948
+2026-12-01 05:13:43.269 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: Mode has dimensions 3840x2160
+2026-12-01 05:13:43.270 Df WindowServer[198:39d] (CoreDisplay) CDN - Bootstrap Port: 7683
+2026-12-01 05:13:43.270 Df WindowServer[198:39d] (CoreDisplay) CDN - Local Port: 50563 (com.apple.CoreDisplay.Notification)
+2026-12-01 05:13:43.271 Df WindowServer[198:9be] [com.apple.iohid:default] Connection added: IOHIDEventSystemConnection uuid:87B42C97-92D1-4FC2-8726-6CB7D4714807 pid:198 process:WindowServer type:Rate Controlled entitlements:0x3 caller:SkyLight: _ZN2WS8Display
+2026-12-01 05:13:43.377 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Reconfiguration started
+2026-12-01 05:13:43.378 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - CGXDisplaysWillReconfigure: Posting kCGSDisplayWillReconfigure
+2026-12-01 05:13:43.409 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - CGXDisplaysDidReconfigure: Posting kCGSDisplayDidReconfigure
+2026-12-01 05:13:43.410 E  WindowServer[198:39d] [com.apple.CoreDisplay:default] [ERROR] - Reconfiguration finished
+2026-12-01 05:13:45.631 Df WindowServer[198:39d] [com.apple.CoreDisplay:default] [WARN] - CGXRestoreDisplayConfiguration: Deferring and no saved conf and kCGXLoginServiceType; starting with layout:

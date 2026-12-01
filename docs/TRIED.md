@@ -81,6 +81,9 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 | 54 | Test 6: GPU desktop with warm caches | ❌ screen frozen on an old frame; WindowServer renders on the GPU (66 fps) but NMXAccel saw 0 display transactions; a second WindowServer abort (CoreAnimation `push_surface` assert) | cause: Apple's generic `IONDRVFramebuffer` (".Display_boot") attaches to the 890M next to NMXAMDFB; CoreDisplay binds the desktop to it (no GPU pipe), sees two displays, builds an 8192x4320 canvas. Native 1:1 mode and displayfix don't help |
 | 55 | `HX370BootFBGuard` (OpenCore-injected): on `nmxamd=1` boots claims the GPU's `IOFramebuffer` match slot (score 200000 > IONDRV's 20000), declines on normal boots | built, installed | GA403WM does the same with a `#display` rename, which would blacken our normal boots |
 
+| 56 | Test 7: with HX370BootFBGuard | ⚠️ guard works (one display, no phantom), cursor visible, screen blank; still 0 display transactions. CoreDisplay: `IOFBGetDisplayModeInformation()` fails, "Unable to find display pipe for IOFB service", main display offline; it opened framebuffer 0x100000460 before NMXAMDFB existed | WindowServer builds its display list before NMXGPU publishes (~37 s) and never rebinds |
+| 57 | `local.hx370.ws-after-pipe`: on GPU boots restart WindowServer once after `PIPE-ARMED` | test 8 | GA403WM hides the GPU from IONDRV so WindowServer only starts on NMXAMDFB; their old `wsreset` did a similar restart |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).
