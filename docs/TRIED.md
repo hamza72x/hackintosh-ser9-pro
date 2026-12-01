@@ -115,6 +115,8 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 
 | 77 | Why WindowServer aborts once per GPU boot (`CA::OGL::Context::push_surface` from `FlattenNode::retain_surface`; boots 05:05 and 08:38 Mac time, both ~40-55 s uptime) | cause (GA403WM Step 74 analysed the same assert): a display on CoreAnimation's software compositor while a Metal device exists; the flatten cache then asserts. Here NMXGPU registers NMXAMDFB at ~36 s and NMXAccel arms the pipe (sets the framebuffer's accelerator) at ~38 s, so for ~2 s CoreDisplay puts the display on CompositorSW; the login animation hits the flatten cache. After the restart the pipe is armed and it stays on CompositorMetal | fix candidates: (1) NMXAccel re-offer without the 1 s delay of #44 (narrows the window), (2) NMXGPU registers the framebuffer only once NMXAccel is armed (closes it; NMXAccel must then find NMXAMDFB through the PCI device's children). Both need kext rebuilds + an Allow click |
 
+| 78 | Fix A for #77: NMXAccel re-offered at once after NMXAMDFB publishes (no 1 s wait); rebuilt NMXAccel re-approved without a click (`gpu/tools/approve-kext.sh`: syspolicyd already "ALLOWED" the bundle and only flagged the new cdhash as a pending upgrade, kext_policy.flags 4 / history 2320; set back to 0 / 16, restart syspolicyd) | ✅ first boot: pipe armed 6 ms after NMXAccel's start (was ~1.3 s), no WindowServer crash, auto-login held (session up, original WindowServer), GPU healthy at 180 s | needs more boots to call it fixed; fix B (framebuffer hidden until the pipe arms) only if it recurs |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).

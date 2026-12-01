@@ -1,5 +1,5 @@
 diff --git a/kexts/NVRM/accel/nvrm-accel.cpp b/kexts/NVRM/accel/nvrm-accel.cpp
-index d68fabb..5e4edb2 100644
+index d68fabb..55b2278 100644
 --- a/kexts/NVRM/accel/nvrm-accel.cpp
 +++ b/kexts/NVRM/accel/nvrm-accel.cpp
 @@ -46,6 +46,69 @@ extern "C" IOReturn nmx_drm_new_client(IOService *provider, task_t owningTask, v
@@ -48,7 +48,7 @@ index d68fabb..5e4edb2 100644
 +    bool ok = s && s->getProperty("NMXScanoutBridgeVersion"); if (s) s->release();
 +    return ok;
 +}
-+/* the re-offer runs on a thread call 1 s later, never inside the publish notification: registerService() from a
++/* the re-offer runs on a thread call (at once since #78), never inside the publish notification: registerService() from a
 + * notification handler re-enters IOKit matching (deadlock risk at exactly the moment the framebuffer publishes) */
 +static thread_call_t hxReofferCall;
 +static void hxReoffer(thread_call_param_t, thread_call_param_t) {
@@ -57,7 +57,7 @@ index d68fabb..5e4edb2 100644
 +static bool hxFbUp(void *, void *, IOService *fb, IONotifier *) {
 +    if (!fb || !fb->getProperty("NMXScanoutBridgeVersion") || !hxDeferPCI) return true;
 +    if (!hxReofferCall) hxReofferCall = thread_call_allocate(&hxReoffer, nullptr);
-+    if (hxReofferCall) { uint64_t dl; clock_interval_to_deadline(1, kSecondScale, &dl); thread_call_enter_delayed(hxReofferCall, dl); }
++    if (hxReofferCall) thread_call_enter(hxReofferCall);   /* hx370 #78: no 1 s wait: the gap before the pipe arms crashes WindowServer */
 +    return true;
 +}
 +static bool hxArmConsume(void) {
