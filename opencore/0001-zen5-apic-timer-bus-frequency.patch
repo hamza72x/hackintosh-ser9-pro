@@ -1,0 +1,205 @@
+diff --git a/Library/OcAppleKernelLib/CpuidPatches.c b/Library/OcAppleKernelLib/CpuidPatches.c
+index c860eec..2bfccdc 100644
+--- a/Library/OcAppleKernelLib/CpuidPatches.c
++++ b/Library/OcAppleKernelLib/CpuidPatches.c
+@@ -1683,7 +1683,12 @@ PatchProvideCurrentCpuInfo (
+   // Perform TSC and FSB calculations. This is traditionally done in tsc.c in XNU.
+   //
+   // For AMD Processors
+-  if ((CpuInfo->Family == 0xF) && ((CpuInfo->ExtFamily == 0x8) || (CpuInfo->ExtFamily == 0xA) || (CpuInfo->ExtFamily == 0xB))) {
++  // hackintosh-hx370: Family 1Ah (ExtFamily 0xB) uses XNU's own formulas below (the "all other
++  // processors" branch). With the AMD branch, busFCvtn2t came out ~= busFreq instead of XNU's
++  // busFreq * 2^32 / 1e9, and tmrCvt(ns, busFCvtn2t) = ns * busFCvtn2t >> 32 armed the APIC
++  // timer with 4.3x too few ticks (10.7x with the old 9.6 MHz FSB): every kernel timer fired
++  // early (key repeat bursts, jumpy pointer). Zen 1-4 (0x8, 0xA) keep the old behaviour.
++  if ((CpuInfo->Family == 0xF) && ((CpuInfo->ExtFamily == 0x8) || (CpuInfo->ExtFamily == 0xA))) {
+     DEBUG ((DEBUG_INFO, "OCAK: Setting FSB and TSC for Family 0x%x and ExtFamily 0x%x\n", (UINT16)CpuInfo->Family, (UINT16)CpuInfo->ExtFamily));
+     busFreqValue = CpuInfo->FSBFrequency;
+ 
+diff --git a/Library/OcCpuLib/FrequencyDetect.c b/Library/OcCpuLib/FrequencyDetect.c
+index 4cfd36a..67122bf 100644
+--- a/Library/OcCpuLib/FrequencyDetect.c
++++ b/Library/OcCpuLib/FrequencyDetect.c
+@@ -642,6 +642,133 @@ InternalCalculateARTFrequencyIntel (
+   return ARTFrequency;
+ }
+ 
++//
++// Local APIC timer registers (xAPIC MMIO offsets; x2APIC MSR = 0x800 + offset / 16).
++//
++#define OC_APIC_LVT_TIMER      0x320
++#define OC_APIC_TIMER_INIT     0x380
++#define OC_APIC_TIMER_CURRENT  0x390
++#define OC_APIC_TIMER_DIVIDE   0x3E0
++#define OC_APIC_DIVIDE_BY_1    0x0B
++#define OC_APIC_LVT_MASKED     BIT16
++
++STATIC
++UINT32
++InternalApicRead (
++  IN BOOLEAN  X2Apic,
++  IN UINTN    Base,
++  IN UINT32   Offset
++  )
++{
++  if (X2Apic) {
++    return (UINT32)AsmReadMsr64 (0x800 + (Offset >> 4));
++  }
++
++  return MmioRead32 (Base + Offset);
++}
++
++STATIC
++VOID
++InternalApicWrite (
++  IN BOOLEAN  X2Apic,
++  IN UINTN    Base,
++  IN UINT32   Offset,
++  IN UINT32   Value
++  )
++{
++  if (X2Apic) {
++    AsmWriteMsr64 (0x800 + (Offset >> 4), Value);
++  } else {
++    MmioWrite32 (Base + Offset, Value);
++  }
++}
++
++UINT64
++InternalCalculateApicTimerFrequency (
++  IN UINT64  TscFrequency
++  )
++{
++  UINT64   ApicBaseMsr;
++  BOOLEAN  X2Apic;
++  UINTN    Base;
++  BOOLEAN  Interrupts;
++  UINT32   SavedLvt;
++  UINT32   SavedDivide;
++  UINT32   SavedInit;
++  UINT32   Current;
++  UINT64   TscStart;
++  UINT64   TscEnd;
++  UINT64   TscTarget;
++  UINT64   Elapsed;
++  UINT64   Frequency;
++
++  if (TscFrequency == 0) {
++    return 0;
++  }
++
++  ApicBaseMsr = AsmReadMsr64 (MSR_IA32_APIC_BASE);
++  if ((ApicBaseMsr & BIT11) == 0) {
++    //
++    // Local APIC globally disabled.
++    //
++    return 0;
++  }
++
++  X2Apic    = (ApicBaseMsr & BIT10) != 0;
++  Base      = (UINTN)(ApicBaseMsr & 0xFFFFFF000ULL);
++  TscTarget = DivU64x32 (TscFrequency, 100); // 10 ms
++
++  //
++  // The firmware may itself run its timer tick off the APIC timer: keep interrupts
++  // off, mask the timer while measuring, then put every register back.
++  //
++  Interrupts  = SaveAndDisableInterrupts ();
++  SavedLvt    = InternalApicRead (X2Apic, Base, OC_APIC_LVT_TIMER);
++  SavedDivide = InternalApicRead (X2Apic, Base, OC_APIC_TIMER_DIVIDE);
++  SavedInit   = InternalApicRead (X2Apic, Base, OC_APIC_TIMER_INIT);
++
++  InternalApicWrite (X2Apic, Base, OC_APIC_LVT_TIMER, SavedLvt | OC_APIC_LVT_MASKED);
++  InternalApicWrite (X2Apic, Base, OC_APIC_TIMER_DIVIDE, OC_APIC_DIVIDE_BY_1);
++  InternalApicWrite (X2Apic, Base, OC_APIC_TIMER_INIT, MAX_UINT32);
++  TscStart = AsmReadTsc ();
++  do {
++    TscEnd = AsmReadTsc ();
++  } while (TscEnd - TscStart < TscTarget);
++
++  Current = InternalApicRead (X2Apic, Base, OC_APIC_TIMER_CURRENT);
++
++  InternalApicWrite (X2Apic, Base, OC_APIC_TIMER_INIT, 0);
++  InternalApicWrite (X2Apic, Base, OC_APIC_TIMER_DIVIDE, SavedDivide);
++  InternalApicWrite (X2Apic, Base, OC_APIC_LVT_TIMER, SavedLvt);
++  InternalApicWrite (X2Apic, Base, OC_APIC_TIMER_INIT, SavedInit);
++  SetInterruptState (Interrupts);
++
++  Elapsed = TscEnd - TscStart;
++  if ((Current == 0) || (Elapsed == 0)) {
++    //
++    // Counter ran out (absurdly fast clock) or did not move: no usable result.
++    //
++    return 0;
++  }
++
++  Frequency = DivU64x64Remainder (
++                MultU64x64 ((UINT64)(MAX_UINT32 - Current), TscFrequency),
++                Elapsed,
++                NULL
++                );
++
++  DEBUG ((
++    DEBUG_INFO,
++    "OCCPU: APIC timer %Lu Hz (%u ticks in %Lu TSC cycles, x2APIC %d)\n",
++    Frequency,
++    MAX_UINT32 - Current,
++    Elapsed,
++    X2Apic
++    ));
++
++  return Frequency;
++}
++
+ UINT64
+ InternalCalculateVMTFrequency (
+   OUT UINT64   *FSBFrequency     OPTIONAL,
+diff --git a/Library/OcCpuLib/OcCpuInternals.h b/Library/OcCpuLib/OcCpuInternals.h
+index 43349e7..6774eb8 100644
+--- a/Library/OcCpuLib/OcCpuInternals.h
++++ b/Library/OcCpuLib/OcCpuInternals.h
+@@ -128,6 +128,22 @@ InternalCalculateTSCFromPMTimer (
+   IN BOOLEAN  Recalculate
+   );
+ 
++/**
++  Measure the local APIC timer input clock (divide-by-1) against the TSC.
++
++  XNU arms every timer through the local APIC timer when the CPU has no
++  TSC-deadline mode (AMD), converting nanoseconds with busFCvtn2t, so this
++  is the frequency it must be given as its bus frequency.
++
++  @param[in] TscFrequency  Calibrated TSC frequency in Hz.
++
++  @retval  The APIC timer frequency in Hz, or 0 if it could not be measured.
++**/
++UINT64
++InternalCalculateApicTimerFrequency (
++  IN UINT64  TscFrequency
++  );
++
+ /**
+   Calculate the TSC frequency via Apple Platform Info
+ 
+diff --git a/Library/OcCpuLib/OcCpuLib.c b/Library/OcCpuLib/OcCpuLib.c
+index d373a57..1fa6898 100644
+--- a/Library/OcCpuLib/OcCpuLib.c
++++ b/Library/OcCpuLib/OcCpuLib.c
+@@ -815,7 +815,16 @@ ScanAmdProcessor (
+       if (MaxBusRatio == 0) {
+         Cpu->FSBFrequency = 100000000; // 100 MHz like Intel part.
+       } else if (Cpu->ExtFamily == AMD_CPU_EXT_FAMILY_1AH) {
+-        Cpu->FSBFrequency = DivU64x32 (Cpu->CPUFrequency, CoreFrequencyID);  // No divisor for Family 1Ah
++        //
++        // hackintosh-hx370: the FID-based value here was wrong on Zen 5 (K10_PSTATE_STATUS
++        // holds the current P-state index, not a frequency ID; on a Ryzen AI 9 HX 370 it gave
++        // 9.6 MHz while the APIC timer runs at ~24 MHz). XNU uses this value as the APIC timer
++        // clock, so measure that clock directly; keep the old formula only as a fallback.
++        //
++        Cpu->FSBFrequency = InternalCalculateApicTimerFrequency (Cpu->CPUFrequency);
++        if (Cpu->FSBFrequency == 0) {
++          Cpu->FSBFrequency = DivU64x32 (Cpu->CPUFrequency, CoreFrequencyID);  // No divisor for Family 1Ah
++        }
+       } else {
+         Cpu->FSBFrequency = DivU64x32 (Cpu->CPUFrequency, MaxBusRatio);
+       }

@@ -460,7 +460,16 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
     shutil.copytree(oc / "X64" / "EFI" / "BOOT", efi / "BOOT")
     ocdir = efi / "OC"
     ocdir.mkdir(parents=True)
-    shutil.copy2(oc / "X64" / "EFI" / "OC" / "OpenCore.efi", ocdir)
+    # Patched OpenCore (opencore/build.sh): fixes the Zen 5 APIC timer / bus frequency that made
+    # every macOS timer fire ~10x early. Falls back to upstream with a loud warning.
+    custom = CACHE / "opencore-custom" / ("RELEASE" if release else "DEBUG") / "OpenCore.efi"
+    if custom.exists():
+        shutil.copy2(custom, ocdir / "OpenCore.efi")
+        log(f"using patched OpenCore.efi ({custom.relative_to(ROOT)})")
+    else:
+        shutil.copy2(oc / "X64" / "EFI" / "OC" / "OpenCore.efi", ocdir)
+        print("WARNING: upstream OpenCore.efi (run opencore/build.sh): macOS timers fire ~10x early on Zen 5",
+              file=sys.stderr)
     for sub in ("ACPI", "Drivers", "Kexts", "Tools", "Resources"):
         (ocdir / sub).mkdir()
     for d in OC_DRIVERS:
