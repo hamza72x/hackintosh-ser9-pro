@@ -48,7 +48,7 @@ static bool hxArmConsume(void) {
 }
 '''
 once('#define ALOG(fmt, ...) do { kprintf(NV_LOG_TAG fmt "\\n", ##__VA_ARGS__); IOLog(NV_LOG_TAG fmt "\\n", ##__VA_ARGS__); } while (0)\n', helpers)
-once('        ALOG("probe(%s) score %d", provider ? provider->getName() : "?", score ? (int)*score : 0);\n', '        hxStage("probe");\n')
+# (no breadcrumb in probe(): it runs on every boot and would overwrite a crashed test boot's trail)
 once('            ALOG("NMXGPU drives %04x:%04x - starting", pci->configRead16(0x00), pci->configRead16(0x02));\n',
      '            if (!hxArmConsume()) { hxStage("disarmed"); ALOG("hx370: nmxaccel-arm not set - not starting (one-shot guard)"); return false; }\n            hxStage("armed-start");\n')
 once('        bool r = IOGraphicsAccelerator2::start(provider);\n', '        hxStage("fam-start");\n', where="before")

@@ -18,9 +18,16 @@ static bool hxAmdFbPublished(void) {
     bool ok = s && s->getProperty("NMXScanoutBridgeVersion"); if (s) s->release();
     return ok;
 }
+/* the re-offer runs on a thread call 1 s later, never inside the publish notification: registerService() from a
+ * notification handler re-enters IOKit matching (deadlock risk at exactly the moment the framebuffer publishes) */
+static thread_call_t hxReofferCall;
+static void hxReoffer(thread_call_param_t, thread_call_param_t) {
+    if (IOService *pci = hxDeferPCI) { hxDeferPCI = nullptr; hxStage("reoffer"); pci->registerService(); pci->release(); }
+}
 static bool hxFbUp(void *, void *, IOService *fb, IONotifier *) {
-    if (!fb || !fb->getProperty("NMXScanoutBridgeVersion")) return true;
-    if (IOService *pci = hxDeferPCI) { hxDeferPCI = nullptr; hxStage("fb-up-reoffer"); pci->registerService(); pci->release(); }
+    if (!fb || !fb->getProperty("NMXScanoutBridgeVersion") || !hxDeferPCI) return true;
+    if (!hxReofferCall) hxReofferCall = thread_call_allocate(&hxReoffer, nullptr);
+    if (hxReofferCall) { uint64_t dl; clock_interval_to_deadline(1, kSecondScale, &dl); thread_call_enter_delayed(hxReofferCall, dl); }
     return true;
 }
 '''
