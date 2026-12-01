@@ -106,6 +106,8 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 
 | 72 | HX370WdtStop: on GPU test boots, stop the watchdog from the kernel at 150 s if NMXGPU's framebuffer is up (no daemon, network or unlocked disk needed); AmdCppc added to A2 (read-only until a sysctl is written) | installed, reboot pending | a boot waiting at the FileVault password is no longer reset |
 
+| 73 | Why FileVault won't turn off (-69595), from the log of the 19:27 attempt | cause: `apfs_filevault_allowed: ... Filevault is not allowed when ARV seal is broken`. The WindowServer `/dev/dri` sandbox rule (TRIED #42) is a patched, blessed system snapshot, so APFS refuses FileVault changes either way | way out: boot the last sealed snapshot (`bless --mount / --last-sealed-snapshot`, GPU off for that boot), `fdesetup disable`, let decryption finish, then re-add the sandbox rule (`gpu/boot-helpers.sh install`) and turn on automatic login |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).
