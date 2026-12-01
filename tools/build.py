@@ -531,6 +531,9 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
             nv["boot-args"] = variant["boot_args"]
         if variant.get("boot_args_append"):
             nv["boot-args"] = f"{nv['boot-args']} {variant['boot_args_append']}"
+        if variant.get("csr_active_config"):
+            # SIP bits as a hex string ("0x201" = untrusted + unapproved kexts), stored little-endian
+            nv["csr-active-config"] = int(variant["csr_active_config"], 16).to_bytes(4, "little")
         for addr in variant.get("mmio_whitelist", []):
             # keep this firmware MMIO region runtime-mapped when DevirtualiseMmio is on
             # (address = the region start printed as "OCABC: MMIO devirt 0x..." in the log)
@@ -584,7 +587,7 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
     if variant:
         (efi.parent / "VARIANT.txt").write_text(
             f"{variant['label']}: {variant['desc']}\n"
-            + json.dumps({k: variant[k] for k in ("set", "boot_args", "boot_args_append", "mmio_whitelist", "wdt_efi", "drop_kexts", "enable_kexts", "vfct_kext", "local_kexts")
+            + json.dumps({k: variant[k] for k in ("set", "boot_args", "boot_args_append", "mmio_whitelist", "wdt_efi", "drop_kexts", "enable_kexts", "vfct_kext", "local_kexts", "csr_active_config")
                           if k in variant}, indent=2) + "\n")
 
     ocvalidate = oc / "Utilities" / "ocvalidate" / "ocvalidate.linux"

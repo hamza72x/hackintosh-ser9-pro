@@ -34,6 +34,16 @@
         "Misc.Boot.LauncherOption": "Full"
       },
       "boot_args_append": " pci_log=0x627"
+    },
+    "G": {
+      "label": "GPU-NMX1",
+      "desc": "INTERNAL + Radeon 890M test: VFCT kext, nmxamd=1, SIP 0x201 (untrusted + unapproved kexts, owner approved 2026-12-01) so the self-built NMXGPU in /Library/Extensions (AuxKC) can load",
+      "set": {
+        "Misc.Boot.LauncherOption": "Full"
+      },
+      "vfct_kext": true,
+      "csr_active_config": "0x201",
+      "boot_args_append": " nmxamd=1"
     }
   }
 }
