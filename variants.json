@@ -37,13 +37,25 @@
     },
     "G": {
       "label": "GPU-NMX1",
-      "desc": "INTERNAL + Radeon 890M test: VFCT kext, nmxamd=1, SIP 0x201 (untrusted + unapproved kexts, owner approved 2026-12-01) so the self-built NMXGPU in /Library/Extensions (AuxKC) can load",
+      "desc": "INTERNAL + Radeon 890M test: VFCT kext, nmxamd=1, SIP 0x201 (untrusted + unapproved kexts, owner approved 2026-12-01) so the self-built NMXGPU in /Library/Extensions (AuxKC) can load; 890M named #display so macOS's firmware framebuffer (IONDRVFramebuffer) does not attach beside NMXAMDFB (GA403WM's DeviceProperties)",
       "set": {
         "Misc.Boot.LauncherOption": "Full"
       },
       "vfct_kext": true,
       "csr_active_config": "0x201",
-      "boot_args_append": " nmxamd=1"
+      "boot_args_append": " nmxamd=1",
+      "device_properties": {
+        "PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x0)": {
+          "name": {
+            "hex": "23646973706c617900"
+          },
+          "IOName": "#display",
+          "model": "AMD Radeon 890M",
+          "VRAM,totalMB": {
+            "hex": "00020000"
+          }
+        }
+      }
     }
   }
 }

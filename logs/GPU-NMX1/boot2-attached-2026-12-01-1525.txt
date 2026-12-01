@@ -1,0 +1,250 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-01 01:23:21.521 Df kernel[0:78d] (NMXGPU) NullMoth xkpi: no FADT; ACPI power flags read as zero
+2026-12-01 01:23:21.521 Df kernel[0:78d] (NMXGPU) <6>[drm] amdgpu kernel modesetting enabled.
+2026-12-01 01:23:21.522 Df kernel[0:78d] (NMXGPU) NullMoth xkpi: ran 48 SYSINITs
+2026-12-01 01:23:21.522 Df kernel[0:7e7] (NMXGPU) <6>[drm] initializing kernel modesetting (IP DISCOVERY 0x1002:0x150E 0x1002:0x0124 0xC1).
+2026-12-01 01:23:21.522 Df kernel[0:7e7] (NMXGPU) <6>[drm] register mmio base: 0xDC100000
+2026-12-01 01:23:21.522 Df kernel[0:7e7] (NMXGPU) <6>[drm] register mmio size: 524288
+2026-12-01 01:23:21.524 Df kernel[0:7e7] (NMXGPU) drmn0: detected ip block number 0 <soc21_common>
+2026-12-01 01:23:21.524 Df kernel[0:7e7] (NMXGPU) drmn0: detected ip block number 1 <gmc_v11_0>
+2026-12-01 01:23:21.524 Df kernel[0:7e7] (NMXGPU) drmn0: detected ip block number 2 <ih_v6_1>
+2026-12-01 01:23:21.524 Df kernel[0:7e7] (NMXGPU) drmn0: detected ip block number 3 <psp>
+2026-12-01 01:23:21.524 Df kernel[0:7e7] (NMXGPU) drmn0: detected ip block number 4 <smu>
+2026-12-01 01:23:21.524 Df kernel[0:7e7] (NMXGPU) drmn0: detected ip block number 5 <dm>
+2026-12-01 01:23:21.524 Df kernel[0:7e7] (NMXGPU) drmn0: detected ip block number 6 <gfx_v11_0>
+2026-12-01 01:23:21.524 Df kernel[0:7e7] (NMXGPU) drmn0: detected ip block number 7 <sdma_v6_0>
+2026-12-01 01:23:21.524 Df kernel[0:7e7] (NMXGPU) drmn0: detected ip block number 8 <vcn_v4_0_5>
+2026-12-01 01:23:21.524 Df kernel[0:7e7] (NMXGPU) drmn0: detected ip block number 9 <jpeg_v4_0_5>
+2026-12-01 01:23:21.524 Df kernel[0:7e7] (NMXGPU) drmn0: detected ip block number 10 <mes_v11_0>
+2026-12-01 01:23:21.524 Df kernel[0:7e7] (NMXGPU) drmn0: detected ip block number 11 <vpe_v6_1>
+2026-12-01 01:23:21.524 Df kernel[0:7e7] (NMXGPU) drmn0: detected ip block number 12 <isp_ip>
+2026-12-01 01:23:21.525 Df kernel[0:7e7] (NMXGPU) drmn0: Fetched VBIOS from VFCT
+2026-12-01 01:23:21.525 Df kernel[0:7e7] (NMXGPU) amdgpu: ATOM BIOS: 113-STRIXEMU-001
+2026-12-01 01:23:21.525 Df kernel[0:7e7] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/psp_14_0_0_toc.bin'
+2026-12-01 01:23:21.525 Df kernel[0:7e7] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/psp_14_0_0_ta.bin'
+2026-12-01 01:23:21.526 Df kernel[0:7e7] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/dcn_3_5_dmcub.bin'
+2026-12-01 01:23:21.526 Df kernel[0:7e7] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_pfp.bin'
+2026-12-01 01:23:21.526 Df kernel[0:7e7] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_me.bin'
+2026-12-01 01:23:21.527 Df kernel[0:7e7] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_rlc.bin'
+2026-12-01 01:23:21.527 Df kernel[0:7e7] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_mec.bin'
+2026-12-01 01:23:21.527 Df kernel[0:7e7] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_imu.bin'
+2026-12-01 01:23:21.528 Df kernel[0:7e7] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/sdma_6_1_0.bin'
+2026-12-01 01:23:21.528 Df kernel[0:7e7] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/vcn_4_0_5.bin'
+2026-12-01 01:23:21.528 Df kernel[0:7e7] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_mes_2.bin'
+2026-12-01 01:23:21.528 Df kernel[0:7e7] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_mes1.bin'
+2026-12-01 01:23:21.528 Df kernel[0:7e7] (NMXGPU) drmn0: VPE: collaborate mode false
+2026-12-01 01:23:21.529 Df kernel[0:7e7] (NMXGPU) drmn0: [drm] Optional firmware "amdgpu/isp_4_1_0.bin" was not found
+2026-12-01 01:23:21.529 Df kernel[0:7e7] (NMXGPU) drmn0: Trusted Memory Zone (TMZ) feature disabled as experimental (default)
+2026-12-01 01:23:21.529 Df kernel[0:7e7] (NMXGPU) drmn0: PCIE atomic ops is not supported
+2026-12-01 01:23:21.529 Df kernel[0:7e7] (NMXGPU) <6>[drm] vm size is 262144 GB, 4 levels, block size is 9-bit, fragment size is 9-bit
+2026-12-01 01:23:21.529 Df kernel[0:7e7] (NMXGPU) drmn0: VRAM: 512M 0x0000008000000000 - 0x000000801FFFFFFF (512M used)
+2026-12-01 01:23:21.529 Df kernel[0:7e7] (NMXGPU) drmn0: GART: 512M 0x00007FFF00000000 - 0x00007FFF1FFFFFFF
+2026-12-01 01:23:21.529 Df kernel[0:7e7] (NMXGPU) [drm ERROR :amdgpu_bo_init]
+2026-12-01 01:23:21.529 Df kernel[0:7e7] (NMXGPU) Unable to set WC memtype for the aperture base
+2026-12-01 01:23:21.529 Df kernel[0:7e7] (NMXGPU) <6>[drm] Detected VRAM RAM=512M, BAR=512M
+2026-12-01 01:23:21.529 Df kernel[0:7e7] (NMXGPU) <6>[drm] RAM width 128bits LPDDR5
+2026-12-01 01:23:21.534 Df kernel[0:7e7] (NMXGPU) <6>[drm] amdgpu: 512M of VRAM memory ready
+2026-12-01 01:23:21.534 Df kernel[0:7e7] (NMXGPU) <6>[drm] amdgpu: 16384M of GTT memory ready.
+2026-12-01 01:23:21.534 Df kernel[0:7e7] (NMXGPU) <6>[drm] GART: num cpu pages 131072, num gpu pages 131072
+2026-12-01 01:23:21.534 Df kernel[0:7e7] (NMXGPU) <6>[drm] PCIE GART of 512M enabled (table at 0x000000801FB00000).
+2026-12-01 01:23:21.548 Df kernel[0:7e7] (NMXGPU) <6>[drm] Loading DMUB firmware via PSP: version=0x09005600
+2026-12-01 01:23:21.548 Df kernel[0:7e7] (NMXGPU) <6>[drm] Found VCN firmware Version ENC: 1.24 DEC: 9 VEP: 0 Revision: 34
+2026-12-01 01:23:21.619 Df kernel[0:7e7] (NMXGPU) drmn0: could not load firmware image 'amdgpu/vpe_6_1_0.bin'
+2026-12-01 01:23:21.619 Df kernel[0:7e7] (NMXGPU) drmn0: fail to initialize vpe microcode
+2026-12-01 01:23:21.619 Df kernel[0:7e7] (NMXGPU) [drm ERROR :amdgpu_device_ip_init]
+2026-12-01 01:23:21.619 Df kernel[0:7e7] (NMXGPU) sw_init of IP block <vpe_v6_1> failed -19
+2026-12-01 01:23:21.619 Df kernel[0:7e7] (NMXGPU) drmn0: amdgpu_device_ip_init failed
+2026-12-01 01:23:21.619 Df kernel[0:7e7] (NMXGPU) drmn0: Fatal error during GPU init
+2026-12-01 01:23:21.619 Df kernel[0:7e7] (NMXGPU) drmn0: amdgpu: finishing device.
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) WARNING !amdgpu_irq_enabled(adev, src, type) failed at /src/kpi/drm-kmod/drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:647
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) WARNING !amdgpu_irq_enabled(adev, src, type) failed at /src/kpi/drm-kmod/drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:647
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) WARNING !amdgpu_irq_enabled(adev, src, type) failed at /src/kpi/drm-kmod/drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:647
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) WARNING !amdgpu_irq_enabled(adev, src, type) failed at /src/kpi/drm-kmod/drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:647
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) WARNING !amdgpu_irq_enabled(adev, src, type) failed at /src/kpi/drm-kmod/drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:647
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) WARNING !amdgpu_irq_enabled(adev, src, type) failed at /src/kpi/drm-kmod/drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:647
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) WARNING !amdgpu_irq_enabled(adev, src, type) failed at /src/kpi/drm-kmod/drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:647
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) WARNING !amdgpu_irq_enabled(adev, src, type) failed at /src/kpi/drm-kmod/drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:647
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) WARNING !amdgpu_irq_enabled(adev, src, type) failed at /src/kpi/drm-kmod/drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:647
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) WARNING !amdgpu_irq_enabled(adev, src, type) failed at /src/kpi/drm-kmod/drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:647
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) WARNING !amdgpu_irq_enabled(adev, src, type) failed at /src/kpi/drm-kmod/drivers/gpu/drm/amd/amdgpu/amdgpu_irq.c:647
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) NullMoth xkpi: drmn0: attach failed (19)
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) NullMoth xkpi: vgapci0: no driver attached (0)
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) NullMoth GPU: no driver took 1002:150e
+2026-12-01 01:23:21.620 Df kernel[0:7e7] (NMXGPU) NullMoth GPU: boot hold released: no driver after 98 ms
+2026-12-01 01:25:04.976 Df kernel[0:758] (NMXGPU) NullMoth xkpi: no FADT; ACPI power flags read as zero
+2026-12-01 01:25:04.976 Df kernel[0:758] (NMXGPU) <6>[drm] amdgpu kernel modesetting enabled.
+2026-12-01 01:25:04.976 Df kernel[0:758] (NMXGPU) NullMoth xkpi: ran 48 SYSINITs
+2026-12-01 01:25:04.976 Df kernel[0:7b6] (NMXGPU) <6>[drm] initializing kernel modesetting (IP DISCOVERY 0x1002:0x150E 0x1002:0x0124 0xC1).
+2026-12-01 01:25:04.976 Df kernel[0:7b6] (NMXGPU) <6>[drm] register mmio base: 0xDC100000
+2026-12-01 01:25:04.976 Df kernel[0:7b6] (NMXGPU) <6>[drm] register mmio size: 524288
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: detected ip block number 0 <soc21_common>
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: detected ip block number 1 <gmc_v11_0>
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: detected ip block number 2 <ih_v6_1>
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: detected ip block number 3 <psp>
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: detected ip block number 4 <smu>
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: detected ip block number 5 <dm>
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: detected ip block number 6 <gfx_v11_0>
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: detected ip block number 7 <sdma_v6_0>
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: detected ip block number 8 <vcn_v4_0_5>
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: detected ip block number 9 <jpeg_v4_0_5>
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: detected ip block number 10 <mes_v11_0>
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: detected ip block number 11 <vpe_v6_1>
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: detected ip block number 12 <isp_ip>
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) drmn0: Fetched VBIOS from VFCT
+2026-12-01 01:25:04.978 Df kernel[0:7b6] (NMXGPU) amdgpu: ATOM BIOS: 113-STRIXEMU-001
+2026-12-01 01:25:04.979 Df kernel[0:7b6] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/psp_14_0_0_toc.bin'
+2026-12-01 01:25:04.979 Df kernel[0:7b6] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/psp_14_0_0_ta.bin'
+2026-12-01 01:25:04.979 Df kernel[0:7b6] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/dcn_3_5_dmcub.bin'
+2026-12-01 01:25:04.980 Df kernel[0:7b6] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_pfp.bin'
+2026-12-01 01:25:04.980 Df kernel[0:7b6] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_me.bin'
+2026-12-01 01:25:04.980 Df kernel[0:7b6] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_rlc.bin'
+2026-12-01 01:25:04.981 Df kernel[0:7b6] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_mec.bin'
+2026-12-01 01:25:04.981 Df kernel[0:7b6] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_imu.bin'
+2026-12-01 01:25:04.981 Df kernel[0:7b6] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/sdma_6_1_0.bin'
+2026-12-01 01:25:04.982 Df kernel[0:7b6] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/vcn_4_0_5.bin'
+2026-12-01 01:25:04.982 Df kernel[0:7b6] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_mes_2.bin'
+2026-12-01 01:25:04.982 Df kernel[0:7b6] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/gc_11_5_0_mes1.bin'
+2026-12-01 01:25:04.982 Df kernel[0:7b6] (NMXGPU) drmn0: VPE: collaborate mode false
+2026-12-01 01:25:04.982 Df kernel[0:7b6] (NMXGPU) drmn0: [drm] Optional firmware "amdgpu/isp_4_1_0.bin" was not found
+2026-12-01 01:25:04.982 Df kernel[0:7b6] (NMXGPU) drmn0: Trusted Memory Zone (TMZ) feature disabled as experimental (default)
+2026-12-01 01:25:04.982 Df kernel[0:7b6] (NMXGPU) drmn0: PCIE atomic ops is not supported
+2026-12-01 01:25:04.983 Df kernel[0:7b6] (NMXGPU) <6>[drm] vm size is 262144 GB, 4 levels, block size is 9-bit, fragment size is 9-bit
+2026-12-01 01:25:04.983 Df kernel[0:7b6] (NMXGPU) drmn0: VRAM: 512M 0x0000008000000000 - 0x000000801FFFFFFF (512M used)
+2026-12-01 01:25:04.983 Df kernel[0:7b6] (NMXGPU) drmn0: GART: 512M 0x00007FFF00000000 - 0x00007FFF1FFFFFFF
+2026-12-01 01:25:04.983 Df kernel[0:7b6] (NMXGPU) [drm ERROR :amdgpu_bo_init]
+2026-12-01 01:25:04.983 Df kernel[0:7b6] (NMXGPU) Unable to set WC memtype for the aperture base
+2026-12-01 01:25:04.983 Df kernel[0:7b6] (NMXGPU) <6>[drm] Detected VRAM RAM=512M, BAR=512M
+2026-12-01 01:25:04.983 Df kernel[0:7b6] (NMXGPU) <6>[drm] RAM width 128bits LPDDR5
+2026-12-01 01:25:04.987 Df kernel[0:7b6] (NMXGPU) <6>[drm] amdgpu: 512M of VRAM memory ready
+2026-12-01 01:25:04.987 Df kernel[0:7b6] (NMXGPU) <6>[drm] amdgpu: 16384M of GTT memory ready.
+2026-12-01 01:25:04.987 Df kernel[0:7b6] (NMXGPU) <6>[drm] GART: num cpu pages 131072, num gpu pages 131072
+2026-12-01 01:25:04.987 Df kernel[0:7b6] (NMXGPU) <6>[drm] PCIE GART of 512M enabled (table at 0x000000801FB00000).
+2026-12-01 01:25:05.001 Df kernel[0:7b6] (NMXGPU) <6>[drm] Loading DMUB firmware via PSP: version=0x09005600
+2026-12-01 01:25:05.001 Df kernel[0:7b6] (NMXGPU) <6>[drm] Found VCN firmware Version ENC: 1.24 DEC: 9 VEP: 0 Revision: 34
+2026-12-01 01:25:05.062 Df kernel[0:7b6] (NMXGPU) drmn0: successfully loaded firmware image 'amdgpu/vpe_6_1_0.bin'
+2026-12-01 01:25:05.104 Df kernel[0:7b6] (NMXGPU) drmn0: reserve 0x8900000 from 0x8010000000 for PSP TMR
+2026-12-01 01:25:05.416 Df kernel[0:7b6] (NMXGPU) drmn0: RAS: optional ras ta ucode is not available
+2026-12-01 01:25:05.421 Df kernel[0:7b6] (NMXGPU) drmn0: RAP: optional rap ta ucode is not available
+2026-12-01 01:25:05.421 Df kernel[0:7b6] (NMXGPU) drmn0: SECUREDISPLAY: securedisplay ta ucode is not available
+2026-12-01 01:25:05.442 Df kernel[0:7b6] (NMXGPU) drmn0: SMU is initialized successfully!
+2026-12-01 01:25:05.442 Df kernel[0:7b6] (NMXGPU) <6>[drm] Seamless boot condition check passed
+2026-12-01 01:25:05.443 Df kernel[0:7b6] (NMXGPU) NullMoth ips: dcn35 clk_mgr: smu_ver 095d0e00 disable_ips 6
+2026-12-01 01:25:05.443 Df kernel[0:7b6] (NMXGPU) NullMoth ips: dcn35_smu_get_ips_supported = 1
+2026-12-01 01:25:05.443 Df kernel[0:7b6] (NMXGPU) NullMoth ips: dcn35 clk_mgr: disable_ips now 6
+2026-12-01 01:25:05.444 Df kernel[0:7b6] (NMXGPU) <6>[drm] Display Core v3.2.316 initialized on DCN 3.5
+2026-12-01 01:25:05.444 Df kernel[0:7b6] (NMXGPU) <6>[drm] DP-HDMI FRL PCON supported
+2026-12-01 01:25:05.467 Df kernel[0:7b6] (NMXGPU) <6>[drm] DMUB hardware initialized: version=0x09005600
+2026-12-01 01:25:05.517 Df kernel[0:7b6] (NMXGPU) [drm ERROR :amdgpu_dm_initialize_drm_device]
+2026-12-01 01:25:05.517 Df kernel[0:7b6] (NMXGPU) KMS: Failed to initialize writeback connector
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: SE 1, SH per SE 2, CU per SH 8, active_cu_number 16
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring sdma0 uses VM inv eng 12 on hub 0
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring jpeg_dec_0 uses VM inv eng 1 on hub 8
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+2026-12-01 01:25:05.531 Df kernel[0:7b6] (NMXGPU) drmn0: ring vpe uses VM inv eng 4 on hub 8
+2026-12-01 01:25:05.532 Df kernel[0:7b6] (NMXGPU) <6>[drm] ring gfx_32768.1.1 was added
+2026-12-01 01:25:05.533 Df kernel[0:7b6] (NMXGPU) <6>[drm] ring compute_32768.2.2 was added
+2026-12-01 01:25:05.533 Df kernel[0:7b6] (NMXGPU) <6>[drm] ring sdma_32768.3.3 was added
+2026-12-01 01:25:05.533 Df kernel[0:7b6] (NMXGPU) <6>[drm] ring gfx_32768.1.1 ib test pass
+2026-12-01 01:25:05.533 Df kernel[0:7b6] (NMXGPU) <6>[drm] ring compute_32768.2.2 ib test pass
+2026-12-01 01:25:05.533 Df kernel[0:7b6] (NMXGPU) <6>[drm] ring sdma_32768.3.3 ib test pass
+2026-12-01 01:25:05.534 Df kernel[0:7b6] (NMXGPU) drmn0: Runtime PM not available
+2026-12-01 01:25:05.534 Df kernel[0:7b6] (NMXGPU) NullMoth xkpi: event DRM.CONNECTOR.HOTPLUG cdev=dri/card0 connector=93
+2026-12-01 01:25:05.534 Df kernel[0:7b6] (NMXGPU) NullMoth xkpi: event DRM.CONNECTOR.HOTPLUG cdev=dri/card0 connector=99
+2026-12-01 01:25:05.534 Df kernel[0:7b6] (NMXGPU) NullMoth xkpi: event DRM.CONNECTOR.HOTPLUG cdev=dri/card0 connector=106
+2026-12-01 01:25:05.535 Df kernel[0:7b6] (NMXGPU) NullMoth xkpi: event DRM.CONNECTOR.HOTPLUG cdev=dri/card0 connector=111
+2026-12-01 01:25:05.535 Df kernel[0:7b6] (NMXGPU) NullMoth xkpi: event DRM.CONNECTOR.HOTPLUG cdev=dri/card0 connector=116
+2026-12-01 01:25:05.535 Df kernel[0:7b6] (NMXGPU) NullMoth xkpi: event DRM.CONNECTOR.HOTPLUG cdev=dri/card0 connector=121
+2026-12-01 01:25:05.535 Df kernel[0:7b6] (NMXGPU) NullMoth xkpi: event DRM.CONNECTOR.HOTPLUG cdev=dri/card0 connector=126
+2026-12-01 01:25:05.535 Df kernel[0:7b6] (NMXGPU) NullMoth xkpi: event DRM.CONNECTOR.HOTPLUG cdev=dri/card0 connector=131
+2026-12-01 01:25:05.535 Df kernel[0:7b6] (NMXGPU) NullMoth xkpi: event DRM.CONNECTOR.HOTPLUG cdev=dri/card0 connector=136
+2026-12-01 01:25:05.535 Df kernel[0:7b6] (NMXGPU) <6>[drm] Initialized amdgpu 3.61.0 for drmn0 on minor 0
+2026-12-01 01:25:05.535 Df kernel[0:245] (NMXGPU) NullMoth GPU: setPowerState(1) begin
+2026-12-01 01:25:05.535 Df kernel[0:7b6] (NMXGPU) NMXPowerKeep: holding NMXGPU while the system is awake; sleep/wake interest on
+2026-12-01 01:25:05.535 Df kernel[0:245] (NMXGPU) NullMoth GPU: resume returned 0 in 0 ms
+2026-12-01 01:25:05.535 Df kernel[0:245] (NMXGPU) NMXPowerKeep: power state 1 (change 1)
+2026-12-01 01:25:10.067 Df kernel[0:7b6] (NMXGPU) <6>[drm] pre_validate_dsc:1601 MST_DSC dsc precompute is not needed
+2026-12-01 01:25:10.127 Df kernel[0:7b6] (NMXGPU) NullMoth display: 3840x2160, pitch 15360, phys 0x87c000000, 594000 kHz pixel clock
+2026-12-01 01:25:10.135 Df kernel[0:7b6] (NMXGPU) NullMoth display: paging wake setup failed (gate 0 call 1 tap 1)
+2026-12-01 01:25:10.139 Df kernel[0:7b6] (NMXGPU) NullMoth display: framebuffer 3840x2160 at 60.00 Hz
+2026-12-01 01:25:10.143 Df kernel[0:7b6] (NMXGPU) NullMoth GPU: boot hold released: NMXAMDFB published after 4212 ms
+2026-12-01 01:25:10.343 Df kernel[0:7b6] (NMXGPU) NullMoth GPU: driving 1002:150e
+2026-12-01 01:25:10.496 Df kernel[0:385] (NMXGPU) NullMoth display: pipe: isConsoleDevice (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:10.496 Df kernel[0:385] (NMXGPU) NullMoth display: pipe: enableController (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:25:10.497 Df kernel[0:385] (NMXGPU) NullMoth display: pipe: register VBL (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:10.497 Df kernel[0:245] (NMXGPU) NMX flip: API up, crtc <private> plane <private> home fb <private> 3840x2160 pitch 15360
+2026-12-01 01:25:10.497 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:10.497 Df kernel[0:385] (NMXGPU) NullMoth display: pipe: open (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:25:10.500 Df kernel[0:385] (NMXGPU) NullMoth display: pipe: getAttribute wsrv (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:25:10.500 Df kernel[0:385] (NMXGPU) NullMoth display: pipe: setDisplayMode (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:10.510 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:25:11.093 Df kernel[0:385] (NMXGPU) NullMoth display: pipe: getAttribute wsrv (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:25:11.093 Df kernel[0:385] (NMXGPU) NullMoth display: pipe: setDisplayMode (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:15.511 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:15.527 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:25:20.527 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:20.544 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:25:25.544 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:25.560 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:25:30.561 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:30.577 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:25:35.578 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:35.594 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:25:40.594 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:40.611 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:25:45.612 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:45.627 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:25:50.628 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:50.644 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:25:55.644 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:25:55.661 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:26:00.661 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:26:00.677 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:26:05.678 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:26:05.694 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:26:10.694 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:26:10.711 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:26:15.711 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:26:15.727 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:26:20.727 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:26:20.744 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+2026-12-01 01:26:25.744 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref held (foreign 0 head 0) 0x1 0x0
+2026-12-01 01:26:25.761 Df kernel[0:245] (NMXGPU) NullMoth display: pipe: vblank ref dropped (foreign 0 head 0) 0x0 0x0
+
+nmxgpu-stage	35057:hw vpe_v6_1|35059:ip_init done|35059:ip_late_init|35063:attached|35063:registered, fb publish|38640:fb modeset|38684:fb modeset done|38717:fb published|38917:hold released|
+Graphics/Displays:
+
+    Display:
+
+      Type: GPU
+      Bus: PCIe
+      PCIe Lane Width: x16
+      VRAM (Total): 31 MB
+      Vendor: AMD (0x1002)
+      Device ID: 0x150e
+      Revision ID: 0x00c1
+      Kernel Extension Info: No Kext Loaded
+      Displays:
+        M32UC:
+          Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
+          UI Looks like: 1920 x 1080 @ 60.00Hz
+          Framebuffer Depth: 24-Bit Color (ARGB8888)
+          Mirror: Off
+          Online: Yes
+        Display:
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          UI Looks like: 1920 x 1080
+          Framebuffer Depth: 24-Bit Color (ARGB8888)
+          Main Display: Yes
+          Mirror: Off
+          Online: Yes
+
