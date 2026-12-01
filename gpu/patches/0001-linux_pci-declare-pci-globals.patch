@@ -1,13 +1,14 @@
 diff --git a/gpu-port/xkpi/override/src/linux_pci.c b/gpu-port/xkpi/override/src/linux_pci.c
-index 4167ab9..5486521 100644
+index 4167ab9..93c9ec9 100644
 --- a/gpu-port/xkpi/override/src/linux_pci.c
 +++ b/gpu-port/xkpi/override/src/linux_pci.c
-@@ -86,6 +86,10 @@
+@@ -86,6 +86,11 @@
  #include "backlight_if.h"
  #include "pcib_if.h"
  
 +/* hx370: defined in linux_compat.c (the port keeps LinuxKPI's old global PCI driver list); no header declares them */
 +extern struct list_head pci_drivers;
++extern struct list_head pci_devices;
 +extern spinlock_t pci_lock;
 +
  /* Undef the linux function macro defined in linux/pci.h */
