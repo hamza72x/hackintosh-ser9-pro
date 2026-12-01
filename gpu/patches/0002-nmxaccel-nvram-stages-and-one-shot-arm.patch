@@ -1,0 +1,148 @@
+diff --git a/kexts/NVRM/accel/nvrm-accel.cpp b/kexts/NVRM/accel/nvrm-accel.cpp
+index d68fabb..386c928 100644
+--- a/kexts/NVRM/accel/nvrm-accel.cpp
++++ b/kexts/NVRM/accel/nvrm-accel.cpp
+@@ -46,6 +46,45 @@ extern "C" IOReturn nmx_drm_new_client(IOService *provider, task_t owningTask, v
+ #define NV_LOG_TAG "NVAccel: "
+ #endif
+ #define ALOG(fmt, ...) do { kprintf(NV_LOG_TAG fmt "\n", ##__VA_ARGS__); IOLog(NV_LOG_TAG fmt "\n", ##__VA_ARGS__); } while (0)
++
++/* hx370: NVRAM breadcrumbs + one-shot arm, so a crash during bring-up leaves a trace and the next boot comes up
++ * without NMXAccel. Same method as NMXGPU's nmxgpu-stage (IONVRAM-FORCESYNCNOW). Only from sleepable contexts. */
++static IOLock *hxStageLock;
++static char hxStageBuf[200]; static size_t hxStageLen;
++static void hxNvramPut(const char *key, const char *val, size_t len) {
++    IORegistryEntry *o = IORegistryEntry::fromPath("/options", gIODTPlane); if (!o) return;
++    if (OSData *d = OSData::withBytes(val, (unsigned)len)) { o->setProperty(key, d); d->release(); }
++    if (OSData *one = OSData::withBytes("1", 1)) { o->setProperty("IONVRAM-FORCESYNCNOW-PROPERTY", one); one->release(); }
++    o->release();
++}
++static void hxStage(const char *what) {
++    if (ml_at_interrupt_context()) return;
++    if (!hxStageLock) hxStageLock = IOLockAlloc();
++    if (!hxStageLock) return;
++    uint64_t ns; absolutetime_to_nanoseconds(mach_absolute_time(), &ns);
++    char e[64]; int n = snprintf(e, sizeof e, "%llu:%s|", ns / 1000000, what); if (n <= 0) return;
++    if (n >= (int)sizeof e) n = sizeof e - 1;
++    IOLockLock(hxStageLock);
++    while (hxStageLen + n > sizeof hxStageBuf - 1 && hxStageLen > 0) {
++        size_t cut = 0; while (cut < hxStageLen && hxStageBuf[cut] != '|') cut++;
++        cut = cut < hxStageLen ? cut + 1 : hxStageLen;
++        memmove(hxStageBuf, hxStageBuf + cut, hxStageLen - cut); hxStageLen -= cut;
++    }
++    memcpy(hxStageBuf + hxStageLen, e, n); hxStageLen += n;
++    char copy[sizeof hxStageBuf]; size_t len = hxStageLen; memcpy(copy, hxStageBuf, len);
++    hxNvramPut("nmxaccel-stage", copy, len);
++    IOLockUnlock(hxStageLock);
++}
++/* true once per arming: "nmxaccel-arm" = "1" is consumed (rewritten to "0", forced to flash) before any bring-up */
++static bool hxArmConsume(void) {
++    IORegistryEntry *o = IORegistryEntry::fromPath("/options", gIODTPlane); if (!o) return false;
++    bool armed = false;
++    if (OSData *d = OSDynamicCast(OSData, o->getProperty("nmxaccel-arm")))
++        armed = d->getLength() >= 1 && ((const char *)d->getBytesNoCopy())[0] == '1';
++    o->release();
++    if (armed) hxNvramPut("nmxaccel-arm", "0", 1);
++    return armed;
++}
+ #include <libkern/c++/OSSymbol.h>
+ #include "nvrm_vram_abi.h"
+ #include <IOKit/IODeviceMemory.h>
+@@ -307,6 +346,7 @@ public:
+         } held = { me };
+         IOLockLock(me->fRegLock);
+         if (me != gAccel || me->fNmxStopping || !me->fFB) return;
++        hxStage("arm");
+         NVRMVramRequest q = {}; q.version = NVRM_VRAM_ABI_VERSION;
+         IOReturn query = me->askFramebufferForScanout(&q);
+         // The IOFramebuffer controller is assigned by open(), and on this machine WindowServer is the one that opens
+@@ -324,6 +364,7 @@ public:
+         }
+         // The panel's framebuffer now reports its scanout's physical address too (initFramebufferResource needs it for
+         // the pipe to go active), so a non-zero phys is no longer a reason to refuse.
++        { char b[24]; snprintf(b, sizeof b, "query %x #%u", query, me->fNmxArmAttempts); if (query != kIOReturnNotReady || me->fNmxArmAttempts < 3) hxStage(b); }
+         if (query != kIOReturnSuccess || !q.kva) {
+             me->setProperty("NMXDisplayBindError", (unsigned long long)query, 32);
+             ALOG("NMX display bind refused: query 0x%x after %u attempts", query, me->fNmxArmAttempts);
+@@ -337,9 +378,11 @@ public:
+         caps->setObject("DisplayPipeSupported", kOSBooleanTrue);
+         caps->setObject("TransactionsSupported", kOSBooleanTrue);
+         me->setProperty("IOAccelDisplayPipeCapabilities", caps); caps->release();
++        hxStage("regfb");
+         me->registerFramebufferLocked(1);
+         if ((gNvHeadsPiped & 1) && gNvAccelArmed) {
+             gNvHeadless = 0;
++            hxStage("PIPE-ARMED");
+             me->setProperty("NMXAccelHeadless", kOSBooleanFalse);
+             me->setProperty("NMXDisplayPipeArmed", kOSBooleanTrue);
+             me->setProperty("NMXPresentationPath", "RADV-IOSurface-copy-to-DCN35");
+@@ -348,10 +391,11 @@ public:
+     }
+ #endif
+     OSObject *newDisplayPipe() APPLE_KEXT_OVERRIDE {
++        hxStage("newpipe");
+         NVDisplayPipe *p = OSTypeAlloc(NVDisplayPipe);
+         if (!p) { ALOG("newDisplayPipe: OSTypeAlloc FAILED - the family will store this NULL unchecked"); return NULL; }
+         ALOG("newDisplayPipe -> %p", p); return p; }
+-    OSObject *newDisplayMachine() APPLE_KEXT_OVERRIDE { NVDisplayMachine *d = OSTypeAlloc(NVDisplayMachine);
++    OSObject *newDisplayMachine() APPLE_KEXT_OVERRIDE { NVDisplayMachine *d = OSTypeAlloc(NVDisplayMachine); hxStage("newdm");
+         fDM = d;
+         ALOG("newDisplayMachine -> %p", d); return d; }
+     OSObject *newGLContext() APPLE_KEXT_OVERRIDE { NVGLContext *c = OSTypeAlloc(NVGLContext); ALOG("newGLContext -> %p", c); return c; }
+@@ -742,6 +786,7 @@ public:
+     unsigned fUcLogged = 0;
+     virtual IOService *probe(IOService *provider, SInt32 *score) APPLE_KEXT_OVERRIDE {
+         ALOG("probe(%s) score %d", provider ? provider->getName() : "?", score ? (int)*score : 0);
++        hxStage("probe");
+         if (IOPCIDevice *pci = OSDynamicCast(IOPCIDevice, provider)) {
+             const unsigned cls = pci->configRead8(0x0B), sub = pci->configRead8(0x0A);
+             const unsigned ven = pci->configRead16(0x00), dev = pci->configRead16(0x02);
+@@ -773,6 +818,8 @@ public:
+                 return false;
+             }
+             ALOG("NMXGPU drives %04x:%04x - starting", pci->configRead16(0x00), pci->configRead16(0x02));
++            if (!hxArmConsume()) { hxStage("disarmed"); ALOG("hx370: nmxaccel-arm not set - not starting (one-shot guard)"); return false; }
++            hxStage("armed-start");
+         }
+ #else
+         uint32_t gate = 0;
+@@ -789,10 +836,13 @@ public:
+         }
+ #endif
+         ALOG("start(%s): calling IOGraphicsAccelerator2::start — the family's own bring-up", provider ? provider->getName() : "?");
++        hxStage("fam-start");
+         bool r = IOGraphicsAccelerator2::start(provider);
+         ALOG("IOGraphicsAccelerator2::start -> %d", r);
++        hxStage(r ? "fam-ok" : "fam-FAIL");
+         if (r) {
+             registerService(); ALOG("registerService() called — Metal can now find MetalPluginName=%s", "NVMTLDriver");
++            hxStage("registered");
+             gAccel = this; gEnableAccel = &NVAccel::enableFromHook;
+             for (unsigned i = 0; i < NV_CARRIERS; i++) {
+                 IOAccelNVRMCarrier *c = OSTypeAlloc(IOAccelNVRMCarrier);
+@@ -805,7 +855,9 @@ public:
+             { unsigned n = 0; for (unsigned i = 0; i < NV_CARRIERS; i++) if (fCarriers[i]) n++;
+               ALOG("user-client carriers: %u of %u ready (each holds ~1019 clients before "
+                    "IOService::attach starts sleeping)", n, (unsigned)NV_CARRIERS); }
++            hxStage("enable");
+             enableFromHook("start");
++            hxStage("enabled");
+             fPCI = OSDynamicCast(IOPCIDevice, provider);
+             ALOG("display machine framebuffer count after the family sweep = %u", fDM ? fDM->getFramebufferCount() : 0xFFFFFFFFu);
+             fRegLock = IOLockAlloc();
+@@ -825,6 +877,7 @@ public:
+             // the family registered for it at run time. Boot-arg nmxaccel_gate=0 skips the check, =2 forces it off.
+             const bool displayEnabled = getProperty("NMXDisplayPipeEnabled") != kOSBooleanFalse;
+             const bool layoutOk = familyLayoutMatches();
++            hxStage(layoutOk ? "layout-ok" : "layout-BAD");
+             if (displayEnabled && fPCI && fPCI->configRead16(0) == 0x1002 && fRegLock && layoutOk) {
+                 fNmxArmCall = thread_call_allocate(&NVAccel::nmxArm, this);
+                 if (fNmxArmCall) fbm = serviceMatching("NMXAMDFB");
+@@ -836,6 +889,7 @@ public:
+ #endif
+             if (fbm) {
+                 fFBNote = addMatchingNotification(gIOFirstPublishNotification, fbm, &NVAccel::fbPublished, this, nullptr, 0);
++                hxStage("fbwatch");
+                 fbm->release();
+                 ALOG("watching for NVRMFramebuffer to publish -> notifier %p", fFBNote);
+ #ifndef NMX_ACCEL
