@@ -102,7 +102,9 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 | 69 | Audio: macOS 26 has no AppleHDA, so AppleALC (layout 21) drives nothing (`HDEF` has no `AppleHDAController`; only a USB device in CoreAudio). SimpleHDA v1.0.1 (zip hash = GA403WM's, 10/10 files match, source reviewed) after AppleALC, HAL plugin (Apple-signed bundle, package has no scripts), `shda-lang=en` | installed, reboot pending | `deps.json`, `tools/build.py` |
 | 70 | "AMD Radeon 890M" label: `model` + `VRAM,totalMB` 512 on the GPU in A2 (no `#display` rename) | installed, reboot pending | About This Mac showed "Display 31 MB" |
 
-| 71 | Reboot with SimpleHDA + HAL plugin + GPU `model`/`VRAM,totalMB` (A2, 20:24 UTC+6) | ❌ boot loop: network comes up (ping answers) but macOS never finishes starting (SSH refused, the GPU one-shot daemon never runs), so the watchdog resets every ~5 min into the same boot. Needs hands at the machine | the safety net can't catch a hang after the network but before launch daemons. Recover: OpenCore menu -> UEFI Shell -> copy `EFI.bak-20261201-062323\OC\config.plist` over `EFI\OC\config.plist`. Then test SimpleHDA and the label separately, on a normal (non-GPU) boot first |
+| 71 | Reboot with SimpleHDA + HAL plugin + GPU `model`/`VRAM,totalMB` (A2, 20:24 UTC+6) | ✅ all three work (Built-in Output and Microphone, "AMD Radeon 890M 512 MB"). The "boot loop" was FileVault: with nobody at the machine the boot waited for the password with the data volume locked, so no launch daemon ran, nothing petted the GPU-test watchdog, and it reset every 5 min; it came up the moment the owner logged in (08:19 Mac time) | FileVault blocks unattended reboots after all (the earlier "reachable at 0 users" boots had the owner typing the password). Fix in #72 |
+
+| 72 | HX370WdtStop: on GPU test boots, stop the watchdog from the kernel at 150 s if NMXGPU's framebuffer is up (no daemon, network or unlocked disk needed); AmdCppc added to A2 (read-only until a sysctl is written) | installed, reboot pending | a boot waiting at the FileVault password is no longer reset |
 
 ## Next
 

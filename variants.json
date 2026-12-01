@@ -125,14 +125,27 @@
         {
           "path": ".cache/local-kexts/HX370WdtStop.kext",
           "min": "21.0.0",
-          "comment": "Stops the FCH watchdog on normal boots; on GPU test boots (hxtest=1) leaves it running and lets local.hx370.wdt-pet restart it while the network answers"
+          "comment": "Stops the FCH watchdog on normal boots; on GPU test boots (hxtest=1) stops it at 150 s once NMXGPU's framebuffer is up, and lets local.hx370.wdt-pet restart it meanwhile"
         },
         {
           "path": ".cache/local-kexts/HX370BootFBGuard.kext",
           "min": "21.0.0",
           "comment": "GPU boots (nmxamd=1): keeps the generic boot framebuffer off the 890M (gpu/bootfbguard)"
+        },
+        {
+          "path": ".cache/local-kexts/AmdCppc.kext",
+          "min": "21.0.0",
+          "comment": "Strix Point CPPC control (cpu/amdcppc.sh); read-only until sysctl debug.amdcppc.* is written"
         }
-      ]
+      ],
+      "device_properties": {
+        "PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x0)": {
+          "model": "AMD Radeon 890M",
+          "VRAM,totalMB": {
+            "hex": "00020000"
+          }
+        }
+      }
     }
   }
 }

@@ -14,7 +14,7 @@ D=${NMX_DEVELOP:-$HOME/develop}; REV=bbc6d53
 build() {
   [ -d "$D/rog-control-macos" ] || git clone -q https://github.com/thanhnndev/rog-control-macos.git "$D/rog-control-macos"
   git -C "$D/rog-control-macos" fetch -q origin && git -C "$D/rog-control-macos" checkout -q -f "$REV"
-  (cd "$D/rog-control-macos" && PATH=/Library/Developer/CommandLineTools/usr/bin:$PATH scripts/build.sh AmdCppc)
+  (cd "$D/rog-control-macos" && export PATH=/Library/Developer/CommandLineTools/usr/bin:$PATH SDKROOT=$(xcrun --sdk macosx --show-sdk-path) && bash scripts/build.sh AmdCppc)
   shasum -a 256 "$D/rog-control-macos/build/AmdCppc.kext/Contents/MacOS/AmdCppc"
 }
 "${1:?usage: $0 build}"

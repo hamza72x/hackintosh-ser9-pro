@@ -7,6 +7,9 @@
 // The LaunchDaemon local.hx370.wdt-pet does that every 20 s while the default gateway answers a ping, so a test boot
 // that is healthy and reachable over SSH stays up for live work, and one that freezes or loses the network is reset
 // by the chipset within 300 s. Its result is read afterwards from NMXGPU's NVRAM breadcrumbs.
+// The kernel also decides on its own (TRIED #72): at 150 s, if NMXGPU's framebuffer (NMXAMDFB) is up, the takeover
+// that can freeze (~36 s) is over, so the watchdog stops. Without this, a boot that waits at the FileVault password
+// (daemons on the locked data volume can't run, nothing pets) was reset every 5 minutes.
 //
 // Registers (sp5100_tco, tools/wdt.py): watchdog at 0xFEB00000 (alias 0xFED80B00), CONTROL +0 (bit0 start/stop,
 // bit7 trigger), COUNT +4. Stopping = CONTROL with bit0 cleared (tco_timer_stop).
@@ -100,7 +103,13 @@ static bool hxPetRegistered;
 
 void HX370WdtStop::later(thread_call_param_t, thread_call_param_t)
 {
-    stopWatchdog("GPU test boot healthy for 150 s");
+    OSDictionary *m = IOService::serviceMatching("NMXAMDFB");
+    IOService *fb = m ? IOService::copyMatchingService(m) : nullptr;
+    if (m) m->release();
+    bool up = fb && fb->getProperty("NMXScanoutBridgeVersion");
+    if (fb) fb->release();
+    if (up) stopWatchdog("GPU test boot: NMXGPU's framebuffer is up at 150 s");
+    else IOLog("HX370WdtStop: GPU test boot: no NMXGPU framebuffer at 150 s, watchdog left running\n");
 }
 
 bool HX370WdtStop::start(IOService *provider)
@@ -112,6 +121,8 @@ bool HX370WdtStop::start(IOService *provider)
         return true;
     }
     sysctl_register_oid(&sysctl__debug_hx370_wdt_pet); sysctl_register_oid(&sysctl__debug_hx370_wdt_stop); hxPetRegistered = true;
+    fCall = thread_call_allocate(&HX370WdtStop::later, this);
+    if (fCall) { uint64_t dl; clock_interval_to_deadline(150, kSecondScale, &dl); thread_call_enter_delayed(fCall, dl); }
     IOLog("HX370WdtStop: GPU test boot (hxtest=1): watchdog left running; debug.hx370_wdt_pet restarts it\n");
     registerService();
     return true;

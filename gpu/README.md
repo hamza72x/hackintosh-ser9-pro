@@ -146,6 +146,11 @@ cat /Library/HX370/gpu-default.log              # "GPU boot healthy at ... s"
 | Frozen GPU boot | The chipset resets the machine within 5 minutes; the next boot is normal |
 | Normal boot | `gpu-default` counts the failure and arms the GPU again; after 3 failures in a row it stops trying (`sudo nvram -d hx-gpu-fails` to retry) |
 
+> [!NOTE]
+> With FileVault on, every reboot waits for your password before macOS can read the disk, and none of the daemons above
+> run until then. The watchdog kext stops itself at 150 s once NMXGPU's framebuffer is up, so a boot waiting at the
+> password isn't reset; the "healthy" check and re-arming happen after you log in.
+
 Turn the GPU off: `sudo touch /Library/HX370/gpu-default.off`, remove `nmxamd=1 hxtest=1` from `nvram boot-args`,
 reboot. Remove everything: `gpu/boot-helpers.sh uninstall`, `gpu/userland.sh uninstall`, `gpu/nmxgpu.sh uninstall`.
 
