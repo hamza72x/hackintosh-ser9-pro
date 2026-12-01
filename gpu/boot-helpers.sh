@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# Boot-time helpers for the 890M stack ON THE MAC (sudo). Nothing here needs a login or the network.
+#
+#   gpu/boot-helpers.sh install     installs both LaunchDaemons below
+#   gpu/boot-helpers.sh uninstall
+#
+# local.hx370.ws-sandbox-dri (one shot, RunAtLoad): adds one rule to WindowServer's sandbox profile so RADV in
+#   WindowServer can open /dev/dri (without it CoreDisplay logs "Failed to create MetalDevice"; GA403WM fresh-install
+#   lessons 2026-11-07), compiles the patched profile against the original first, blesses a new boot snapshot (needs
+#   SIP 0x800, part of 0x0A43), re-arms NMXAccel for the next boot and reboots once. Adapted from GA403WM's
+#   scripts/ws-sandbox/ws-sandbox-dri.sh (BSD-3-Clause-Clear). Undo: boot the previous sealed snapshot
+#   (sudo bless --mount / --last-sealed-snapshot) or reinstall macOS.
+# local.hx370.nmxaccel-rearm (every boot, after 180 s of uptime): NMXAccel starts only when NVRAM nmxaccel-arm=1 and
+#   consumes the flag (gpu/patches/0002); this puts it back after a boot that stayed up, so a boot that crashes during
+#   the GPU takeover is followed by one without NMXAccel instead of another crash.
+set -euo pipefail
+D=/Library/HX370; LD=/Library/LaunchDaemons
+
+install() {
+  sudo mkdir -p "$D"
+  sudo tee "$D/ws-sandbox-dri.sh" >/dev/null <<'EOS'
+#!/bin/bash
+set -u
+LABEL=local.hx370.ws-sandbox-dri; ROOT=/Library/HX370
+MARK=';; hx370: RADV in WindowServer reaches the Radeon 890M through the DRM nodes'
+RULE='(allow file-read* file-write* file-ioctl (subpath "/dev/dri"))'
+REL=System/Library/Sandbox/Profiles/com.apple.WindowServer.sb
+MNT=/System/Volumes/Update/mnt1
+exec >>"$ROOT/ws-sandbox-dri.log" 2>&1
+echo "== $(date '+%F %T')"; set -x; cd /
+finish() { echo "$1" | tee "$ROOT/ws-sandbox-dri.status"; /bin/launchctl disable "system/$LABEL" 2>/dev/null; /bin/rm -f "/Library/LaunchDaemons/$LABEL.plist"; }
+if grep -qF "$MARK" "/$REL"; then finish "PATCHED (in the booted snapshot)"; exit 0; fi
+sleep 5; csrutil status; csrutil authenticated-root status
+SNAP=$(mount | awk '$3 == "/" {print $1; exit}'); VOL=$(echo "$SNAP" | sed -E 's/(disk[0-9]+s[0-9]+)s[0-9]+$/\1/')
+[ -b "$VOL" ] || { finish "FAILED: no system volume device ($SNAP)"; exit 0; }
+mkdir -p "$MNT"; mount | grep -q " on $MNT " || /sbin/mount -o nobrowse -t apfs "$VOL" "$MNT" || { finish "FAILED: mount $VOL"; exit 0; }
+P="$MNT/$REL"; [ -f "$P" ] || { finish "FAILED: no $P"; exit 0; }
+BK="$ROOT/ws-sandbox-backup-$(date -u +%Y%m%dT%H%M%SZ)"; mkdir -p "$BK"; cp -p "$P" "$BK/"
+if ! grep -qF "$MARK" "$P"; then
+  T=$(mktemp /private/tmp/ws.sb.XXXX); { cat "$P"; printf '\n%s\n%s\n' "$MARK" "$RULE"; } >"$T"
+  A="-D HOME=/var/empty -D TMPDIR=/private/tmp -D DARWIN_CACHE_DIR=/private/tmp"
+  /usr/bin/sandbox-exec $A -f "$P" /usr/bin/true; r0=$?; /usr/bin/sandbox-exec $A -f "$T" /usr/bin/true; r1=$?
+  [ "$r0" = "$r1" ] || { rm -f "$T"; /sbin/umount "$MNT"; finish "FAILED: patched profile compiles differently ($r0/$r1)"; exit 0; }
+  cat "$T" >"$P"; rm -f "$T"
+fi
+/usr/sbin/bless --folder "$MNT/System/Library/CoreServices" --bootefi --create-snapshot; rb=$?
+[ $rb = 0 ] || { finish "FAILED: bless --create-snapshot $rb"; exit 0; }
+/usr/sbin/nvram nmxaccel-arm=1
+finish "SNAPSHOT MADE; NMXAccel re-armed; rebooting"
+sync; /sbin/shutdown -r now
+EOS
+  sudo tee "$D/nmxaccel-rearm.sh" >/dev/null <<'EOS'
+#!/bin/bash
+# re-arm NMXAccel for the next boot once this boot has stayed up 180 s (a crash during takeover never gets here)
+sleep 180
+/usr/sbin/nvram nmxaccel-arm=1 && echo "$(date '+%F %T') re-armed" >> /Library/HX370/nmxaccel-rearm.log
+EOS
+  sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh"
+  for name in ws-sandbox-dri nmxaccel-rearm; do
+    sudo tee "$LD/local.hx370.$name.plist" >/dev/null <<EOP
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>local.hx370.$name</string>
+  <key>ProgramArguments</key><array><string>$D/$name.sh</string></array>
+  <key>RunAtLoad</key><true/>
+</dict></plist>
+EOP
+    sudo chown root:wheel "$LD/local.hx370.$name.plist"; sudo chmod 644 "$LD/local.hx370.$name.plist"
+  done
+  sudo chown -R root:wheel "$D"
+  ls -la "$D" "$LD" | grep -i hx370
+}
+
+uninstall() { sudo rm -f "$LD"/local.hx370.*.plist; sudo rm -rf "$D"/*.sh; echo removed; }
+
+"${1:?usage: $0 install|uninstall}"
