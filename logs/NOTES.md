@@ -197,3 +197,7 @@ macOS 26.x (Darwin 25.6.0, xnu-12377.161.14) got to driver matching, then panick
 ## R10-TAHOE second run (2026-12-01 12:16 UTC+6): Tahoe works
 
 Without `debug=0x8`: Recovery UI at 12:18 UTC+6 (Installer Progress, Language Chooser), no panic, no PanicInfo in NVRAM. itlwm 2.3.0 loads and scans on Darwin 25.6.0; ItlXhciKick v2.1 confirmed by the owner (keyboard and mouse normal). Owner chose to erase the whole NVMe for macOS (Fedora's root is XFS on LVM, which can't shrink); HX370-FINAL is the install config.
+
+## Tahoe Recovery networking (2026-12-01 ~12:45 UTC+6): no interfaces at all
+
+Owner's Terminal photos in HX370-FINAL Recovery: `ifconfig` shows only lo0, `ipconfig set en0 DHCP` → "interface doesn't exist". `kmutil showloaded` lists `com.zxystd.itlwm (2.3.0)` and `com.insanelymac.LucyRTL8125Ethernet (1.2.400)` loaded, plus Apple's `com.apple.driver.AppleEthernetRL (1.0.0d1)` (Tahoe's native Realtek driver, device IDs 0x8124-0x8127, linked against Skywalk). Community reports match (Lucy loads, no en0 on Tahoe; worked on Sequoia). itlwm also produces no interface: cause unknown yet. Workaround for the install: a USB Ethernet adapter on the USB-C port (Apple's built-in USB NIC drivers), Recovery got online and the install started (~1 h 38 min estimate). Fix both on the installed system.
