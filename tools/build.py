@@ -84,7 +84,9 @@ KEXTS = [
 # scanned; Bluetooth alone too, but bluetoothd crash-loops (UART transport never appears).
 # Owner, 2026-12-01: Wi-Fi on, Bluetooth off until both are fixed. Variants re-enable with
 # "enable_kexts" and drop with "drop_kexts".
-KEXTS_DISABLED = {"BlueToolFixup", "IntelBluetoothFirmware", "IntelBTPatcher"}
+# SimpleHDA: the first boot with it (together with the GPU label and its HAL plugin) looped at startup (TRIED #71);
+# shipped disabled until it is tested alone on a normal boot.
+KEXTS_DISABLED = {"BlueToolFixup", "IntelBluetoothFirmware", "IntelBTPatcher", "SimpleHDA"}
 
 OC_DRIVERS = ["OpenRuntime.efi", "ResetNvramEntry.efi"]  # plus HfsPlus.efi from OcBinaryData
 OC_TOOLS = ["OpenShell.efi"]
