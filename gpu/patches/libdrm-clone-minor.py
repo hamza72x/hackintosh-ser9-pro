@@ -10,3 +10,16 @@ assert s.count(mark) == 1, "anchor"
 if "hx370: clone-node minors" not in s:
     s = s.replace(mark, mark + "/* hx370: clone-node minors are (sequence << 8) | DRM minor; the DRM minor is the low 8 bits */\n#undef minor\n#define minor(x) ((int)((x) & 0xff))\n", 1)
 p.write_text(s); print("libdrm minor patch applied")
+
+# drmGetDevice2(fd) matches the opened file's device number against each node's: a clone open has another sequence,
+# so on macOS compare major and DRM minor instead of the whole dev_t.
+s = p.read_text()
+a = "                sbuf.st_rdev == find_rdev)"
+if "hx370: clone opens" not in s:
+    assert s.count(a) == 1, "rdev compare"
+    s = s.replace(a, """#ifdef __APPLE__ /* hx370: clone opens carry their own sequence; match major + DRM minor */
+                major(sbuf.st_rdev) == major(find_rdev) && minor(sbuf.st_rdev) == minor(find_rdev))
+#else
+                sbuf.st_rdev == find_rdev)
+#endif""")
+    p.write_text(s); print("libdrm rdev-compare patch applied")

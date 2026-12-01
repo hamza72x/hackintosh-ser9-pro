@@ -1,0 +1,16 @@
+diff --git a/plugin/NVMTLLibraryLoad.m b/plugin/NVMTLLibraryLoad.m
+index a1420ea..32bb6e6 100644
+--- a/plugin/NVMTLLibraryLoad.m
++++ b/plugin/NVMTLLibraryLoad.m
+@@ -549,6 +549,11 @@ static BOOL nvmtl_bitcode_reader_ready(void) {
+         NSString *path = [[@(info.dli_fname) stringByDeletingLastPathComponent]
+                          stringByAppendingPathComponent:@"air-runtime/libLLVM.dylib"];
+         void *library = dlopen(path.fileSystemRepresentation, RTLD_NOW | RTLD_LOCAL);
++        if (!library) { /* hx370: fall back to Apple's GPUCompiler LLVM (dyld shared cache) */
++            static const char *apple = "/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libLLVM.dylib";
++            library = dlopen(apple, RTLD_NOW | RTLD_LOCAL);
++            if (library) nvlog("library: bitcode reader from %s", apple);
++        }
+         if (!library) { nvlog("library: in-memory bitcode reader unavailable: %s", dlerror()); return; }
+ #define NV_LLVM_LOAD(name) do { nv##name = (void *)dlsym(library, #name); if (!nv##name) { nvlog("library: bitcode reader missing " #name); return; } } while (0)
+         NV_LLVM_LOAD(LLVMContextCreate);

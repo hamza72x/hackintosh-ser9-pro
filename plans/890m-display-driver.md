@@ -1,6 +1,6 @@
 # Radeon 890M display driver on macOS Tahoe
 
-Status: in progress, started 2026-12-01 (UTC+6). Display works (4K through NMXGPU); acceleration is at layer 3 of 6
+Status: in progress, started 2026-12-01 (UTC+6). Display works (4K through NMXGPU); Metal compute works; next is layer 6 (WindowServer)
 (see "Acceleration ladder"). Updated 2026-12-01 18:46 UTC+6.
 
 ## Goal
@@ -51,9 +51,9 @@ the layer below passes, so a failure always points at one layer instead of "the 
 |---|---|---|---|
 | 1 | NMXGPU kernel driver (Linux amdgpu port) | breadcrumbs reach `hold released`, 4K on the M32UC | ✅ 4 of 6 boots; the other 2 freeze at the first 4K modeset (separate bug, step 7) |
 | 2 | NMXAccel (IOAccelerator) + display pipe | `NMXDisplayPipeArmed = Yes` | ✅ test 4, after the start-after-framebuffer fix |
-| 3 | libdrm finds the GPU (`/dev/dri`) | `drmprobe` lists 1002:150e with a render node | 🔄 bug found: clone-node minors (`0xcc80`) were read as DRM minors; patched |
-| 4 | RADV (Vulkan) creates a device | `vkEnumeratePhysicalDevices` count 1 | ⏳ |
-| 5 | Metal plugin + translator | `mtlprobe` lists a device and its compute kernel returns correct numbers | ⏳ |
+| 3 | libdrm finds the GPU (`/dev/dri`) | `drmprobe` lists 1002:150e with a render node | ✅ fixed (clone-node minors, TRIED #47) |
+| 4 | RADV (Vulkan) creates a device | `vkEnumeratePhysicalDevices` count 1 | ✅ (TRIED #48) |
+| 5 | Metal plugin + translator | `mtlprobe` lists a device and its compute kernel returns correct numbers | ✅ PASS (TRIED #49) |
 | 6 | WindowServer draws through Metal | CoreDisplay without "Failed to create MetalDevice"; smooth desktop | ⏳ |
 | 7 | Every boot, no test flags | `nmxamd=1` permanent; the modeset freeze fixed | ⏳ |
 

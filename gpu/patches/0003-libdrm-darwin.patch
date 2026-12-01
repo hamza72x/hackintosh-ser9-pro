@@ -38,7 +38,7 @@ index ec3a0d53..5bc9388d 100644
  endif
  
 diff --git a/xf86drm.c b/xf86drm.c
-index 07dec49f..5758bdbd 100644
+index 07dec49f..7b2020c3 100644
 --- a/xf86drm.c
 +++ b/xf86drm.c
 @@ -82,7 +82,8 @@
@@ -122,7 +122,19 @@ index 07dec49f..5758bdbd 100644
      struct drm_pciinfo pinfo;
      int fd, type;
  
-@@ -5295,3 +5326,85 @@ drmGetFormatName(uint32_t format)
+@@ -4599,7 +4630,11 @@ drm_device_has_rdev(drmDevicePtr device, dev_t find_rdev)
+     for (int i = 0; i < DRM_NODE_MAX; i++) {
+         if (device->available_nodes & 1 << i) {
+             if (stat(device->nodes[i], &sbuf) == 0 &&
++#ifdef __APPLE__ /* hx370: clone opens carry their own sequence; match major + DRM minor */
++                major(sbuf.st_rdev) == major(find_rdev) && minor(sbuf.st_rdev) == minor(find_rdev))
++#else
+                 sbuf.st_rdev == find_rdev)
++#endif
+                 return true;
+         }
+     }
+@@ -5295,3 +5330,85 @@ drmGetFormatName(uint32_t format)
  
      return str;
  }
