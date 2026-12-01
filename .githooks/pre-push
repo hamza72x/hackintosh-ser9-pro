@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Runs tools/check-privacy.py on every commit being pushed; the push stops if it finds anything.
+# Enable once per clone: git config core.hooksPath .githooks
+set -euo pipefail
+root=$(git rev-parse --show-toplevel)
+zero=0000000000000000000000000000000000000000
+while read -r _lref lsha _rref rsha; do
+  [[ $lsha == "$zero" ]] && continue
+  if [[ $rsha == "$zero" ]]; then range=$lsha; else range=$rsha..$lsha; fi
+  python3 -I "$root/tools/check-privacy.py" "$range"
+done

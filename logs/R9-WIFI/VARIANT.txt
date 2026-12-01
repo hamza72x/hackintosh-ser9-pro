@@ -1,0 +1,5 @@
+R9-WIFI: A with watchdog 600 s and verbose logging: confirms itlwm + ItlXhciKick together
+{
+  "boot_args": "-v keepsyms=1 debug=0x8",
+  "wdt_efi": 600
+}

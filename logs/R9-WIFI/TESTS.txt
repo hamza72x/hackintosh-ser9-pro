@@ -1,0 +1,6 @@
+2026-12-01 11:41:31 UTC+6  round 9: itlwm + ItlXhciKick unattended, watchdog 600 s
+2026-12-01 11:41:32 UTC+6  started test of R9-WIFI (watchdog 0s)
+2026-12-01 11:53:57 UTC+6  x86/amd: Previous system reset reason [0x02000800]: hardware watchdog timer expired
+2026-12-01 11:53:57 UTC+6  SUCCESS (RAM log): macOS Recovery UI ran: Dec  1 05:48:56 Mac-Pro Installer Progress[191]: [Window] Dock connection error: Connection invalid
+2026-12-01 11:54:03 UTC+6  Fedora back after 741s, logs collected
+2026-12-01 11:54:45 UTC+6  SUCCESS: Sequoia + itlwm + ItlXhciKick v1 reached the installer; itlwm scanning; itlz0 not in NVRAM (watchdog reset, no NVRAM flush)

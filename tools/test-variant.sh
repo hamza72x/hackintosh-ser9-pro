@@ -2,6 +2,7 @@
 # Boot one stick partition on the SER9 unattended, then collect everything when Fedora is back.
 #   tools/test-variant.sh <LABEL> [ssh-host]        e.g. tools/test-variant.sh N-CPUR-WL
 #   WDT=600 tools/test-variant.sh <LABEL>            also arm the chipset watchdog (seconds)
+#   COLLECT_ONLY=1 tools/test-variant.sh <LABEL>     skip the boot; wait for Linux and collect
 #
 # 1. On the device (Fedora): find the stick partition with that label, find or create its UEFI
 #    boot entry, set BootNext to it (one boot only; BootOrder is left as it was).
@@ -16,7 +17,8 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 label=${1:?usage: [WDT=seconds] $0 <LABEL> [ssh-host]}
-host=${2:-local-hx370}
+. "$root/tools/env.sh"
+host=${2:-$SER9_HOST}
 wdt=${WDT:-0}
 ssh=(/usr/bin/ssh -o BatchMode=yes -o ConnectTimeout=5 "$host")
 now() { TZ=Asia/Dhaka date '+%Y-%m-%d %H:%M:%S UTC+6'; }
@@ -24,7 +26,6 @@ now() { TZ=Asia/Dhaka date '+%Y-%m-%d %H:%M:%S UTC+6'; }
 remote_boot=$(cat <<'EOF'
 set -e
 label=$1; wdt=$2
-s(){ if [ -s ~/.sudopass ]; then sudo -S -p "" "$@" < ~/.sudopass; else sudo "$@"; fi; }
 part=""
 for d in $(lsblk -dnpo NAME,TRAN | awk '$2=="usb"{print $1}'); do   # USB disks only
   p=$(lsblk -lnpo NAME,LABEL "$d" | awk -v l="$label" '$2==l{print $1; exit}')
@@ -50,9 +51,14 @@ s systemd-run --on-active=2 systemctl reboot >/dev/null
 EOF
 )
 
+if [[ -n ${COLLECT_ONLY:-} ]]; then
+  # The boot was already started (or this script was interrupted after it): only wait and collect.
+  echo "[$(now)] $label: COLLECT_ONLY, waiting for $host"
+  start=$(date +%s)
+else
 if (( wdt > 0 )); then /usr/bin/scp -q "$root/tools/wdt.py" "$host:hackintosh-usb/wdt.py"; fi
 echo "[$(now)] $label: setting BootNext$( (( wdt > 0 )) && echo " + watchdog ${wdt}s") and rebooting $host"
-"${ssh[@]}" "bash -s -- '$label' '$wdt'" <<<"$remote_boot"
+"${ssh[@]}" "bash -s -- '$label' '$wdt'" <<<"$RS"$'\n'"$remote_boot"
 mkdir -p "$root/logs/$label"
 echo "$(now)  started test of $label (watchdog ${wdt}s)" >> "$root/logs/$label/TESTS.txt"
 
@@ -60,6 +66,7 @@ echo "[$(now)] waiting for $host to go down"
 for _ in $(seq 60); do "${ssh[@]}" true 2>/dev/null || break; sleep 2; done
 start=$(date +%s)
 echo "[$(now)] down; waiting for Fedora (the watchdog resets a hung macOS)"
+fi
 # The SER9 has no Ethernet cable (Fedora is on Wi-Fi), so macOS can't be seen on the LAN; success
 # is judged afterwards from the macOS log recovered from RAM. Poll SSH often: every second Fedora
 # runs before the RAM scan is a second of RAM being reused.
@@ -70,7 +77,7 @@ echo "[$(now)] Fedora is back ($(( $(date +%s) - start ))s after reboot)"
 rs="$root/logs/$label/ramscan-$(TZ=Asia/Dhaka date '+%Y-%m-%d-%H%M%S')"
 mkdir -p "$rs"
 /usr/bin/scp -q "$root/tools/ramscan.py" "$host:hackintosh-usb/ramscan.py" || true
-"${ssh[@]}" 's(){ sudo -S -p "" "$@" < ~/.sudopass; }; d=$(mktemp -d); s python3 -I ~/hackintosh-usb/ramscan.py "$d" >&2; s tar -C "$d" -cf - . ; s rm -rf "$d"' \
+"${ssh[@]}" "$RS; "'d=$(mktemp -d); s python3 -I ~/hackintosh-usb/ramscan.py "$d" >&2; s tar -C "$d" -cf - . ; s rm -rf "$d"' \
   2> "$rs/scan.txt" | tar --warning=no-timestamp -C "$rs" -xf - || true
 cat "$rs/scan.txt"
 reason=$("${ssh[@]}" 'journalctl -k -b --no-pager | grep -m1 "Previous system reset reason"' 2>/dev/null | sed 's/.*kernel: //')
@@ -91,7 +98,7 @@ fi
 sleep 2
 
 # Make sure the watchdog is stopped again under Fedora (sp5100_tco's probe stops it; load it if needed).
-"${ssh[@]}" 's(){ sudo -S -p "" "$@" < ~/.sudopass; }; lsmod | grep -q sp5100_tco || s modprobe sp5100_tco; s python3 -I ~/hackintosh-usb/wdt.py status 2>/dev/null' || true
+"${ssh[@]}" "$RS; "'lsmod | grep -q sp5100_tco || s modprobe sp5100_tco; s python3 -I ~/hackintosh-usb/wdt.py status 2>/dev/null' || true
 "$root/tools/collect-nvram.sh" "$label" "$host" || echo "warning: NVRAM collection failed"
 "$root/tools/collect-logs.sh" "$host"
 echo "$(now)  Fedora back after $(( $(date +%s) - start ))s, logs collected" >> "$root/logs/$label/TESTS.txt"

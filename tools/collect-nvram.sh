@@ -6,14 +6,14 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 label=${1:?usage: $0 <LABEL> [ssh-host]}
-host=${2:-local-hx370}
+. "$root/tools/env.sh"
+host=${2:-$SER9_HOST}
 stamp=$(TZ=Asia/Dhaka date '+%Y-%m-%d-%H%M%S')
 out="$root/logs/$label/nvram-$stamp"
 mkdir -p "$out"
 
 remote=$(cat <<'EOF'
 set -e
-s(){ if [ -s ~/.sudopass ]; then sudo -S -p "" "$@" < ~/.sudopass; else sudo "$@"; fi; }
 cd /sys/firmware/efi/efivars
 tmp=$(mktemp -d)
 for f in *-7c436110-ab2a-4bbb-a880-fe41995c9f82; do [ -e "$f" ] && s cat "$f" > "$tmp/$f"; done
@@ -21,7 +21,7 @@ tar -C "$tmp" -cf - .
 rm -rf "$tmp"
 EOF
 )
-/usr/bin/ssh -o BatchMode=yes "$host" "bash -s" <<<"$remote" | tar --warning=no-timestamp -C "$out" -xf -
+/usr/bin/ssh -o BatchMode=yes "$host" "bash -s" <<<"$RS"$'\n'"$remote" | tar --warning=no-timestamp -C "$out" -xf -
 
 {
   echo "# Apple NVRAM (7C436110-AB2A-4BBB-A880-FE41995C9F82) at $stamp UTC+6"
@@ -37,7 +37,7 @@ panic=$(ls "$out"/aapl,panic-info-* 2>/dev/null | head -1 || true)
 if [[ -n $panic ]]; then
   python3 -I "$root/tools/decode-panic.py" "$panic" > "$root/logs/$label/panic-nvram-$stamp.txt"
   echo "panic report: logs/$label/panic-nvram-$stamp.txt"
-  /usr/bin/ssh -o BatchMode=yes "$host" 'f=/sys/firmware/efi/efivars/aapl,panic-info-7c436110-ab2a-4bbb-a880-fe41995c9f82; if [ -s ~/.sudopass ]; then p(){ sudo -S -p "" "$@" < ~/.sudopass; }; else p(){ sudo "$@"; }; fi; p chattr -i "$f" && p rm -f "$f"'
+  /usr/bin/ssh -o BatchMode=yes "$host" "$RS; "'f=/sys/firmware/efi/efivars/aapl,panic-info-7c436110-ab2a-4bbb-a880-fe41995c9f82; s chattr -i "$f" && s rm -f "$f"'
 fi
 python3 -I "$root/tools/redact.py" "$out" "$root/logs/$label" >/dev/null
 echo "nvram: logs/$label/nvram-$stamp/ ($(ls "$out" | grep -c 7c436110) variables)"

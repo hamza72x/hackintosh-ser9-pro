@@ -1,6 +1,6 @@
 # hackintosh-hx370
 
-OpenCore EFI and tooling to boot macOS on a **Beelink SER9** (AMD Ryzen AI 9 HX 370, "Strix Point", Zen 5), the box at `ssh local-hx370`.
+OpenCore EFI and tooling to boot macOS on a **Beelink SER9** (AMD Ryzen AI 9 HX 370, "Strix Point", Zen 5).
 
 **Status (2026-12-01 02:20 UTC+6): macOS 15 Recovery boots to its language picker on all 24 threads** (confirmed from macOS's own log, recovered from RAM; see [logs/NOTES.md](logs/NOTES.md)). Not installed yet. Target: macOS 15 Sequoia, SMBIOS `MacPro7,1`, OpenCore 1.0.8.
 

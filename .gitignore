@@ -6,3 +6,15 @@ build/
 local/
 # raw RAM-scan clusters: mostly strings from Apple binaries; TIMELINE.txt and scan.txt are kept
 logs/*/ramscan-*/cluster*.txt
+# never published: board serials/UUID (SMBIOS), the Windows product key (MSDM),
+# the AMD video BIOS (VFCT, vendor firmware), the vendor boot logo (BGRT)
+logs/**/SysReport/SMBIOS/
+logs/**/SysReport/ACPI/MSDM*
+logs/**/SysReport/ACPI/VFCT*
+logs/**/SysReport/ACPI/BGRT*
+hardware/acpi/MSDM
+hardware/acpi/VFCT
+hardware/acpi/BGRT
+# snapshot that tools run from while the real script may be edited
+tools/.run-*
+tools/__pycache__/

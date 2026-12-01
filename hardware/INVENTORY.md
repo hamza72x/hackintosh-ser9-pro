@@ -1,4 +1,4 @@
-# Hardware inventory: Beelink SER9 (`local-hx370`)
+# Hardware inventory: Beelink SER9
 
 Read from the running Fedora 45 Server on 2026-11-30 (`lspci -nn`, `lsusb`, `/sys`, `dmidecode`, ACPI dump).
 Raw ACPI tables are in [`acpi/`](acpi/) (the MSDM table, which holds the Windows key, is left out on purpose).
