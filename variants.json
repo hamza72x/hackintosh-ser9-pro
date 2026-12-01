@@ -110,6 +110,24 @@
           }
         }
       }
+    },
+    "A2": {
+      "label": "AUTO-TEST",
+      "desc": "Automatic GPU test loop: SIP 0x241 (kext approvals kept; unrestricted NVRAM so macOS can set the one-shot boot-args), no #display (firmware framebuffer works without NMXGPU), boot-args owned by macOS NVRAM (one-shot nmxamd=1 set by me, cleared at every boot by local.hx370.gpu-oneshot), WdtArm.efi arms the FCH watchdog for 300 s at every boot, HX370WdtStop stops it at once on normal boots and after 150 s on GPU test boots, so a frozen test boot resets itself",
+      "set": {
+        "Misc.Boot.LauncherOption": "Full"
+      },
+      "vfct_kext": true,
+      "csr_active_config": "0x241",
+      "boot_args_from_nvram": true,
+      "wdt_efi": 300,
+      "local_kexts": [
+        {
+          "path": ".cache/local-kexts/HX370WdtStop.kext",
+          "min": "21.0.0",
+          "comment": "Stops the FCH watchdog (normal boot: at once; GPU test boot: after 150 s)"
+        }
+      ]
     }
   }
 }

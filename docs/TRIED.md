@@ -54,6 +54,13 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 | 33 | Expecting SSH at the login screen | the USB-C Ethernet adapter often comes up only after login, and **drops exactly when NMXGPU takes the display** (every live capture ended there); boots without NMXGPU keep it | **don't plan around pre-login SSH; the GPU driver kills the USB-C (USB4) network.** Fix onboard Wi-Fi/Ethernet first, then GPU |
 | 34 | Read GA403WM's fresh-install lessons properly | a working 890M desktop needs the **whole** stack at once: NMXGPU+NMXAccel+NMXAGDC, Metal plugin/RADV, WindowServer `/dev/dri` sandbox rule (SIP 0x800), AMFI off; a partial stack = black screen / freeze at login | do the full stack in one go (`GPU-FULL`, `gpu/boot-helpers.sh`) once the network is reliable |
 
+| 35 | `pci-l1ss-override=0`, then also `pci-aspm-default=0` (onboard NICs) | no change: capability lists still empty | link power management is **not** the NIC cause |
+| 36 | Bus renumbering as NIC cause | ruled out: GPP5/GPP7 keep buses 0xC2/0xC3 throughout | — |
+| 37 | RTL812xLucy AMD fork (kik4311 d71f096: I/O-port registers, INTx fallback), injected by OpenCore | loads, opens and closes the Realtek, no interface; its early messages were not kept (small msgbuf) | add `msgbuf=1048576` before retrying; disabled for now |
+| 38 | Full-SIP non-GPU config (variant INTERNAL) as the safe default | works, but **wipes kext approvals again** | the safe default must keep SIP `0x201`+ (variant AUTO-TEST) |
+| 39 | `nvram boot-args=` from macOS under SIP 0x201 | "not permitted" | needs SIP `0x40` (unrestricted NVRAM): AUTO-TEST uses `0x241` |
+| 40 | Automatic GPU test loop: boot-args in NVRAM + one-shot daemon, WdtArm.efi (300 s) + HX370WdtStop (OpenCore-injected) | being set up | so a frozen test boot resets itself and the next boot is normal |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).

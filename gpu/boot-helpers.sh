@@ -10,6 +10,8 @@
 #   SIP 0x800, part of 0x0A43), re-arms NMXAccel for the next boot and reboots once. Adapted from GA403WM's
 #   scripts/ws-sandbox/ws-sandbox-dri.sh (BSD-3-Clause-Clear). Undo: boot the previous sealed snapshot
 #   (sudo bless --mount / --last-sealed-snapshot) or reinstall macOS.
+# local.hx370.gpu-oneshot (every boot, at once): removes a one-shot "nmxamd=1" from NVRAM boot-args, so a GPU test boot
+#   that freezes is followed by a normal boot (needs OpenCore variant AUTO-TEST: boot-args owned by NVRAM).
 # local.hx370.nmxaccel-rearm (every boot, after 180 s of uptime): NMXAccel starts only when NVRAM nmxaccel-arm=1 and
 #   consumes the flag (gpu/patches/0002); this puts it back after a boot that stayed up, so a boot that crashes during
 #   the GPU takeover is followed by one without NMXAccel instead of another crash.
@@ -55,8 +57,20 @@ EOS
 sleep 180
 /usr/sbin/nvram nmxaccel-arm=1 && echo "$(date '+%F %T') re-armed" >> /Library/HX370/nmxaccel-rearm.log
 EOS
-  sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh"
-  for name in ws-sandbox-dri nmxaccel-rearm; do
+  sudo tee "$D/gpu-oneshot.sh" >/dev/null <<'EOS'
+#!/bin/bash
+# One-shot GPU test boots: boot-args live in NVRAM (OpenCore variant AUTO-TEST leaves them alone). A test sets
+# "nmxamd=1"; this runs at every boot and takes it out again, so a test boot that freezes (and is reset by the
+# watchdog) is followed by a normal boot.
+BA=$(/usr/sbin/nvram boot-args 2>/dev/null | cut -f2-)
+case " $BA " in *" nmxamd=1 "*)
+  NEW=$(echo " $BA " | sed -e 's/ nmxamd=1 / /' -e 's/^ *//' -e 's/ *$//')
+  /usr/sbin/nvram boot-args="$NEW"
+  echo "$(date '+%F %T') GPU test boot: consumed nmxamd=1 (boot-args now: $NEW)" >> /Library/HX370/gpu-oneshot.log ;;
+esac
+EOS
+  sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh"
+  for name in ${HX_DAEMONS:-ws-sandbox-dri nmxaccel-rearm gpu-oneshot}; do
     sudo tee "$LD/local.hx370.$name.plist" >/dev/null <<EOP
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
