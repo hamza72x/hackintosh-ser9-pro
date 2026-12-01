@@ -18,3 +18,4 @@ hardware/acpi/BGRT
 # snapshot that tools run from while the real script may be edited
 tools/.run-*
 tools/__pycache__/
+logs/LOGIN-FREEZE/stream.txt

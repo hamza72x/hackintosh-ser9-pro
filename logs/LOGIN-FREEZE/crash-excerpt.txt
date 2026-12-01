@@ -1,0 +1,4 @@
+2026-12-01 02:24:14.873 Df kernel[0:7fa] (NMXGPU) <6>[drm] pre_validate_dsc:1601 MST_DSC dsc precompute is not needed
+2026-12-01 02:24:14.923 Df kernel[0:7fa] (NMXGPU) NullMoth display: 3840x2160, pitch 15360, phys 0x87c000000, 594000 kHz pixel clock
+2026-12-01 02:24:14.927 Df kernel[0:7fa] (IOGraphicsFamily) GTrace synchronization point 4
+2026-12-01 02:24:14.931 Df kernel[0:7a] PMRD: power event 7 args 0x572b19e1e2d3d359 0x0

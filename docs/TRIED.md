@@ -1,0 +1,52 @@
+# What we tried, in order
+
+One line per attempt: what, result, and what not to repeat. Times are UTC+6. Details and evidence: `logs/NOTES.md`,
+`logs/<variant>/`. Add a row for every new attempt, before moving on.
+
+## Booting and installing (2026-11-30 to 2026-12-01)
+
+| # | Tried | Result | Don't repeat / keep |
+|---|---|---|---|
+| 1 | Stock OpenCore 1.0.8 + AMD_Vanilla, MacPro7,1 | boot.efi STOP 0x16 (memory map) | keep `DevirtualiseMmio` + `SetupVirtualMap` |
+| 2 | Without SSDT-CPUR | no AppleACPICPU, hang | keep SSDT-CPUR **without** `If (_OSI)` |
+| 3 | No MmioWhitelist | page fault at 0xFED802B0 | keep MmioWhitelist 0xFD000000 / 0xFEE00000 / 0xFEE01000 |
+| 4 | itlwm + Intel BT kexts together, all CPUs | Recovery never reaches UI | Bluetooth kexts stay off; itlwm alone is fine |
+| 5 | Upstream OpenCore FSB value on Zen 5 | timers 2.5x early; fixed by our OpenCore patch | keep `opencore/0001-...patch` (not the input-lag cause) |
+| 6 | USB input lag (Tab x9, jumpy mouse) | cause: Apple xHCI ring-1 events never interrupt on Strix | keep **ItlXhciKick** (v2.1 on Tahoe) |
+| 7 | 4K firmware framebuffer | UI crawls (CPU rendering) | keep 1920x1080 until the GPU driver works |
+| 8 | Test boot-args `debug=0x8` on Tahoe | panic: kprintf to a non-existent UART | never use `debug=0x8`; use `debug=0x100` |
+| 9 | Shrink Fedora for dual boot | XFS can't shrink | owner chose erase-all |
+| 10 | Tahoe Recovery networking (Lucy, itlwm) | no interfaces at all | install over a **USB-C Ethernet adapter** (USB-A doesn't work for it) |
+
+## Onboard Ethernet / Wi-Fi on installed Tahoe (paused)
+
+| # | Tried | Result | Don't repeat / keep |
+|---|---|---|---|
+| 11 | Theory: Apple's AppleEthernetRL steals the RTL8125 | wrong: LucyRTL8125 owns it but fails to start | — |
+| 12 | Both NICs: `Capability Offsets = {}` (config space unreadable when IOPCIFamily probes) | confirmed, the root problem | — |
+| 13 | ACPI rename `_PR0/_PR3 → XPR0/XPR3` on GPP5/GPP7 | applied, no change | harmless, still in config; not the fix |
+| 14 | ASPM/L1SS as cause | ruled out (programmed only after caps are parsed) | — |
+| 15 | `pci_log=0x627` boot | log saved (`logs/TAHOE-INSTALLED/pcilog-*`) | next: read it |
+
+## Radeon 890M driver (NMXGPU, from the public fork)
+
+| # | Tried | Result | Don't repeat / keep |
+|---|---|---|---|
+| 16 | Build NMXGPU: drm-kmod master, freebsd-src main | build breaks | pins: drm-kmod **7a1918c2fe**, LinuxKPI **59642e07f427** (both 2026-10-17), `gpu/nmxgpu.sh` |
+| 17 | Inject NMXGPU through OpenCore | impossible: depends on IOGraphicsFamily (System KC) | load from `/Library/Extensions` (AuxKC), needs SIP **0x201** + approval click |
+| 18 | `kmutil create -n aux` directly | denied (KernelCollections is SIP-protected) | use `kmutil load` + Privacy & Security **Allow** |
+| 19 | First attach | `vpe_6_1_0.bin` missing | 13 firmware files (12 + vpe) in `/Library/NullMoth/firmware/amdgpu` |
+| 20 | Attach with vpe fw | **works**: 890M drives M32UC at 3840x2160 60 Hz | keep |
+| 21 | Firmware framebuffer beside NMXAMDFB | two displays, wrong one main | DeviceProperties `#display` on the 890M (variant GPU-NMX1) |
+| 22 | 15:28 boot: NMXGPU + `#display` | **worked, logged in 11 min** | this is the known-good GPU state |
+| 23 | Approve + load **NMXAccel + NMXAGDC** | every boot with them crashes at NMXGPU's takeover (~34 s, login screen) | **NMXAccel crashes the GPU takeover; don't load it** until fixed. NMXAGDC was blamed first, wrongly |
+| 24 | Recover with the stick's HX370-FINAL (full SIP) | boots, but **wipes the AuxKC and all kext approvals** | never boot a full-SIP config once kexts are approved; use variant GPU-APPROVE (K) |
+| 25 | `#display` config while NMXGPU isn't loaded | no framebuffer at all: black screen | only use `#display` when NMXGPU is approved and loaded |
+| 26 | Live log stream over SSH to catch the crash | caught it: last lines NMXGPU modeset → IOGraphics GTrace → crash | good method for crashes that leave no log |
+| 27 | Race the 2 s window over SSH to drop `nmxamd=1` + delete NMXAccel | landed 16:30:05; next boot logged in fine | `nmxamd=1` off = NMXGPU declines the GPU, safe boot |
+
+## Next
+
+- Rebuild the AuxKC with NMXGPU only (no NMXAccel), then the GPU config with `nmxamd=1` + `#display` (state #22).
+- Find what in NMXAccel crashes the takeover before it comes back (it should not start without `nvaccel=1`).
+- Metal userland (RADV, plugin, translator) is built and waits for a working NMXAccel.
