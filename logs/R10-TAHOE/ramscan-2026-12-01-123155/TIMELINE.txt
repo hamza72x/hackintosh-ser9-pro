@@ -1,0 +1,483 @@
+Dec  1 06:17:53 localhost[i19]0:24:6(0x1022:0x16fe) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.289643]: Security policy loaded: Apple Mobile File Integrity (AMFI)
+Dec  1 06:17:53 localhost kernel[0]: [    0.289932]: calling mpo_policy_init for Sandbox
+Dec  1 06:17:53 localhost kernel[0]: [    0.290120]: Applied builtin kext configuration.Security policy loaded: Seatbelt sandbox policy (Sandbox)
+Dec  1 06:17:53 localhost kernel[0]: [    0.290523]: calling mpo_policy_init for Quarantine
+Dec  1 06:17:53 localhost kernel[0]: [    0.290724]: Security policy loaded: Quarantine policy (Quarantine)
+Dec  1 06:17:53 localhost kernel[0]: [    0.291809]: TimeSyncTime is mach_absolute_time nanoseconds
+Dec  1 06:17:53 localhost kernel[0]: [    0.292157]: calling mpo_policy_init for RestrictEvents
+Dec  1 06:17:53 localhost kernel[0]: [    0.292371]: Security policy loaded: RestrictEvents Kernel Extension 1.1.6 (RestrictEvents)
+Dec  1 06:17:53 localhost kernel[0]: [    0.292934]: ACMTRM: initU32FromBootArg: acm_fastsim = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.293276]: ACMTRM: initU32FromEDTProp: /defaults/insecure_hpr = 0x0 <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.293621]: ACMTRM: isFastSimTarget: isFastSim = NO.
+Dec  1 06:17:53 localhost kernel[0]: [    0.293817]: ACMTRM: initU32FromEDTProp: /efi/platform/apple-coprocessor-version = 0x0 <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.294242]: ACMTRM: getEOSDeviceType: eosDeviceType = 0.
+Dec  1 06:17:53 localhost kernel[0]: [    0.294456]: AppleCredentialManager: init: inited KE[1] (ready=NO AVP=NO SIM=NO SIMT=NO USESEP=NO) -> true.
+Dec  1 06:17:53 localhost kernel[0]: [    0.294907]: AppleCredentialManager: probe: probed KE[1] (ready=NO) -> true (score=0).
+Dec  1 06:17:53 localhost kernel[0]: [    0.295269]: AppleCyrus[0x100000123]::probe(IOResources)
+Dec  1 06:17:53 localhost kernel[0]: [    0.295286]: AppleKeyStoreTest[0x100000127]::probe(IOResources)
+Dec  1 06:17:53 localhost kernel[0]: [    0.295380]: AppleCredentialManager: start: starting KE[1] (ready=NO) -> true.
+Dec  1 06:17:53 localhost kernel[0]: [    0.295707]: AppleCredentialManager: initImpl: called, KE[1].
+Dec  1 06:17:53 localhost kernel[0]: [    0.295947]: AppleCredentialManager: initImpl: eosDeviceType=0, useOptionalSEP=NO.
+Dec  1 06:17:53 localhost kernel[0]: [    0.299180]: ACPI: ACPI: SSDT 0x000000006E273000 0083FE (v02 AMD    AmdTable 00000002 MSFT 04000000)SSDT 0x000000006E273000 0083FE (v02 AMD    AmdTable 00000002 MSFT 04000000)
+Dec  1 06:17:53 localhost kernel[0]: [    0.299183]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.299298]: ACPI: ACPI: SSDT 0x000000006E272000 000309 (v02 ALASKA CPUSSDT  01072009 AMI  01072009)SSDT 0x000000006E272000 000309 (v02 ALASKA CPUSSDT  01072009 AMI  01072009)
+Dec  1 06:17:53 localhost kernel[0]: [    0.299300]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.299328]: ACPI: ACPI: FIDT 0x000000006E267000 00009C (v01 ALASKA A M I    01072009 AMI  00010013)FIDT 0x000000006E267000 00009C (v01 ALASKA A M I    01072009 AMI  00010013)
+Dec  1 06:17:53 localhost kernel[0]: [    0.299331]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.299348]: ACPI: ACPI: MCFG 0x000000006E266000 00003C (v01 ALASKA A M I    01072009 MSFT 00010013)MCFG 0x000000006E266000 00003C (v01 ALASKA A M I    01072009 MSFT 00010013)
+Dec  1 06:17:53 localhost kernel[0]: [    0.299350]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.299368]: ACPI: ACPI: HPET 0x000000006E265000 000038 (v01 ALASKA A M I    01072009 AMI  00000005)HPET 0x000000006E265000 000038 (v01 ALASKA A M I    01072009 AMI  00000005)
+Dec  1 06:17:53 localhost kernel[0]: [    0.299370]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.299388]: ACPI: ACPI: UEFI 0x000000006FA15000 000048 (v01 ALASKA A M I    01072009 AMI  01000013)UEFI 0x000000006FA15000 000048 (v01 ALASKA A M I    01072009 AMI  01000013)
+Dec  1 06:17:53 localhost kernel[0]: [    0.299391]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.299409]: ACPI: ACPI: FPDT 0x000000006E264000 000044 (v01 ALASKA A M I    01072009 AMI  01000013)FPDT 0x000000006E264000 000044 (v01 ALASKA A M tiledIL11CBLAS_ORDER101EEEvfRKNS0_6MatrixIfEERNS0_15DenseMatrixViewIfXT_EEE
+Dec  1 06:17:53 localhost kernel[0]: [    0.299411]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.299512]: ACPI: ACPI: ABLT 0x000000006E263000 0002C2 (v00                 00000000      00000000)ABLT 0x000000006E263000 0002C2 (v00                 00000000      00000000)
+Dec  1 06:17:53 localhost kernel[0]: [    0.299514]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.301813]: ACPI: ACPI: VFCT 0x000000006E25E000 004484 (v01 ALASKA A M I    00000001 AMD  33504F47)VFCT 0x000000006E25E000 004484 (v01 ALASKA A M I    00000001 AMD  33504F47)
+Dec  1 06:17:53 localhost kernel[0]: [    0.301815]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.301831]: ACPI: ACPI: BGRT 0x000000006E25D000 000038 (v01 ALASKA A M I    01072009 AMI  00010013)BGRT 0x000000006E25D000 000038 (v01 ALASKA A M I    01072009 AMI  00010013)
+Dec  1 06:17:53 localhost kernel[0]: [    0.301833]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.314933]: ACM: Env_SetVariableWithParams: set var[6] len=1 <00>.
+Dec  1 06:17:53 localhost kernel[0]: [    0.316850]: ACPI: ACPI: SSDT 0x000000006E255000 007EA6 (v02 AMD    AMD CPU  00000001 AMD  00000001)SSDT 0x000000006E255000 007EA6 (v02 AMD    AMD CPU  00000001 AMD  00000001)
+Dec  1 06:17:53 localhost kernel[0]: [    0.316853]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.316872]: ACPI: ACPI: TPM2 0x000000006E254000 000050 (v05 ALASKA A M I    00000001 AMI  00000000)TPM2 0x000000006E254000 000050 (v05 ALASKA A M I    00000001 AMI  00000000)
+Dec  1 06:17:53 localhost kernel[0]: [    0.316874]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.317639]: ACPI: ACPI: SSDT 0x000000006E252000 00169E (v02 AMD    CPMDFIG2 00000001 INTL 20230331)SSDT 0x000000006E252000 00169E (v02 AMD    CPMDFIG2 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.317642]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.319078]: ACPI: ACPI: SSDT 0x000000006E24F000 002AA6 (v02 AMD    CDFAAIG2 00000001 INTL 20230331)SSDT 0x000000006E24F000 002AA6 (v02 AMD    CDFAAIG2 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.319080]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.319579]: ACPI: ACPI: SSDT 0x000000006E24E000 000E8B (v02 AMD    OEMACP   00000001 INTL 20230331)SSDT 0x000000006E24E000 000E8B (v02 AMD    OEMACP   00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.319581]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.324775]: ACPI: ACPI: SSDT 0x000000006E244000 009A53 (v02 AMD    CPMCMN   00000001 INTL 20230331)SSDT 0x000000006E244000 009A53 (v02 AMD    CPMCMN   00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.324778]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.324791]: ACPI: ACPI: WSMT 0x000000006E243000 000028 (v01 ALASKA A M I    01072009 AMI  00010013)WSMT 0x000000006E243000 000028 (v01 ALASKA A M I    01072009 AMI  00010013)
+Dec  1 06:17:53 localhost kernel[0]: [    0.324794]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.324840]: ACPI: ACPI: APIC 0x000000006E242000 000128 (v06 ALASKA A M I    01072009 AMI  00010013)APIC 0x000000006E242000 000128 (v06 ALASKA A M I    01072009 AMI  00010013)
+Dec  1 06:17:53 localhost kernel[0]: [    0.324842]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.324886]: ACPI: ACPI: SSDT 0x000000006E241000 00010D (v02 MSFT   MHSP     00000004 INTL 20230331)SSDT 0x000000006E241000 00010D (v02 MSFT   MHSP     00000004 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.324888]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.325824]: ACPI: ACPI: SSDT 0x000000006E23F000 001B84 (v02 AMD    AOD      00000001 INTL 20230331)SSDT 0x000000006E23F000 001B84 (v02 AMD    AOD      00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.325826]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.325845]: ACPI: ACPI: SSDT 0x000000006E23E000 000051 (v02 AMD    DRTM     00000001 INTL 20230331)SSDT 0x000000006E23E000 000051 (v02 AMD    DRTM     00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.325847]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.325920]: ACPI: ACPI: IVRS 0x000000006E23D000 0001F0 (v02 AMD    AmdTable 00000001
+Dec  1 06:17:53 localhost kernel[0]: [    0.325922]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.326247]: ACPI: ACPI: SSDT 0x000000006E23C000 00096A (v02 AMD    CPMMSOSC 00000001 INTL 20230331)SSDT 0x000000006E23C000 00096A (v02 AMD    CPMMSOSC 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.326249]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.336783]: ACPI: ACPI: SSDT 0x000000006E23B000 000F5C (v02 AMD    CPMACPV8 00000001 INTL 20230331)SSDT 0x000000006E23B000 000F5C (v02 AMD    CPMACPV8 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.336786]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.336964]: ACPI: ACPI: SSDT 0x000000006E23A000 000500 (v02 AMD    MEMTOOL0 00000002 INTL 20230331)SSDT 0x000000006E23A000 000500 (v02 AMD    MEMTOOL0 00000002 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.336966]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.337181]: ACPI: ACPI: SSDT 0x000000006E239000 000610 (v02 AMD    TOUCHPNL 00000001 INTL 20230331)SSDT 0x000000006E239000 000610 (v02 AMD    TOUCHPNL 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.337183]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.337397]: ACPI: ACPI: SSDT 0x000000006E238000 000611 (v02 AMD    TOUCHPAD 00000001 INTL 20230331)SSDT 0x000000006E238000 000611 (v02 AMD    TOUCHPAD 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.337399]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.337708]: ACPI: ACPI: SSDT 0x000000006E237000 0008ED (v02 AMD    THERMAL0 00000001 INTL 20230331)SSDT 0x000000006E237000 0008ED (v02 AMD    THERMAL0 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.337710]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.338256]: ACPI: ACPI: SSDT 0x000000006E235000 00101C (v02 AMD    GPP_PME_ 00000001 INTL 20230331)SSDT 0x000000006E235000 00101C (v02 AMD    GPP_PME_ 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.338258]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.343347]: ACPI: ACPI: SSDT 0x000000006E22B000 00972B (v02 AMD    INTGPPC_ 00000001 INTL 20230331)SSDT 0x000000006E22B000 00972B (v02 AMD    INTGPPC_ 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.343349]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.345704]: ACPI: ACPI: SSDT 0x000000006E226000 004608 (v02 AMD    INTGPPA_ 00000001 INTL 20230331)SSDT 0x000000006E226000 004608 (v02 AMD    INTGPPA_ 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.345706]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.346159]: ACPI: ACPI: SSDT 0x000000006E225000 000D44 (v02 AMD    CPMGPIO0 00000001 INTL 20230331)SSDT 0x000000006E225000 000D44 (v02 AMD    CPMGPIO0 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.346161]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.346187]: ACPI: ACPI: SSDT 0x000000006E224000 00008D (v02 AMD    CPMMSLPI 00000001 INTL 20230331)SSDT 0x000000006E224000 00008D (v02 AMD    CPMMSLPI 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.346189]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.346368]: ACPI: ACPI: SSDT 0x000000006E223000 000509 (v02 AMD    CPMSFAML 00000001 INTL 20230331)SSDT 0x000000006E223000 000509 (v02 AMD    CPMSFAML 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.346370]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.357597]: ACPI: ACPI: SSDT 0x000000006E222000 000CF9 (v02 AMD    WwanSsdt 00000001 INTL 20230331)SSDT 0x000000006E222000 000CF9 (v02 AMD    WwanSsdt 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.357599]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.357958]: ACPI: ACPI: SSDT 0x000000006E221000 000A7F (v02 AMD    SDCR     00000001 INTL 20230331)SSDT 0x000000006E221000 000A7F (v02 AMD    SDCR     00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.357960]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.358311]: ACPI: ACPI: SSDT 0x000000006E220000 000A39 (v02 AMD    LOM      00000001 INTL 20230331)SSDT 0x000000006E220000 000A39 
+Dec  1 06:17:53 localhost kernel[0]: [    0.358314]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.358717]: ACPI: ACPI: SSDT 0x000000006E21F000 000BC5 (v02 AMD    WLAN     00000001 INTL 20230331)SSDT 0x000000006E21F000 000BC5 (v02 AMD    WLAN     00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.358719]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.359148]: ACPI: ACPI: SSDT 0x000000006E21E000 000C93 (v02 AMD    NVME     00000001 INTL 20230331)SSDT 0x000000006E21E000 000C93 (v02 AMD    NVME     00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.359150]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.359518]: ACPI: ACPI: SSDT 0x000000006E21D000 000AB6 (v02 AMD    GpMsSsdt 00000001 INTL 20230331)SSDT 0x000000006E21D000 000AB6 (v02 AMD    GpMsSsdt 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.359520]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.359540]: ACPI: ACPI: SSDT 0x000000006E21C000 000057 (v02 AMD    GPP9     00000001 INTL 20230331)SSDT 0x000000006E21C000 000057 (v02 AMD    GPP9     00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.359542]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.360382]: ACPI: ACPI: SSDT 0x000000006E21A000 0018CE (v02 AMD    UPEP     00000001 INTL 20230331)SSDT 0x000000006E21A000 0018CE (v02 AMD    UPEP     00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.360384]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.360431]: ACPI: ACPI: SSDT 0x000000006FA13000 00012E (v02 HX370  ECUSBX   00001000 INTL 20260930)SSDT 0x000000006FA13000 00012E (v02 HX370  ECUSBX   00001000 INTL 20260930)
+Dec  1 06:17:53 localhost kernel[0]: [    0.360433]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.360595]: ACPI: ACPI: SSDT 0x000000006FA12000 000498 (v02 HX370  CPUR     00002000 INTL 20260930)SSDT 0x000000006FA12000 000498 (v02 HX370  CPUR     00002000 INTL 20260930)
+Dec  1 06:17:53 localhost kernel[0]: [    0.360597]: 
+Dec  1 06:17:53 localhost kernel[0]: [    0.400463]: ACPI Error: ACPI Error: [\_SB_.PCI0.SBRG.EC0_][\_SB_.PCI0.SBRG.EC0_] Namespace lookup failure, AE_NOT_FOUND Namespace lookup failure, AE_NOT_FOUND (20160930/dswload-292)
+Dec  1 06:17:53 localhost kernel[0]: [    0.400469]:  (20160930/dswload-292)
+Dec  1 06:17:53 localhost kernel[0]: [    0.400470]: ACPI Exception: AE_NOT_FOUND, ACPI Exception: AE_NOT_FOUND, During name lookup/catalogDuring name lookup/catalog (20160930/psobject-310)
+Dec  1 06:17:53 localhost kernel[0]: [    0.400472]:  (20160930/psobject-310)
+Dec  1 06:17:53 localhost kernel[0]: [    0.400484]: ACPI Exception: AE_NOT_FOUND, ACPI Exception: AE_NOT_FOUND, (SSDT:CPMGPIO0) while loading table(SSDT:CPMGPIO0) while loading table (20160930/tbxfload-319)
+Dec  1 06:17:53 localhost kernel[0]: [    0.400488]:  (20160930/tbxfload-319)
+Dec  1 06:17:53 localhost kernel[0]: [    0.402923]: ACPI Error: ACPI Error: 1 table load failures, 32 successful1 table load failures, 32 successful (20160930/tbxfload-342)
+Dec  1 06:17:53 localhost kernel[0]: [    0.402925]:  (20160930/tbxfload-342)
+Dec  1 06:17:53 localhost kernel[0]: [    0.403221]: pci (build 19:00:35 Jul 31 2026), flags 0xc3080, log mode flags 0x4, log flags 0x80000001, log RCs 0xffffffff
+Dec  1 06:17:53 localhost kernel[0]: [    0.403269]: PMRD: power event 7 args 0x758b4e521cd85439 0x0
+Dec  1 06:17:53 localhost kernel[0]: [    0.403272]: PMRD: PowerChangeOverride (ON_STATE->ON_STATE, f, 0x302) tag 0x50064
+Dec  1 06:17:53 localhost kernel[0]: [    0.403276]: PMRD: PowerChangeDone: ON_STATE->ON_STATE
+Dec  1 06:17:53 localhost kernel[0]: [    0.403399]: AppleACPICPU: ProcessorId=0 LocalApicId=0 Enabled
+Dec  1 06:17:53 localhost kernel[0]: [    0.403401]: AppleACPICPU: ProcessorId=2 LocalApicId=2 Enabled
+Dec  1 06:17:53 localhost kernel[0]: [    0.414933]: cpu_data_alloc(1) <ptr> desc_table: <ptr> ldt: <ptr> int_stack: 0x<ptr>-0x<ptr>
+Dec  1 06:17:53 localhost kernel[0]: [    0.414938]: AppleACPICPU: ProcessorId=4 LocalApicId=4 Enabled
+Dec  1 06:17:53 localhost kernel[0]: [    0.414941]: cpu_data_alloc(2) <ptr> d0x000000006E222000 000CF9 (v02 AMD    WwanSsdt 00000001 INTL 20230331)
+Dec  1 06:17:53 localhost kernel[0]: [    0.485459]: ACM: Env_SetDataProvider: data provider *set* for var[47].
+Dec  1 06:17:53 localhost kernel[0]: [    0.486426]: ACM: SEPControl_SetCallback: ACM control provider *set* for control code[4].
+Dec  1 06:17:53 localhost kernel[0]: [    0.487477]: ACPI: sleep states S4 S5
+Dec  1 06:17:53 localhost kernel[0]: [    0.487479]: PMRD: setSleepSupported(1)
+Dec  1 06:17:53 localhost kernel[0]: [    0.487506]: PMRD: power event 7 args 0x758b4e521cd85939 0x0
+Dec  1 06:17:53 localhost kernel[0]: [    0.487522]: PMRD: PowerChangeOverride (ON_STATE->ON_STATE, f, 0x302) tag 0x60064
+Dec  1 06:17:53 localhost kernel[0]: [    0.487539]: PMRD: PowerChangeDone: ON_STATE->ON_STATE
+Dec  1 06:17:53 localhost kernel[0]: [    0.488360]: ACMFirstResponderKernelService: init: called, .
+Dec  1 06:17:53 localhost kernel[0]: [    0.489338]: ACMTRM-S: init: called, starting PersistentStore service.
+Dec  1 06:17:53 localhost kernel[0]: [    0.490383]: ACMTRM-A: init: called, starting TRM Analytics service.
+Dec  1 06:17:53 localhost kernel[0]: [    0.490543]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.490549]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.491423]: ACMTRM-C: init: called, starting AccessoryCache service.
+Dec  1 06:17:53 localhost kernel[0]: [    0.492472]: ACMTRM: init: called, starting TRM service.
+Dec  1 06:17:53 localhost kernel[0]: [    0.492488]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.492493]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.493472]: ACMTRM: initU32FromBootArg: trm_default = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.494403]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.494406]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.494616]: ACMTRM: initU32FromBootArg: trm_enabled = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.495758]: ACMTRM: initU32FromEDTProp: /defaults/trm-enabled = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.496329]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.496333]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.496974]: ACMTRM: initU32FromBootArg: trm_unification = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.497443]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.497447]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.497467]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.497470]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.497632]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.497636]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.497713]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.497717]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.497798]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.497802]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.498133]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.498136]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.498181]: ACMTRM: initU32FromBootArg: trm_all_policy_modes = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.498382]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.498386]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.498785]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.498789]: ACPI:
+Dec  1 06:17:53 localhost kernel[0]: [    0.499181]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.499185]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.499425]: ACMTRM: initU32FromBootArg: trm_base_system = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.499515]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.499518]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.499898]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.499902]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.500630]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.500633]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.500658]: ACMTRM: initU32FromBootArg: hidrm_default = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.501166]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.501170]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.501890]: ACMTRM: initU32FromBootArg: hidrm_enabled = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.501925]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.501928]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.502670]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.502674]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.503121]: ACMTRM: initU32FromEDTProp: /defaults/hidrm-enabled = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.503384]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.503388]: ACPI: cannot translate ACPI object 14
+Dec  1 06:17:53 localhost kernel[0]: [    0.504421]: ACMTRM: initU32FromEDTProp: /options/stress-rack = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.505719]: ACMTRM: initU32FromBootArg: trm_change_policy_mode = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.507007]: ACMTRM: initU32FromBootArg: trm_profile = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.507795]: [addMemoryRange()] AppleVTD is not yet installed as gSystem
+Dec  1 06:17:53 localhost kernel[0]: [    0.507798]: [addMemoryRange()] AppleVTD is not yet installed as gSystem
+Dec  1 06:17:53 localhost kernel[0]: [    0.507799]: [addMemoryRange()] AppleVTD is not yet installed as gSystem
+Dec  1 06:17:53 localhost kernel[0]: [    0.507801]: [addMemoryRange()] AppleVTD is not yet installed as gSystem
+Dec  1 06:17:53 localhost kernel[0]: [    0.507802]: [addMemoryRange()] AppleVTD is not yet installed as gSystem
+Dec  1 06:17:53 localhost kernel[0]: [    0.507870]: PMRD: PMTrace found PCI host bridge PCI0->AppleACPIPCI
+Dec  1 06:17:53 localhost kernel[0]: [    0.507893]: PMRD: PowerChangeOverride (ON_STATE->ON_STATE, f, 0x2) tag 0x70064
+Dec  1 06:17:53 localhost kernel[0]: [    0.507899]: PMRD: PowerChangeDone: ON_STATE->ON_STATE
+Dec  1 06:17:53 localhost kernel[0]: [    0.507908]: [ PCI configuration begin ]
+Dec  1 06:17:53 localhost kernel[0]: [    0.507910]: [IOPCIConfigurator::configure()] PCI configuration PCI0
+Dec  1 06:17:53 localhost kernel[0]: [    0.507934]: PMRD: PowerChangeOverride (ON_STATE->ON_STATE, f, 0x2) tag 0x80064
+Dec  1 06:17:53 localhost kernel[0]: [    0.507937]: PMRD: PowerChangeDone: ON_STATE->ON_STATE
+Dec  1 06:17:53 localhost kernel[0]: [    0.508515]: kPEDisableScreen -1
+Dec  1 06:17:53 localhost kernel[0]: [    0.508518]: [PCIe:0 508518585 ns] scan (boot) [i2]0:0:0(0:255)
+Dec  1 06:17:53 localhost kernel[0]: [    0.508527]: [PCIe:0 508525938 ns] Found type 0 device class-code 0x060000 cmd 0x0000 at [i3]0:0:0(0x1022:0x1507) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508536]: [PCIe:0 508535927 ns] Foc
+Dec  1 06:17:53 localhost kernel[0]: [    0.508541]: ACMTRM: initU32FromEDTProp: /defaults/trm-profile = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508552]: [PCIe:0 508551967 ns] Found type 0 device class-code 0x060000 cmd 0x0000 at [i5]0:1:0(0x1022:0x1509) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508558]: ACMTRM: initU32FromBootArg: trm_analytics_period = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508561]: [PCIe:0 508560443 ns] Found type 1 device class-code 0x060400 cmd 0x0007 at [i6]0:1:1(0x1022:0x150a) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508565]: ACMTRM: initU32FromBootArg: trm_acc_cache_size = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508569]: ACMTRM: initU32FromBootArg: trm_acc_cache_expiration = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508572]: ACMTRM: initU32FromBootArg: trm_relaxed_period_timeout = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508575]: ACMTRM: initU32FromBootArg: trm_unlocked_period_timeout = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508578]: ACMTRM: initU32FromBootArg: usb_standard_mode_timeout = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508580]: ACMTRM: initU32FromBootArg: trm_policy_timeout = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508583]: ACMTRM: initU32FromBootArg: usb_standard_mode_lock_timeout = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508586]: ACMTRM: initU32FromBootArg: trm_grace_period_timeout = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508588]: [PCIe:0 508587614 ns] Found type 1 device class-code 0x060400 cmd 0x0007 at [i7]0:1:2(0x1022:0x150a) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508589]: ACMTRM: initU32FromBootArg: trm_keep_enabled_during_apple_setup = 0xffffffff <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508602]: ACMTRM: _disableBy: [TRM ENABLED=YES] (mask=0, DISABLED BY: Def=N* Arg=N HW=N DT=N Env=N Ext=N Dev=N SEP=N SR=N | MC=N DW=N CB=N GS=N CP=N BS=N MB=N SC=N AS=N IB=N DM=N).
+Dec  1 06:17:53 localhost kernel[0]: [    0.508611]: ACMTRM: _disableBy: [TRM ENABLED=YES] (mask=0, DISABLED BY: Def=N Arg=N* HW=N DT=N Env=N Ext=N Dev=N SEP=N SR=N | MC=N DW=N CB=N GS=N CP=N BS=N MB=N SC=N AS=N IB=N DM=N).
+Dec  1 06:17:53 localhost kernel[0]: [    0.508618]: ACMTRM: _disableBy: [TRM ENABLED=NO] (mask=10, DISABLED BY: Def=N Arg=N HW=N DT=Y* Env=N Ext=N Dev=N SEP=N SR=N | MC=N DW=N CB=N GS=N CP=N BS=N MB=N SC=N AS=N IB=N DM=N).
+Dec  1 06:17:53 localhost kernel[0]: [    0.508633]: AssertMacros: data (value: 0x0), 'disable-transport-rm' property not found, file: /AppleInternal/Library/BuildRoots/4~CVR3ugB9ISSIh1Rsi49n7b2B8WMyzHNsvYs-36k/Library/Caches/com.apple.xbs/TemporaryDirectory.u4R9v2/Sources/AppleCredentialManager/AppleCredentialManager/Services/ACMRestrictedModeKernelService.cpp:2578
+Dec  1 06:17:53 localhost kernel[0]: [    0.508650]: ACMTRM: _loadDisabledByOSEnvironment: disabled by OSEnvironment: NO.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508655]: ACMTRM: _disableBy: [TRM ENABLED=NO] (mask=10, DISABLED BY: Def=N Arg=N HW=N DT=Y Env=N* Ext=N Dev=N SEP=N SR=N | MC=N DW=N CB=N GS=N CP=N BS=N MB=N SC=N AS=N IB=N DM=N).
+Dec  1 06:17:53 localhost kernel[0]: [    0.508669]: ACMTRM: initU32FromEDTProp: /chosen/sepfw-load-at-boot = 0x0 <--- not found.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508674]: ACMTRM: isSEPAvailable: isSEPAvailable = NO.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508678]: ACMTRM: _disableBy: [TRM ENABLED=NO] (mask=110, DISABLED BY: Def=N Arg=N HW=N DT=Y Env=N Ext=N Dev=N SEP=Y* SR=N | MC=N DW=N CB=N GS=N CP=N BS=N MB=N SC=N AS=N IB=N DM=N).
+Dec  1 06:17:53 localhost kernel[0]: [    0.508689]: ACMTRM: _disableBy: [TRM ENABLED=NO] (mask=110, DISABLED BY: Def=N scan (boot) [i2]0:0:0(0:255)
+Dec  1 06:17:53 localhost kernel[0]: [    0.508693]: [PCIe:0 508692230 ns] Found type 0 device class-code 0x060000 cmd 0x0000 at [i8]0:2:0(0x1022:0x1509) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508698]: ACMTRM: _disableBy: [TRM ENABLED=NO] (mask=118, DISABLED BY: Def=N Arg=N HW=Y* DT=Y Env=N Ext=N Dev=N SEP=Y SR=N | MC=N DW=N CB=N GS=N CP=N BS=N MB=N SC=N AS=N IB=N DM=N).
+Dec  1 06:17:53 localhost kernel[0]: [    0.508702]: [PCIe:0 508701267 ns] Found type 1 device class-code 0x060400 cmd 0x0007 at [i9]0:2:1(0x1022:0x150b) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508711]: AssertMacros: data (value: 0x0), 'external-boot' property not found, file: /AppleInternal/Library/BuildRoots/4~CVR3ugB9ISSIh1Rsi49n7b2B8WMyzHNsvYs-36k/Library/Caches/com.apple.xbs/TemporaryDirectory.u4R9v2/Sources/AppleCredentialManager/AppleCredentialManager/Services/ACMRestrictedModeKernelService.cpp:2604
+Dec  1 06:17:53 localhost kernel[0]: [    0.508722]: ACMTRM: _loadDisabledByExternalBoot: disabled by ExternalBoot: NO.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508725]: ACMTRM: _disableBy: [TRM ENABLED=NO] (mask=118, DISABLED BY: Def=N Arg=N HW=Y DT=Y Env=N Ext=N* Dev=N SEP=Y SR=N | MC=N DW=N CB=N GS=N CP=N BS=N MB=N SC=N AS=N IB=N DM=N).
+Dec  1 06:17:53 localhost kernel[0]: [    0.508731]: ACMTRM: _mapAndPublishTRM: set TRM_PolicyTimeout = 604800.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508733]: [PCIe:0 508732555 ns] Found type 1 device class-code 0x060400 cmd 0x0007 at [ia]0:2:3(0x1022:0x150b) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508740]: ACMTRM: _mapAndPublishTRM: set TRM_PolicyReason = Unrestricted(0).
+Dec  1 06:17:53 localhost kernel[0]: [    0.508746]: ACMTRM: _mapAndPublishTRM: set TRM_RelaxedPeriodTimeout = 259200.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508752]: ACMTRM: _mapAndPublishTRM: set TRM_UnlockedPeriodTimeout = 86400.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508752]: [PCIe:0 508751741 ns] Found type 1 device class-code 0x060400 cmd 0x0007 at [ib]0:2:5(0x1022:0x150b) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508758]: ACMTRM: _mapAndPublishTRM: set HIDRM_PolicyEnabled = False.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508768]: ACMTRM: _mapAndPublishTRM: sent kACMTRMMessage_PropertyChanged(#changes=4) while LOCKED(1), TRM: 604800/U(0) 4294967295/-(255) M=255/4294967295/4294967295 ---(255)/---(255) L=255 BS=255 R=255 RP=259200/255 UP=86400/255, CUR: U(0) -(255).
+Dec  1 06:17:53 localhost kernel[0]: [    0.508785]: ACMTRM: _mapAndPublishTRM: sent kACMHIDRMMessage_PropertyChanged(#changes=1) while LOCKED(1), HIDRM: DISABLED.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508785]: [PCIe:0 508784302 ns] Found type 0 device class-code 0x060000 cmd 0x0000 at [ic]0:3:0(0x1022:0x1509) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508792]: ACMTRM: _notifyClientsLocalHelper: sent kIOMessageServicePropertyChange(0xe0000130) -> 0x0.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508798]: ACMLockdownModeKernelService: init: called, .
+Dec  1 06:17:53 localhost kernel[0]: [    0.508801]: ACMLockdownModeKernelService: init: returning, result = true.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508805]: AppleCredentialManager: initImpl: KE[1] INITED.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508809]: AppleCredentialManager: initImpl: returning, KE[1] -> true.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508809]: [PCIe:0 508808898 ns] Found type 0 device class-code 0x060000 cmd 0x0000 at [id]0:8:0(0x1022:0x1509) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508812]: AppleCredentialManager: startImpl: called, KE[1].
+Dec  1 06:17:53 localhost kernel[0]: [    0.508825]: [PCIe:0 508824918 ns] Found type 1 device class-code 0x060400 cmd 0x0007 at [ie]0:8:1(0x1022:0x150c) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508829]: ACM: TRMAccCache_SetupEmpty: called, cacheSize=48 expiration=2592000.
+Dec  1 06:17:53 localhost kernel[0]: [    0.508839]: [PCIe:N SC=N AS=N IB=N DM=N).
+Dec  1 06:17:53 localhost kernel[0]: [    0.508853]: [PCIe:0 508852791 ns] Found type 1 device class-code 0x060400 cmd 0x0007 at [i10]0:8:3(0x1022:0x150c) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508858]: PMRD: power event 7 args 0x758b4e521cd843f9 0x0
+Dec  1 06:17:53 localhost kernel[0]: [    0.508874]: PMRD: PowerChangeOverride (ON_STATE->ON_STATE, f, 0x302) tag 0x90064
+Dec  1 06:17:53 localhost kernel[0]: [    0.508896]: PMRD: PowerChangeDone: ON_STATE->ON_STATE
+Dec  1 06:17:53 localhost kernel[0]: [    0.508906]: [PCIe:0 508905519 ns] Found type 0 device class-code 0x0c0500 cmd 0x0403 at [i11]0:20:0(0x1022:0x790b) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508919]: [PCIe:0 508918534 ns] Found type 0 device class-code 0x060100 cmd 0x000f at [i12]0:20:3(0x1022:0x790e) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508935]: [PCIe:0 508934434 ns] Found type 0 device class-code 0x060000 cmd 0x0000 at [i13]0:24:0(0x1022:0x16f8) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508940]: [PCIe:0 508939854 ns] Found type 0 device class-code 0x060000 cmd 0x0000 at [i14]0:24:1(0x1022:0x16f9) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508945]: [PCIe:0 508944533 ns] Found type 0 device class-code 0x060000 cmd 0x0000 at [i15]0:24:2(0x1022:0x16fa) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508951]: [PCIe:0 508950203 ns] Found type 0 device class-code 0x060000 cmd 0x0000 at [i16]0:24:3(0x1022:0x16fb) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508956]: [PCIe:0 508955403 ns] Found type 0 device class-code 0x060000 cmd 0x0000 at [i17]0:24:4(0x1022:0x16fc) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508961]: [PCIe:0 508960553 ns] Found type 0 device class-code 0x060000 cmd 0x0000 at [i18]0:24:5(0x1022:0x16fd) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508965]: [PCIe:0 508965111 ns] Found type 0 device class-code 0x060000 cmd 0x0000 at [i19]0:24:6(0x1022:0x16fe) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508970]: [PCIe:0 508970000 ns] Found type 0 device class-code 0x060000 cmd 0x0000 at [i1a]0:24:7(0x1022:0x16ff) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.508983]: [PCIe:0 508983516 ns] bridge [i2]0:0:0(0:255) child change
+Dec  1 06:17:53 localhost kernel[0]: [    0.509004]: [PCIe:0 509004264 ns] bridge [i2]0:0:0(0x0:0x0)  probe child ranges
+Dec  1 06:17:53 localhost kernel[0]: [    0.509007]: [PCIe:0 509005958 ns] Probing type 0 device class-code 0x060000 cmd 0x0000 at [i3]0:0:0(0x1022:0x1507) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509010]: [PCIe:0 509008683 ns] Probing type 0 device class-code 0x080600 cmd 0x0004 at [i4]0:0:2(0x1022:0x1508) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509072]: [PCIe:0 509061802 ns] Probing type 0 device class-code 0x060000 cmd 0x0000 at [i5]0:1:0(0x1022:0x1509) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509076]: [PCIe:0 509074055 ns] Probing type 1 device class-code 0x060400 cmd 0x0007 at [i6]0:1:1(0x1022:0x150a) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509231]: [PCIe:0 509229016 ns] Probing type 1 device class-code 0x060400 cmd 0x0007 at [i7]0:1:2(0x1022:0x150a) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509384]: [PCIe:0 509383966 ns] Probing type 0 device class-code 0x060000 cmd 0x0000 at [i8]0:2:0(0x1022:0x1509) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509387]: [PCIe:0 509386030 ns] Probing type 1 device class-code 0x060400 cmd 0x0007 at [i9]0:2:1(0x1022:0x150b) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509435]: [PCIe:0 509433719 ns] Probing type 1 device class-code 0x060400 cmd 0x0007 at [ia]0:2:3(0x1022:0x150b) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509483]: [PCIe:0 509481959 ns] Probing type 1 device class-code 0x060400 cmd 0x0007 at [ib]0:2:5(0x1022:0x150b) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509529]:0:8:0(0x1022:0x1509) [state 0x0]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509530]: [PCIe:0 509530190 ns] Probing type 0 device class-code 0x060000 cmd 0x0000 at [id]0:8:0(0x1022:0x1509) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509537]: [PCIe:0 509531923 ns] Probing type 1 device class-code 0x060400 cmd 0x0007 at [ie]0:8:1(0x1022:0x150c) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509589]: [PCIe:0 509588419 ns] Probing type 1 device class-code 0x060400 cmd 0x0007 at [if]0:8:2(0x1022:0x150c) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509634]: [PCIe:0 509633012 ns] Probing type 1 device class-code 0x060400 cmd 0x0007 at [i10]0:8:3(0x1022:0x150c) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509674]: [PCIe:0 509672767 ns] Probing type 0 device class-code 0x0c0500 cmd 0x0403 at [i11]0:20:0(0x1022:0x790b) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509745]: [PCIe:0 509743519 ns] Probing type 0 device class-code 0x060100 cmd 0x000f at [i12]0:20:3(0x1022:0x790e) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509811]: [PCIe:0 509810765 ns] Probing type 0 device class-code 0x060000 cmd 0x0000 at [i13]0:24:0(0x1022:0x16f8) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509813]: [PCIe:0 509812649 ns] Probing type 0 device class-code 0x060000 cmd 0x0000 at [i14]0:24:1(0x1022:0x16f9) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509815]: [PCIe:0 509814312 ns] Probing type 0 device class-code 0x060000 cmd 0x0000 at [i15]0:24:2(0x1022:0x16fa) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509816]: [PCIe:0 509816085 ns] Probing type 0 device class-code 0x060000 cmd 0x0000 at [i16]0:24:3(0x1022:0x16fb) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509818]: [PCIe:0 509817668 ns] Probing type 0 device class-code 0x060000 cmd 0x0000 at [i17]0:24:4(0x1022:0x16fc) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509820]: [PCIe:0 509819392 ns] Probing type 0 device class-code 0x060000 cmd 0x0000 at [i18]0:24:5(0x1022:0x16fd) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509821]: [PCIe:0 509820904 ns] Probing type 0 device class-code 0x060000 cmd 0x0000 at [i19]0:24:6(0x1022:0x16fe) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509823]: [PCIe:0 509822678 ns] Probing type 0 device class-code 0x060000 cmd 0x0000 at [i1a]0:24:7(0x1022:0x16ff) [state 0x2000]
+Dec  1 06:17:53 localhost kernel[0]: [    0.509990]: [PCIe:0 509990452 ns] bridge [i6]0:1:1(0x1022:0x150a) supportsHotPlug 33, linkInterrupts 0
+Dec  1 06:17:53 localhost kernel[0]: [    0.509994]: [PCIe:0 509994600 ns] bridge [i7]0:1:2(0x1022:0x150a) supportsHotPlug 33, linkInterrupts 0
+Dec  1 06:17:53 localhost kernel[0]: [    0.509998]: [PCIe:0 509998257 ns] bridge [i9]0:2:1(0x1022:0x150b) supportsHotPlug 0, linkInterrupts 0
+Dec  1 06:17:53 localhost kernel[0]: [    0.510001]: [PCIe:0 510001052 ns] bridge [ia]0:2:3(0x1022:0x150b) supportsHotPlug 0, linkInterrupts 0
+Dec  1 06:17:53 localhost kernel[0]: [    0.510004]: [PCIe:0 510004569 ns] bridge [ib]0:2:5(0x1022:0x150b) supportsHotPlug 0, linkInterrupts 0
+Dec  1 06:17:53 localhost kernel[0]: [    0.510007]: [PCIe:0 510007714 ns] bridge [ie]0:8:1(0x1022:0x150c) supportsHotPlug 0, linkInterrupts 0
+Dec  1 06:17:53 localhost kernel[0]: [    0.510011]: [PCIe:0 510011291 ns] bridge [if]0:8:2(0x1022:0x150c) supportsHotPlug 0, linkInterrupts 0
+Dec  1 06:17:53 localhost kernel[0]: [    0.510014]: [PCIe:0 510014287 ns] bridge [i10]0:8:3(0x1022:0x150c) supportsHotPlug 0, linkInterrupts 0
+Dec  1 06:17:53 localhost kernel[0]: [    0.510016]: [PCIe:0 510016892 ns] scan (boot) [i6]0:1:1(1:96)
+Dec  1 06:17:53 localhost kernel[0]: [    0.510022]: [PCIe:0 510022382 ns] bridge [i6]0:1:1(0x1022:0x150a) nolink  linkStatus 0x1101, linkCaps 0xf7517811
+Dec  1 06:17:53 localhost kernel[0]: [    0.510030]: [PCIe:0 510030567 ns] bridge [i6]0:1:1(0x1022:0x150a) reset  probe child ranges
+Dec  1 06:17:53 localhost syslogd[53]: ASL Sender Statistics
+Dec  1 06:17:57 Mac-Pr
+Dec  1 06:17:57 Mac-Pro kernel[0]: [   47.832035]: shared_region: 0x758b4e4d4facbf01 [118(com.apple.AppleU)] check_np(0x7ff7b3ec4a38) vm_shared_region_start_address() returned 0x1
+Dec  1 06:17:57 Mac-Pro kernel[0]: [   47.832926]: AMFI: '/System/DriverKit/System/Library/dyld/dyld_shared_cache_x86_64' is adhoc signed.
+Dec  1 06:17:57 Mac-Pro kernel[0]: [   47.840272]: Boot args: -v keepsyms=1 debug=0x100
+Dec  1 06:17:57 Mac-Pro kernel[0]: [   47.840298]: debug=0x0
+Dec  1 06:17:57 Mac-Pro kernel[0]: [   47.840509]: Found class: IOBufferMemoryDescriptor
+Dec  1 06:17:57 Mac-Pro kernel[0]: [   47.840515]: Found class: IOCommand
+Dec  1 06:17:57 Mac-Pro kernel[0]: [   47.840519]: Found class: IOCommandPool
+Dec  1 06:17:57 Mac-Pro kernel[0]: [   47.840521]: Found class: IODMACommand
+Dec  1 06:17:57 Mac-Pro kernel[0]: [   47.840524]: Found class: IODataQueueDispatchSource
+Dec  1 06:17:57 Mac-Pro kernel[0]: [   47.840527]: Found class: IODispatchQueue
+Dec  1 06:17:57 Mac-Pro kernel[0]: shared_region: 0x758b4e4d4facbf01 [118(com.apple.AppleU)] check_np(0x7ff7b3ec5ae8) vm_shared_region_start_address() returned 0x1
+Dec  1 06:17:57 Mac-Pro kernelmanagerd[49]: helper could not generate load report: <XPCKMError: 0x7fe0b5209520>
+Dec  1 06:17:57 Mac-Pro kernelmanagerd[49]: helper could not generate load report: <XPCKMError: 0x7fe0b5209930>
+Dec  1 06:17:57 Mac-Pro kernelmanagerd[49]: helper could not generate load report: <XPCKMError: 0x7fe0b5209970>
+Dec  1 06:17:57 Mac-Pro kernelmanagerd[49]: helper could not generate load report: <XPCKMError: 0x7fe0b52099b0>
+Dec  1 06:17:57 Mac-Pro kernelmanager_helper[112]: Could not process load notification in helper: Could not find: Did not find identifier (as.vit9696.AppleALC) in helper to process load notification
+Dec  1 06:17:57 Mac-Pro kernelmanager_helper[112]: Could not process load notification in helper: Could not find: Did not find identifier (as.vit9696.Lilu) in helper to process load notification
+Dec  1 06:17:57 Mac-Pro kernelmanager_helper[112]: Could not process load notification in helper: Could not find: Did not find identifier (as.vit9696.RestrictEvents) in helper to process load notification
+Dec  1 06:17:57 Mac-Pro kernelmanager_helper[112]: Could not process load notification in helper: Could not find: Did not find identifier (as.vit9696.VirtualSMC) in helper to process load notification
+Dec  1 06:17:57 Mac-Pro kernelmanager_helper[112]: Could not process load notification in helper: Could not find: Did not find identifier (com.insanelymac.LucyRTL8125Ethernet) in helper to process load notification
+Dec  1 06:17:57 Mac-Pro kernelmanager_helper[112]: Could not process load notification in helper: Could not find: Did not find identifier (com.itlmt7925.xhcikick) in helper to process load notification
+Dec  1 06:17:57 Mac-Pro kernelmanager_helper[112]: Could not process load notification in helper: Could not find: Did not find identifier (com.zxystd.itlwm) in helper to process load notification
+Dec  1 06:17:57 Mac-Pro kernelmanager_helper[112]: Could not process load notification in helper: Could not find: Did not find identifier (org.acidanthera.NVMeFix) in helper to process load notification
+Dec  1 06:17:57 Mac-Pro lsd[85]: [registration] SecStaticCodeIterateArchinectures(<private> arm64e err=-67049
+Dec  1 06:17:57 Mac-Pro lsd[85]: [registration] SecStaticCodeIterateArchinectures(<private> arm64 err=-67049
+Dec  1 06:17:57 Mac-Pro usermanagerd[67]: [persona] Failed to load persona manifest: Failed to read persona manifest file from disk
+Dec  1 06:17:58 --- last message repeated 13 times ---
+Dec  1 06:17:58 --- last message repeated 1 time ---
+Dec  1 06:17:58 Mac-Pro bluetoothd[68]: [logging] volume does not support data protection, stripping SQLITE_OPEN_FILEPROTECTION_* flags
+Dec  1 06:17:58 Mac-Pro bluetoothd[68]: [Server.LE.Security] Generating new Cloud Nonce
+Dec  1 06:17:58 Mac-Pro bluetoothd[68]: [Server.LE.Security] Generating new encryption root
+Dec  1 06:17:58 Mac-Pro bluetoothd[68]: [Server.LE.Security] Generating new identity root
+Dec  1 06:17:58 Mac-Pro bluetoothd[68]: [Server.LE.Security] Generating new local static random
+Dec  1 06:17:58 Mac-Pro bluetoothd[68]: [Server.Security] _BTKCGetDataCopy returned -25300
+Dec  1 06:17:58 Mac-Pro bluetoothd[68]: [Server.Security] CFMutableDictionaryRef BT::_BTKCGetDataCopy(OSStatus *, const char *, CFStringRef, bool, BTAddress) - keychain is unavailable in b
+Dec  1 06:17:58 Mac-Pro bluetoothd[68]: [Server.Security] CFMutableDictionaryRef BT::_BTKCGetDataCopy(OSStatus *, const char *, CFStringRef, bool, BTAddress) - keychain is unavailable in basesystem
+Dec  1 06:17:58 Mac-Pro bluetoothd[68]: [Server.Security] OSStatus BT::_BTKCSetData(const char *, const char *, CFMutableDictionaryRef, CFStringRef, bool, BTAddress, bool, bool) - keychain is unavailable in basesystem
+Dec  1 06:17:58 Mac-Pro WindowServer[77]: [default] Unable to register display dim notification: 1001
+Dec  1 06:18:18 Mac-Pro kernel[0]: [   68.597005]: ACMTRM: _onEnvGet: get Env(7) succeeded -> 2107904.
+Dec  1 06:18:18 Mac-Pro kernel[0]: AppleCredentialManagerUserClient: start: SUID=-1.
+Dec  1 06:18:18 Mac-Pro ReportCrash[167]: [framework] -[DeviceRecoveryEnvironmentWorker populateDREDescription:]: -[DeviceRecoveryEnvironmentWorker populateDREDescription:]: AssertMacros: nvramDesc || panicMedicDesc,  file: /AppleInternal/Library/BuildRoots/4~CVSougDWHL7tTQZcJ8EpnNNi_oDEnLeBt6uCvb4/Library/Caches/com.apple.xbs/TemporaryDirectory.uad1Lo/Sources/DeviceRecovery/Common/DeviceRecoveryEnvironmentWorker.m, line: 219
+Dec  1 06:18:18 Mac-Pro ReportCrash[167]: [framework] -[DeviceRecoveryEnvironmentWorker populateDREDescription:]: Unable to find an entry description
+Dec  1 06:18:18 Mac-Pro ReportCrash[167]: [framework] DRCreateErrorWithInfo: Error [/AppleInternal/Library/BuildRoots/4~CVSougDWHL7tTQZcJ8EpnNNi_oDEnLeBt6uCvb4/Library/Caches/com.apple.xbs/TemporaryDirectory.uad1Lo/Sources/DeviceRecovery/Common/DeviceRecoveryHelpers.m:53][DRECopyIORegAsStringWithError]: DeviceRecoveryError - 16 - unable to fetch property for key: device-recovery-boot-reason
+Dec  1 06:18:18 Mac-Pro ReportCrash[167]: [framework] DRECopyIORegAsStringWithError: DRECopyIORegAsStringWithError: AssertMacros: value != nil,  file: /AppleInternal/Library/BuildRoots/4~CVSougDWHL7tTQZcJ8EpnNNi_oDEnLeBt6uCvb4/Library/Caches/com.apple.xbs/TemporaryDirectory.uad1Lo/Sources/DeviceRecovery/Common/DeviceRecoveryHelpers.m, line: 53
+Dec  1 06:18:26 Mac-Pro apsd[55]: [certificate] Got connection error <private>
+Dec  1 06:18:26 Mac-Pro apsd[55]: [certificate] <private>: Failed to get client cert on attempt 3, will retry in 30 seconds
+Dec  1 06:18:26 Mac-Pro apsd[55]: [Default] Connection 3: encountered error(1:50)
+Dec  1 06:18:26 Mac-Pro apsd[55]: [Default] Connection 3: failed to connect 1:50, reason -1
+Dec  1 06:18:26 Mac-Pro apsd[55]: [Default] Connection 3: received failure notification
+Dec  1 06:18:26 Mac-Pro apsd[55]: [Default] NSURLConnection finished with error - code -1009
+Dec  1 06:18:26 Mac-Pro apsd[55]: [Default] Task <A51D6661-7955-4739-A88B-1588F9320F4B>.<0> HTTP load failed, 0/0 bytes (error code: -1009 [1:50])
+Dec  1 06:18:26 Mac-Pro Installer Progress[50]: [Window] Dock connection error: Connection invalid
+Dec  1 06:18:27 Mac-Pro Language Chooser[149]: [Window] Dock connection error: Connection invalid
+Dec  1 06:18:28 Mac-Pro RecoveryOS Agent[136]: [Window] Dock connection error: Connection invalid
+Dec  1 06:18:28 Mac-Pro Recovery Springboard[155]: [Window] Dock connection error: Connection invalid
+Dec  1 06:18:30 Mac-Pro bluetoothd[168]: [CBCrash] Transport layer initialization failed
+Dec  1 06:18:30 Mac-Pro bluetoothd[168]: [Stack.TRANSPORT] UART open(/dev/cu.BLTH) port failed to appear after 15 seconds (error = Operation timed out)
+Dec  1 06:18:30 Mac-Pro kernel[0]: [   80.828760]: bluetoothd[168] Corpse allowed 1 of 5
+Dec  1 06:18:30 Mac-Pro kernel[0]: [   80.828835]: vm: WARNING truncating corpse footprint buffer (8332 KiB) to maximum size (8192 KiB) -- footprint data may be lost
+Dec  1 06:18:30 Mac-Pro kernel[0]: [   81.082490]: Full corpse enqueued for bluetoothd
+Dec  1 06:18:30 Mac-Pro kernel[0]: [   81.082799]: "AppleKeyStore":pid:167,sel:142:8088: unexpected session uid: -1 requested by: ReportCrash (167)
+Dec  1 06:18:30 Mac-Pro kernel[0]: [   81.082851]: "AppleKeyStore":pid:167,:13297: operation failed (sel: 142 ret: e00002c2, -1)
+Dec  1 06:18:30 Mac-Pro kernel[0]: [   81.082997]: **** [IOBluetoothFamily][RemoveHCIEventNotification] -- Removed notification port for HIDShim
+Dec  1 06:18:30 Mac-Pro kernel[0]: [   81.083005]: **** [IOBluetoothFamilad1Lo/Sources/DeviceRecovery/Common/DeviceRecoveryHelpers.m:53][DRECopyIORegAsStringWithError]: DeviceRecoveryError - 16 - unable to fetch property for key: device-recovery-boot-reason
+Dec  1 06:20:06 Mac-Pro BlueTool[125]: [BlueTool] Could not find btaddress param
+Dec  1 06:20:06 Mac-Pro bluetoothd[178]: [access] Created Error: Error Domain=kTCCErrorDomain Code=2 "missing 'auth_value' in reply message" UserInfo={NSDescription=missing 'auth_value' in reply message}
+Dec  1 06:20:06 Mac-Pro bluetoothd[178]: [Server.Core] LMP Routing is disabled
+Dec  1 06:20:06 Mac-Pro bluetoothd[178]: TCC authorization request (tcc_authorization_check_audit_token_block_invoke) fails: Error Domain=kTCCErrorDomain Code=2 "missing 'auth_value' in reply message" UserInfo={NSDescription=missing 'auth_value' in reply message}
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.164082]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.164491]: PMRD: aggressiveness changed: system 10->0, display 10
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.164503]: PMRD: idle time -> 0 ms (ena 0)
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.164506]: PMRD: idle sleep timer disabled
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.164513]: PMRD: changePowerStateWithTagToPriv(ON_STATE, 460008)
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.164530]: PMRD: PowerChangeOverride (ON_STATE->ON_STATE, f, 0x2) tag 0x460008
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.164535]: PMRD: PowerChangeDone: ON_STATE->ON_STATE
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.165520]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 10
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.165708]: PMRD: aggressiveness changed: system 0->10, display 10
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.165718]: PMRD: idle time -> 0 ms (ena 1)
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.165720]: PMRD: idle sleep timer enabled
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.169932]: "AppleKeyStore":pid:178,sel:7:8088: unexpected session uid: -1 requested by: bluetoothd (178)
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.169946]: "AppleKeyStore":pid:178,:13297: operation failed (sel: 7 ret: e00002c2, -1)
+Dec  1 06:20:06 Mac-Pro kernel[0]: [  177.170351]: "AppleKeyStore":pid:178,:13297: operation failed (sel: 7 ret: e00002f0, -1)
+Dec  1 06:20:06 Mac-Pro tccd[73]: [access] forwardMessage error: Connection invalid.
+Dec  1 06:20:07 Mac-Pro Language Chooser[149]: [Window] Dock connection error: Connection invalid
+Dec  1 06:20:07 Mac-Pro RecoveryOS Agent[136]: [Window] Dock connection error: Connection invalid
+Dec  1 06:20:07 Mac-Pro Recovery Springboard[155]: [Window] Dock connection error: Connection invalid
+Dec  1 06:20:09 --- last message repeated 1 time ---
+Dec  1 06:20:09 Mac-Pro diagnosticservicesd[169]: [general] Unable to parse payload for <private> in namespace DIAGNOSTIC_PATTERN_MATCHING_CRASH as type CrashPatternDefinition
+Dec  1 06:20:09 Mac-Pro kernel[0]: [  179.708442]: ACMTRM: _onEnvGet: get Env(7) succeeded -> 2107904.
+Dec  1 06:20:09 Mac-Pro kernel[0]: Corpse released, count at 0
+Dec  1 06:20:09 Mac-Pro osanalyticshelper[170]: Sandbox extension token was missing.
+Dec  1 06:20:09 Mac-Pro ReportCrash[167]: Failed to fetch AnonHostUUID2 from <private>
+Dec  1 06:20:09 Mac-Pro ReportCrash[167]: Failed to fetch AnonHostUUID2 from <private>: file does not exist
+Dec  1 06:20:09 Mac-Pro ReportCrash[167]: No matching service found
+Dec  1 06:20:19 Mac-Pro Installer Progress[50]: [Window] Dock connection error: Connection invalid
+Dec  1 06:20:20 Mac-Pro Language Chooser[149]: [Window] Dock connection error: Connection invalid
+Dec  1 06:20:20 Mac-Pro RecoveryOS Agent[136]: [Window] Dock connection error: Connection invalid
+Dec  1 06:20:20 Mac-Pro Recovery Springboard[155]: [Window] Dock connection error: Connection invalid
+Dec  1 06:20:22 Mac-Pro BlueTool[125]: [BlueTool] Could not find btaddress param
+Dec  1 06:20:22 Mac-Pro bluetoothd[178]: [CBCrash       262 [Level 6] [Time 1796106006] [TimeNanoSec 619790000] [PID 178] [Sender bluetoothd] [Facility com.apple.bluetooth] [Message \[Server.Core\] PowerAssertionHistory push time:817798806.62 source:BLUETOOL event:Destroy com.apple.bluetooth.bluetool.script ID:00008028]
+Dec  1 06:20:22 Mac-Pro bluetoothd[178]: [Stack.TRANSPORT] UART open(/dev/cu.BLTH) port failed to appear after 15 seconds (error = Operation timed out)
+Dec  1 06:20:22 Mac-Pro bluetoothd[179]: [access] Created Error: Error Domain=kTCCErrorDomain Code=2 "missing 'auth_value' in reply message" UserInfo={NSDescription=missing 'auth_value' in reply message}
+Dec  1 06:20:22 Mac-Pro bluetoothd[179]: [Server.Core] LMP Routing is disabled
+Dec  1 06:20:22 Mac-Pro bluetoothd[179]: TCC authorization request (tcc_authorization_check_audit_token_block_invoke) fails: Error Domain=kTCCErrorDomain Code=2 "missing 'auth_value' in reply message" UserInfo={NSDescription=missing 'auth_value' in reply message}
+Dec  1 06:20:22 Mac-Pro kernel[0]: [  192.916742]: bluetoothd[178] Corpse allowed 1 of 5
+Dec  1 06:20:22 Mac-Pro kernel[0]: [  192.916807]: vm: WARNING truncating corpse footprint buffer (8324 KiB) to maximum size (8192 KiB) -- footprint data may be lost
+Dec  1 06:20:22 Mac-Pro kernel[0]: [  193.280723]: PMRD: PowerChangeDone: ON_STATE->ON_STATE
+Dec  1 06:20:22 Mac-Pro kernel[0]: [  193.282078]: PMRD: setAggressiveness(0) kPMMinutesToSleep = 10
+Dec  1 06:20:22 Mac-Pro kernel[0]: [  193.282253]: PMRD: aggressiveness changed: system 0->10, display 10
+Dec  1 06:20:22 Mac-Pro kernel[0]: [  193.282264]: PMRD: idle time -> 0 ms (ena 1)
+Dec  1 06:20:22 Mac-Pro kernel[0]: [  193.282267]: PMRD: idle sleep timer enabled
+Dec  1 06:20:22 Mac-Pro kernel[0]: [  193.283335]: "AppleKeyStore":pid:179,sel:7:8088: unexpected session uid: -1 requested by: bluetoothd (179)
+Dec  1 06:20:22 Mac-Pro kernel[0]: [  193.283355]: "AppleKeyStore":pid:179,:13297: operation failed (sel: 7 ret: e00002c2, -1)
+Dec  1 06:20:22 Mac-Pro kernel[0]: [  193.283998]: "AppleKeyStore":pid:179,:13297: operation failed (sel: 7 ret: e00002f0, -1)
+Dec  1 06:20:22 Mac-Pro tccd[73]: [access] forwardMessage error: Connection invalid.
+Dec  1 06:20:24 --- last message repeated 1 time ---
+Dec  1 06:20:24 Mac-Pro diagnosticservicesd[169]: [general] Unable to parse payload for <private> in namespace DIAGNOSTIC_PATTERN_MATCHING_CRASH as type CrashPatternDefinition
+Dec  1 06:20:24 Mac-Pro kernel[0]: [  194.888772]: ACMTRM: _onEnvGet: get Env(7) succeeded -> 2107904.
+Dec  1 06:20:24 Mac-Pro kernel[0]: Corpse released, count at 0
+Dec  1 06:20:24 Mac-Pro osanalyticshelper[170]: Sandbox extension token was missing.
+Dec  1 06:20:24 Mac-Pro ReportCrash[167]: Failed to fetch AnonHostUUID2 from <private>
+Dec  1 06:20:24 Mac-Pro ReportCrash[167]: Failed to fetch AnonHostUUID2 from <private>: file does not exist
+Dec  1 06:20:24 Mac-Pro ReportCrash[167]: No matching service found
+Dec  1 06:20:31 Mac-Pro Installer Progress[50]: [Window] Dock connection error: Connection invalid
+Dec  1 06:20:33 Mac-Pro kernel[0]: [  204.081580]: PMRD: assertionsUser 0x10->0x50
+Dec  1 06:20:33 Mac-Pro kernel[0]: [  204.081626]: PMRD: wrangler->setIgnoreIdleTimer(1)
+Dec  1 06:20:33 Mac-Pro Language Chooser[149]: [Window] Dock connection error: Connection invalid
+Dec  1 06:20:33 Mac-Pro RecoveryOS Agent[136]: [Window] Dock connection error: Connection invalid
+Dec  1 06:20:33 Mac-Pro Recovery Springboard[155]: [Window] Dock connection error: Connection invalid
+Dec  1 06:20:38 Mac-Pro bluetoothd[179]: [CBCrash] Transport layer initialization failed
+Dec  1 06:20:38 Mac-Pro bluetoothd[179]: [Stack.TRANSPORT] UART open(/dev/cu.BLTH) port failed to appear after 15 seconds (error = Operation timed out)
+Dec  1 06:20:38 Mac-Pro kernel[0]: [  208.900344]: bluetoothd[179] Corpse allowed 1 of 5
+Dec  1 06:20:38 Mac-Pro kernel[0]: [  208.900444]: vm: WARNING truncating corpse footprint buffer (8324 KiB) to maximum size (8192 KiB) -- footprint data may be lost
+Dec  1 06:20:38 Mac-Pro kernel[0]: [  209.265996]: Full corpse enqueued for bluetoothd
+Dec  1 06:20:38 Mac-Pro kernel[0]: [  209.266255]: "AppleKeyStore":pid:167,sel:142:8088: unexpected session uid: -1 requested by: ReportCrash (167)
+Dec  1 06:20:38 Mac-Pro kernel[0]: [  209.266280]: "AppleKeyStore":pid:167,:13297: operation failed (sel: 142 ret: e00002c2, -1)
+Dec  1 06:20:38 Mac-Pro kernel[0]: [  209.266832]: **** [IOBluetoothFamily][RemoveHCIEventNotification] -- Removed notification port for HIDShim
+Dec  1 06:20:38 Mac-Pro kernel[0]: [  209.266842]: **** [IOBluetoothFamiowerStateWithTagToPriv(ON_STATE, 480008)
+Dec  1 06:23:50 Mac-Pro bluetoothd[192]: [access] Created Error: Error Domain=kTCCErrorDomain Code=2 "missing 'auth_value' in reply message" UserInfo={NSDescription=missing 'auth_value' in reply message}
+Dec  1 06:23:50 Mac-Pro bluetoothd[192]: [Server.Core] LMP Routing is disabled
+Dec  1 06:23:50 Mac-Pro bluetoothd[192]: TCC authorization request (tcc_authorization_check_audit_token_block_invoke) fails: Error Domain=kTCCErrorDomain Code=2 "missing 'auth_value' in reply message" UserInfo={NSDescription=missing 'auth_value' in reply message}
+Dec  1 06:23:50 Mac-Pro kernel[0]: [  401.494550]: PMRD: aggressiveness changed: system 0->10, display 10
+Dec  1 06:23:50 Mac-Pro kernel[0]: [  401.494561]: PMRD: idle time -> 0 ms (ena 1)
+Dec  1 06:23:50 Mac-Pro kernel[0]: [  401.494563]: PMRD: idle sleep timer enabled
+Dec  1 06:23:50 Mac-Pro kernel[0]: [  401.496894]: "AppleKeyStore":pid:192,sel:7:8088: unexpected session uid: -1 requested by: bluetoothd (192)
+Dec  1 06:23:50 Mac-Pro kernel[0]: [  401.496909]: "AppleKeyStore":pid:192,:13297: operation failed (sel: 7 ret: e00002c2, -1)
+Dec  1 06:23:50 Mac-Pro kernel[0]: [  401.497278]: "AppleKeyStore":pid:192,:13297: operation failed (sel: 7 ret: e00002f0, -1)
+Dec  1 06:23:50 Mac-Pro tccd[73]: [access] forwardMessage error: Connection invalid.
+Dec  1 06:23:53 --- last message repeated 1 time ---
+Dec  1 06:23:53 Mac-Pro diagnosticservicesd[169]: [general] Unable to parse payload for <private> in namespace DIAGNOSTIC_PATTERN_MATCHING_CRASH as type CrashPatternDefinition
+Dec  1 06:23:53 Mac-Pro Installer Progress[50]: [Window] Dock connection error: Connection invalid
+Dec  1 06:23:53 Mac-Pro kernel[0]: [  404.226780]: ACMTRM: _onEnvGet: get Env(7) succeeded -> 2107904.
+Dec  1 06:23:53 Mac-Pro kernel[0]: Corpse released, count at 0
+Dec  1 06:23:53 Mac-Pro osanalyticshelper[170]: Sandbox extension token was missing.
+Dec  1 06:23:53 Mac-Pro ReportCrash[167]: Failed to fetch AnonHostUUID2 from <private>
+Dec  1 06:23:53 Mac-Pro ReportCrash[167]: Failed to fetch AnonHostUUID2 from <private>: file does not exist
+Dec  1 06:23:53 Mac-Pro ReportCrash[167]: No matching service found
+Dec  1 06:23:54 Mac-Pro Language Chooser[149]: [Window] Dock connection error: Connection invalid
+Dec  1 06:23:54 Mac-Pro RecoveryOS Agent[136]: [Window] Dock connection error: Connection invalid
+Dec  1 06:23:54 Mac-Pro Recovery Springboard[155]: [Window] Dock connection error: Connection invalid
+Dec  1 06:24:05 Mac-Pro Installer Progress[50]: [Window] Dock connection error: Connection invalid
+Dec  1 06:24:06 Mac-Pro bluetoothd[192]: [CBCrash] Transport layer initialization failed
+Dec  1 06:24:06 Mac-Pro bluetoothd[192]: [Stack.TRANSPORT] UART open(/dev/cu.BLTH) port failed to appear after 15 seconds (error = Operation timed out)
+Dec  1 06:24:06 Mac-Pro kernel[0]: [  417.213809]: bluetoothd[192] Corpse allowed 1 of 5
+Dec  1 06:24:06 Mac-Pro kernel[0]: [  417.213903]: vm: WARNING truncating corpse footprint buffer (8324 KiB) to maximum size (8192 KiB) -- footprint data may be lost
+Dec  1 06:24:07 Mac-Pro kernel[0]: [  417.579620]: Full corpse enqueued for bluetoothd
+Dec  1 06:24:07 Mac-Pro kernel[0]: [  417.579940]: "AppleKeyStore":pid:167,sel:142:8088: unexpected session uid: -1 requested by: ReportCrash (167)
+Dec  1 06:24:07 Mac-Pro kernel[0]: [  417.579960]: "AppleKeyStore":pid:167,:13297: operation failed (sel: 142 ret: e00002c2, -1)
+Dec  1 06:24:07 Mac-Pro kernel[0]: [  417.580224]: **** [IOBluetoothFamily][RemoveHCIEventNotification] -- Removed notification port for HIDShim
+Dec  1 06:24:07 Mac-Pro kernel[0]: [  417.580234]: **** [IOBluetoothFamily][RemoveHIDShimSharedMemoryRingBuffers] -- Removed input shared memory for HIDShim
+Dec  1 06:24:07 Mac-Pro kernel[0]: [  417.580238]: **** [IOBluetoothFamily][RemoveHIDShimSharedMemoryRingBuffers] -- Removed output shared memory for HIDShim
+Dec  1 06:24:07 Mac-Pro kernel[0]: [  417.580273]: **** [IOBluetoothFamily][DetachUserClients] -- HIDShim userclient has been terminated
+Dec  1 06:24:07 Mac-Pro Lamon           nxprov 0 UUID B9F9B9AB-90F6-43DE-9298-5993C7B8F4B0

@@ -193,3 +193,7 @@ Also changed for every variant:
 ## R10-TAHOE (2026-12-01 11:56 UTC+6): Tahoe panic = our debug=0x8 + a UART that isn't there
 
 macOS 26.x (Darwin 25.6.0, xnu-12377.161.14) got to driver matching, then panicked: `IPI timeout, unresponsive CPU bitmap: 0x10000` (CPU 4 waiting on a TLB shootdown). The NMIPI part of the NVRAM panic log (`AAPL,PanicInfo0000-0006`, decoded in `logs/R10-TAHOE/nvram-*/panic-decoded.txt`) shows CPU 16 inside `itlwm::probe → ItlIwm::iwm_match → kprintf → pal_serial_putc → serial_init+0x709`, spinning with interrupts off on a UART line-status register at physical 0xFE034014. Nothing exists there (no PCI serial device, no /proc/iomem entry, no SPCR/DBG2 table). The test variants used `debug=0x8` (DB_KPRT: kprintf to serial); Sequoia ignored it on this board, Tahoe's kernel polls that address forever. Fix: test variants use `debug=0x100` like HX370-FINAL. The RAM-scan "SUCCESS" of this run was stale text from R9 (05:48 UTC), removed.
+
+## R10-TAHOE second run (2026-12-01 12:16 UTC+6): Tahoe works
+
+Without `debug=0x8`: Recovery UI at 12:18 UTC+6 (Installer Progress, Language Chooser), no panic, no PanicInfo in NVRAM. itlwm 2.3.0 loads and scans on Darwin 25.6.0; ItlXhciKick v2.1 confirmed by the owner (keyboard and mouse normal). Owner chose to erase the whole NVMe for macOS (Fedora's root is XFS on LVM, which can't shrink); HX370-FINAL is the install config.

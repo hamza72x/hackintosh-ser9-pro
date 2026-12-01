@@ -1,0 +1,25 @@
+Dec  1 05:43:34 Mac-Pro kernel[0]: [   67.634992]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 05:43:34 Mac-Pro KeyRecoveryAssistant[398]: [connection] EventHandler() got error message=(Error "Connection invalid") connectionID=0x0x6000020002d0
+Dec  1 05:43:34 Mac-Pro KeyRecoveryAssistant[398]: [framework] [WMClientWindowManager]: Connection invalidated: <NSXPCConnection: 0x600002e08000> connection to service named com.apple.windowmanager.server
+Dec  1 05:43:34 Mac-Pro KeyRecoveryAssistant[398]: [framework] [WMClientWindowManager]: Connection invalidated: <NSXPCConnection: 0x600002e341e0> connection to service named com.apple.windowmanager.server
+Dec  1 05:43:34 Mac-Pro KeyRecoveryAssistant[398]: [framework] [WMClientWindowManager]: Connection invalidated: <NSXPCConnection: 0x600002e383c0> connection to service named com.apple.windowmanager.server
+Dec  1 05:43:34 Mac-Pro KeyRecoveryAssistant[398]: NSDisabledCharacterPaletteMenuItem=YES
+Dec  1 05:43:34 Mac-Pro KeyRecoveryAssistant[398]: TISFileInterrogator updateSystemInputSources false but old data invalid: currentCacheHeaderPtr nonNULL? 0, ->cacheFormatVersion 0, ->magicCookie 00000000, inputSourceTableCountSys 0
+Dec  1 05:43:34 Mac-Pro KeyRecoveryAssistant[398]: [xpc] unable to create XPCSession for service "com.apple.uiintelligencesupport.agent": The operation couldn
+Dec  1 05:43:34 Mac-Pro tccd[212]: [access] TCCDProcess: identifier=com.apple.KeyRecoveryAssistant, pid=398, auid=0, euid=0, binary_path=/System/Installation/CDIS/KeyRecoveryAssistant.app/Contents/MacOS/KeyRecoveryAssistant: Entitlement: com.apple.private.tcc.allow is not of type NSArray as required.
+Dec  1 05:43:35 Mac-Pro cfprefsd[213]: [cfprefsd] rejecting write of key(s) ActivityBaseDates in { com.apple.xpc.activity2, root, kCFPreferencesAnyHost, /var/root/Library/Preferences/com.apple.xpc.activity2.plist, managed: 0 } from process 175 (UserEventAgent) because Path not accessible
+Dec  1 05:43:35 Mac-Pro kernel[0]: [   68.136080]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 05:43:35 Mac-Pro kernel[0]: [   68.319627]: vfs_xattr: doubleagentd port not valid
+Dec  1 05:43:35 Mac-Pro kernel[0]: [   68.319851]: vfs_xattr: doubleagentd port not valid
+Dec  1 05:43:35 Mac-Pro kernel[0]: [   68.320199]: vfs_xattr: doubleagentd port not valid
+Dec  1 05:43:35 Mac-Pro kernel[0]: [   68.637174]: void CoreAnalyticsHub::handleNagTimerExpiry(IOTimerEventSource *)::838:messageClients of 2 available events
+Dec  1 05:43:35 Mac-Pro RecoveryOS Agent[380]: [Window] Dock connection error: Connection invalid
+Dec  1 05:43:35 Mac-Pro Recovery Springboard[396]: [framework] [WMClientWindowManager]: Connection invalidated: <NSXPCConnection: 0x600001980c80> connection to service named com.apple.windowmanager.server
+Dec  1 05:43:35 Mac-Pro Recovery Springboard[396]: [framework] [WMClientWindowManager]: Connection invalidated: <NSXPCConnection: 0x6000019ac640> connection to service named com.apple.windowmanager.server
+Dec  1 05:43:35 Mac-Pro Recovery Springboard[396]: [Window] Dock connection error: Connection invalid
+Dec  1 05:43:35 Mac-Pro UserEventAgent[175]: [User Defaults] Couldn't write values for keys (
+Dec  1 05:43:36 
+Dec  1 05:43:36 Mac-Pro kernel[0]: [   68.817903]: itlwm: : end active scan
+Dec  1 05:43:36 Mac-Pro kernel[0]: [   68.817955]: itlwm: ieee80211_switch_ess
+Dec  1 05:43:36 Mac-Pro kernel[0]: [   68.817997]: itlwm: ieee80211_node_choose_bss
+Dec  1 05:43:36 Mac-Pro kernel[0]: [   68.818044]: itlwm: ieee80211_reset_scan

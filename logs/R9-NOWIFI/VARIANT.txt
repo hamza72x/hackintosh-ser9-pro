@@ -1,0 +1,6 @@
+R9-NOWIFI: Fallback: A without itlwm
+{
+  "drop_kexts": [
+    "itlwm"
+  ]
+}

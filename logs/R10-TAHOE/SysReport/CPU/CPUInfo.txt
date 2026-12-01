@@ -24,13 +24,13 @@ CoreCount 12
 ThreadCount 24
 ExternalClock 23
 ARTFrequency 0
-CPUFrequency 1996254988
-CPUFrequencyFromTSC 1996254988
+CPUFrequency 1996248988
+CPUFrequencyFromTSC 1996248988
 CPUFrequencyFromART 0
 TscAdjust 0
 CPUFrequencyFromApple 0
 CPUFrequencyFromVMT 0
-FSBFrequency 23999487
+FSBFrequency 23999687
 
 CPU00:
 

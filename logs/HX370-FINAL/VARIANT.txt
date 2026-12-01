@@ -1,2 +1,2 @@
-HX370-FINAL: The installer config: base build, all CPUs, Wi-Fi/BT kexts off, no watchdog
+HX370-FINAL: Tahoe installer config: all CPUs, ItlXhciKick v2.1, Wi-Fi (itlwm) on, Bluetooth off, no watchdog
 {}

@@ -3,3 +3,8 @@
 2026-12-01 12:13:27 UTC+6  x86/amd: Previous system reset reason [0x02000800]: hardware watchdog timer expired
 2026-12-01 12:13:27 UTC+6  SUCCESS (RAM log): macOS Recovery UI ran: Dec  1 05:48:56 Mac-Pro Installer Progress[191]: [Window] Dock connection error: Connection invalid
 2026-12-01 12:13:35 UTC+6  Fedora back after 1007s, logs collected
+2026-12-01 12:16:15 UTC+6  started test of R10-TAHOE (watchdog 0s)
+2026-12-01 12:33:39 UTC+6  x86/amd: Previous system reset reason [0x02000800]: hardware watchdog timer expired
+2026-12-01 12:33:39 UTC+6  SUCCESS (RAM log): macOS Recovery UI ran: Dec  1 06:18:26 Mac-Pro Installer Progress[50]: [Window] Dock connection error: Connection invalid
+2026-12-01 12:33:47 UTC+6  Fedora back after 1043s, logs collected
+2026-12-01 12:34:31 UTC+6  owner: keyboard + mouse work on Tahoe (ItlXhciKick v2.1 hardware test passed); itlwm scanning; no panic
