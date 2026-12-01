@@ -45,8 +45,11 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 | 26 | Live log stream over SSH to catch the crash | caught it: last lines NMXGPU modeset → IOGraphics GTrace → crash | good method for crashes that leave no log |
 | 27 | Race the 2 s window over SSH to drop `nmxamd=1` + delete NMXAccel | landed 16:30:05; next boot logged in fine | `nmxamd=1` off = NMXGPU declines the GPU, safe boot |
 
+| 28 | A watcher left running from 15:55 (wait for approval → install GPU config → reboot) | fired at 16:32 when NMXAccel vanished from disk; rebooted the Mac by itself | **stop every old watcher before changing state**; no watcher may reboot without checking state first |
+| 29 | That reboot: GPU config (`nmxamd=1`, `#display`), AuxKC rebuilt with **NMXGPU only** | **works**: 890M at 3840x2160, logged in, stable (16:35) | the known-good state again; NMXAccel was the crash, confirmed |
+
 ## Next
 
-- Rebuild the AuxKC with NMXGPU only (no NMXAccel), then the GPU config with `nmxamd=1` + `#display` (state #22).
+- ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).
 - Find what in NMXAccel crashes the takeover before it comes back (it should not start without `nvaccel=1`).
 - Metal userland (RADV, plugin, translator) is built and waits for a working NMXAccel.
