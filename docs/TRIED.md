@@ -61,6 +61,10 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 | 39 | `nvram boot-args=` from macOS under SIP 0x201 | "not permitted" | needs SIP `0x40` (unrestricted NVRAM): AUTO-TEST uses `0x241` |
 | 40 | Automatic GPU test loop: boot-args in NVRAM + one-shot daemon, WdtArm.efi (300 s) + HX370WdtStop (OpenCore-injected) | being set up | so a frozen test boot resets itself and the next boot is normal |
 
+| 41 | Automatic loop, test 1: NMXGPU only (`nmxamd=1 hxtest=1`) | ✅ 4K takeover, 40 heartbeats; reset by watchdog at 5 min, normal boot after | the loop works end to end |
+| 42 | Full stack built and installed: RADV (Mesa bffd919 + patches + our nmxmap), plugin, translator, Vulkan loader 1.4.369; sandbox rule in a blessed snapshot; SIP 0x0A43 | installed | `gpu/userland.sh`, `gpu/boot-helpers.sh` |
+| 43 | Full-stack test (NMXAccel armed) | ❌ froze during NMXGPU's 4K modeset; NMXAccel had started before it (as in #30) | NMXAccel must not start before NMXAMDFB publishes: patch `nmxaccel-defer-until-fb.py` |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).
