@@ -1,20 +1,20 @@
 {
   "_comment": "Config variants for A/B testing on the real machine. tools/build.py --variants builds each into build/variants/<KEY>/EFI (base config + 'set' overrides, 'boot_args' replaces the boot-args, 'boot_args_append' adds to them, 'mmio_whitelist' keeps firmware MMIO regions runtime-mapped). tools/make-usb.sh --variants puts each on its own stick partition labelled <label>; tools/test-variant.sh <label> boots one unattended (BootNext) and collects its logs when Fedora is back. Labels are FAT volume labels: at most 11 ASCII characters. Earlier rounds: git history and logs/NOTES.md.",
-  "round": 9,
-  "_logging": "Round 9: base = round 8 + ItlXhciKick (USB input fix, confirmed by the owner) + itlwm on (Bluetooth still off). A is the installer config. B checks the combination unattended: Recovery UI reached, itlwm firmware/scan, ItlXhciKick statistics (itlz0 NVRAM: kicks/hits per controller). C is the fallback if itlwm causes trouble.",
+  "round": 10,
+  "_logging": "Round 10: macOS 26 Tahoe Recovery (owner chose Tahoe for the 890M Metal driver, 2026-12-01). Base = round 9 (all CPUs, ItlXhciKick v2.1, itlwm on, Bluetooth off). A is the installer config. B boots it unattended with the watchdog: Recovery UI reached, itlwm, itlz0 statistics. C is the fallback without itlwm.",
   "variants": {
     "A": {
       "label": "HX370-FINAL",
-      "desc": "The installer config: all CPUs, ItlXhciKick, Wi-Fi (itlwm) on, Bluetooth off, no watchdog"
+      "desc": "Tahoe installer config: all CPUs, ItlXhciKick v2.1, Wi-Fi (itlwm) on, Bluetooth off, no watchdog"
     },
     "B": {
-      "label": "R9-WIFI",
-      "desc": "A with watchdog 600 s and verbose logging: confirms itlwm + ItlXhciKick together",
+      "label": "R10-TAHOE",
+      "desc": "A with watchdog 900 s and verbose logging",
       "boot_args": "-v keepsyms=1 debug=0x8",
-      "wdt_efi": 600
+      "wdt_efi": 900
     },
     "C": {
-      "label": "R9-NOWIFI",
+      "label": "R10-NOWIFI",
       "desc": "Fallback: A without itlwm",
       "drop_kexts": [
         "itlwm"

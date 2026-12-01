@@ -62,8 +62,8 @@
       "sha256": "470417c4958dd6ecb982182140a6b76cf85f847c15f1b0f6f59617d5abcc5f76"
     },
     "ItlXhciKick": {
-      "url": "https://github.com/thanhnndev/ga403wm-hackintosh/releases/download/v1/ItlXhciKick.kext.zip",
-      "sha256": "23c0a189ffc35103e0d72a8304efb2b18f554324cd9b951230030fbf5cf47ec9"
+      "url": "https://github.com/thanhnndev/ga403wm-hackintosh/releases/download/v2.1/ItlXhciKick.kext.zip",
+      "sha256": "95bc2b9c8a7b3d6c16ea11b6b1c84f7e13cadf7027f40d7d84e12705999c78cf"
     }
   }
 }
