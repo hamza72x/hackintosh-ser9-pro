@@ -1,0 +1,27 @@
+== 05:18:57  5:18  up 1 min, 1 user, load averages: 7.70 2.29 0.86
+2026-12-01 05:18:29 pipe armed; WindowServer pid 198 started Tue Dec  1 05:18:17 2026    ; restarting it once
+606 WindowServer
+615 loginwindow
+online 1 active 1
+ 353141312 main 1 active 1 mirrors 0 bounds 1920x1080@0,0 mode 1920x1080 px 3840x2160 60Hz
+debug.nmxaccel_frametrace: transactions 0
+seq sid entry_ns cpend_us gend_us pdone_us fence_us sub_us latch_us sig_us waited
+
+debug.nmxaccel_pipe_validate: 0
+debug.nmxaccel_pipe_perform: 0
+debug.nmxaccel_pipe_complete: 0
+debug.nmxaccel_flip_submitted: 0
+debug.nmxaccel_iop_ok: 0
++-o NMXAMDFB  <class NMXAMDFB, id 0x10000054f, registered, matched, active, busy 0 (992 ms), retain 22>
+shutdown_stall_2026-12-01-051233_hamzas-Mac-Pro.shutdownStall
+WindowServer-2026-12-01-050530.ips
+   6 [198:39c] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+   1 [198:39c] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in AddCGXDisplayDeviceToDeviceList 	
+   6 [198:39c] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+   1 [198:39c] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x41dc9d00 main in CGXMainDisplayDevice 	
+   1 [198:39c] [com.apple.CoreDisplay:default] [WARN] - Creating FB 1 of 1
+   1 [198:39c] [com.apple.CoreDisplay:default] [WARN] - IOFBSetDisplayModeAndDepth: Failed to obtain mode info from IOFBGetDisplayModeInformation()
+   7 [606:10a9] [com.apple.CoreDisplay:default] [ERROR] - Setting main display 0x00000000 offline 	
+   1 [606:10a9] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in AddCGXDisplayDeviceToDeviceList 	
+   7 [606:10a9] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x00000000 main in CGXConstructVirtualFramebuffer 	
+   1 [606:10a9] [com.apple.CoreDisplay:default] [ERROR] - Setting offline display 0x41dc9d00 main in CGXMainDisplayDevice 	

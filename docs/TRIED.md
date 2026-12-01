@@ -84,6 +84,9 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 | 56 | Test 7: with HX370BootFBGuard | ⚠️ guard works (one display, no phantom), cursor visible, screen blank; still 0 display transactions. CoreDisplay: `IOFBGetDisplayModeInformation()` fails, "Unable to find display pipe for IOFB service", main display offline; it opened framebuffer 0x100000460 before NMXAMDFB existed | WindowServer builds its display list before NMXGPU publishes (~37 s) and never rebinds |
 | 57 | `local.hx370.ws-after-pipe`: on GPU boots restart WindowServer once after `PIPE-ARMED` | test 8 | GA403WM hides the GPU from IONDRV so WindowServer only starts on NMXAMDFB; their old `wsreset` did a similar restart |
 
+| 58 | Test 8: WindowServer restarted 12 s after `PIPE-ARMED` | ❌ still 0 display transactions; NMXAGDC up but `K5: command 0x921 NOT answered (why 0x31)` | ordering was not the cause |
+| 59 | Root cause: NMXGPU (`nmx_fb.cpp`) owns a display only if it is the internal 2880x1800 panel (GA403WM's OLED). Our external HDMI 3840x2160 is neither owned nor foreign: no `IOFBDependentID` (no controller), no `NVRMTiming` (AGDC can't answer link query 0x921), so WindowServer never presents through the pipe (the source's own comment: "black panel") | patch `gpu/patches/nmxgpu-own-external-display.py`: own any non-foreign display; `built-in` only for a real internal panel | needs an NMXGPU rebuild + one Allow click |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).
