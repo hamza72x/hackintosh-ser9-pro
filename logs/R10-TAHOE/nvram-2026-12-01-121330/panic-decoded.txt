@@ -1,0 +1,89 @@
+Panic(CPU 16, time 14358506111): NMIPI for unresponsive processor: TLB flush timeout, TLB state:0x0
+RAX: 0x000000009caac63b, RBX: 0x0000000000000001, RCX: 0xffffff800b8c8dec, RDX: 0x0000000000000073
+RSP: 0xffffffdc2c208ae0, RBP: 0xffffffdc2c208b20, RSI: 0xfffffea8be034014, RDI: 0x00000000fe034014
+R8:  0x0000000000000000, R9:  0xffffff800bf9b648, R10: 0xffffff800b8b8260, R11: 0xffffff800bf9c148
+R12: 0x0000000000000000, R13: 0x0000000000000000, R14: 0x0000000000000004, R15: 0x0000000000000000
+RFL: 0x0000000000000087, RIP: 0xffffff800b8c8c2a, CS:  0x0000000000000008, SS:  0x0000000000000010
+Panicked task 0xffffff962bd259a0: 149 threads: pid 0: kernel_task
+Backtrace (CPU 16), panicked thread: 0xffffff9af86b24f8, Frame : Return Address
+0xffffffaa3b92ff80 : 0xffffff800b8d4031 mach_kernel : _interrupt + 0xc1
+0xffffffaa3b92ffe0 : 0xffffff800b6eba9a mach_kernel : _hndl_allintrs + 0x9a
+0xffffffdc2c208b20 : 0xffffff800bf67749 mach_kernel : _serial_init + 0x709
+0xffffffdc2c208b30 : 0xffffff800b8b82fa mach_kernel : _pal_serial_putc + 0x9a
+0xffffffdc2c208b50 : 0xffffff800bf9c020 mach_kernel : _mac_schedule_telemetry + 0xe30
+0xffffffdc2c208c10 : 0xffffff800bf66d23 mach_kernel : _kprintf + 0x293
+0xffffffdc2c208d50 : 0xffffff800f8c512f com.zxystd.itlwm : __ZN6ItlIwm9iwm_matchEP11IOPCIDevice + 0x3f
+0xffffffdc2c208d70 : 0xffffff800f86f5fa com.zxystd.itlwm : __ZN5itlwm5probeEP9IOServicePi + 0xca
+0xffffffdc2c208de0 : 0xffffff800be9b8c3 mach_kernel : __ZN9IOService15probeCandidatesEP12OSOrderedSet + 0xa83
+0xffffffdc2c208ec0 : 0xffffff800be9acbb mach_kernel : __ZN9IOService14doServiceMatchEj + 0x36b
+0xffffffdc2c208f20 : 0xffffff800be9e129 mach_kernel : __ZN15_IOConfigThread4mainEPvi + 0x159
+0xffffffdc2c208fa0 : 0xffffff800b6eb19e mach_kernel : _call_continuation + 0x2e
+      Kernel Extensions in backtrace:
+         com.zxystd.itlwm(2.3)[681F902C-67C5-3C40-965D-E4553C6A962B]@0xffffff800f81d000->0xffffff8010798fff
+            dependency: com.apple.iokit.IONetworkingFamily(3.4)[0E40B82F-4995-3F34-9955-EC28B68057A2]@0xffffff800daeb000->0xffffff800db00fff
+            dependency: com.apple.iokit.IOPCIFamily(2.9)[0D3C5E4A-9717-3C1B-A470-D9F4F95B0CED]@0xffffff800dde5000->0xffffff800de38fff
+
+Process name corresponding to current thread (0xffffff9af86b24f8): kernel_task
+Boot args: -v keepsyms=1 debug=0x8 
+
+Mac OS version:
+Not yet set
+
+Kernel version:
+Darwin Kernel Version 25.6.0: Fri Jul 31 19:11:49 PDT 2026; root:xnu-12377.161.14~5/RELEASE_X86_64
+Kernel UUID: 39CC2C26-3F72-3565-89C4-94DFE36DFDF2
+roots installed: 0
+KernelCache slide: 0x000000000b400000
+KernelCache base:  0xffffff800b600000
+Kernel slide:      0x000000000b4e8000
+Kernel text base:  0xffffff800b6e8000
+__HIB  text base: 0xffffff800b500000
+System model name: MacPro7,1 (Mac-27AD2F918AE68F61)
+System shutdown begun: NO
+Panic diags file unavailable, panic occurred prior to initialization
+Hibernation exit count: 0
+
+System uptime in nanoseconds: 14912130158
+Last Sleep:           absolute           base_tsc          base_nano
+  Uptime  : 0x00000003793e9505
+  Sleep   : 0x0000000000000000 0x0000000000000000 0x0000000000000000
+  Wake    : 0x0000000000000000 0x000000174eef8494 0x0000000000000000
+Compressor Info: 0% of compressed pages limit (OK) and 0% of segments limit (OK) with 0 swapfiles and OK swap space
+Zone info:
+  Zone map: 0xffffff815f070000 - 0xffffffa15f070000
+  . VM    : 0xffffff815f070000 - 0xffffff862bd3c000
+  . RO    : 0xffffff862bd3c000 - 0xffffff87c56e0000
+  . GEN0  : 0xffffff87c56e0000 - 0xffffff8c923ac000
+  . GEN1  : 0xffffff8c923ac000 - 0xffffff915f078000
+  . GEN2  : 0xffffff915f078000 - 0xffffff962bd44000
+  . GEN3  : 0xffffff962bd44000 - 0xffffff9af8a10000
+  . DATA  : 0xffffff9af8a10000 - 0xffffffa15f070000
+  Metadata: 0xffffff8139060000 - 0xffffff8159060000
+  Bitmaps : 0xffffff8159060000 - 0xffffff815f060000
+  Extra   : 0 - 0
+
+panic(cpu 4 caller 0x<ptr>): IPI timeout, unresponsive CPU bitmap: 0x10000, NMIPI acks: 0x0, now: 0x1, deadline: 14170395867, pre-NMIPI time: 0x34c9f17a0, current: 0x36a6c7eb0, global: 0 @pmap.c:3101
+Panicked task 0xffffff962bd259a0: 149 threads: pid 0: kernel_task
+Backtrace (CPU 4), panicked thread: 0xffffff9af869ffd8, Frame : Return Address
+0xffffffdc2c2f84a0 : 0xffffff800b758d31 mach_kernel : _handle_debugger_trap + 0x421
+0xffffffdc2c2f84f0 : 0xffffff800b8e57d2 mach_kernel : _kdp_i386_trap + 0x122
+0xffffffdc2c2f8530 : 0xffffff800b8d4a88 mach_kernel : _kernel_trap + 0x778
+0xffffffdc2c2f85f0 : 0xffffff800b6eb971 mach_kernel : _return_from_trap + 0xc1
+0xffffffdc2c2f8610 : 0xffffff800b759107 mach_kernel : _DebuggerTrapWithState + 0x67
+0xffffffdc2c2f8710 : 0xffffff800b758799 mach_kernel : _panic_trap_to_debugger + 0x269
+0xffffffdc2c2f8880 : 0xffffff800bfa0b5d mach_kernel : _panic + 0x81
+0xffffffdc2c2f8970 : 0xffffff800b8ae501 mach_kernel : _pmap_flush_tlbs + 0x881
+0xffffffdc2c2f8a30 : 0xffffff800b8adbf6 mach_kernel : _pmap_protect_options + 0x3b6
+0xffffffdc2c2f8ac0 : 0xffffff800b828b6e mach_kernel : _vm_map_enter_mem_object_control + 0x90e
+0xffffffdc2c2f8be0 : 0xffffff800be2f80e mach_kernel : __ZN6OSKext25updateLoadedKextSummariesEv + 0x43e
+0xffffffdc2c2f8c60 : 0xffffff800be25778 mach_kernel : __ZN6OSKext4loadEhhP7OSArray + 0x4f8
+0xffffffdc2c2f8cd0 : 0xffffff800be25624 mach_kernel : __ZN6OSKext4loadEhhP7OSArray + 0x3a4
+0xffffffdc2c2f8d40 : 0xffffff800be3a911 mach_kernel : __ZN6OSKext22loadKextWithIdentifierEP8OSStringPP8OSObjectbbhhP7OSArray + 0x1b1
+0xffffffdc2c2f8d90 : 0xffffff800bec0e3e mach_kernel : __ZNK11IOCatalogue14isModuleLoadedEP12OSDictionaryPP8OSObject + 0xee
+0xffffffdc2c2f8de0 : 0xffffff800be9b407 mach_kernel : __ZN9IOService15probeCandidatesEP12OSOrderedSet + 0x5c7
+0xffffffdc2c2f8ec0 : 0xffffff800be9acbb mach_kernel : __ZN9IOService14doServiceMatchEj + 0x36b
+0xffffffdc2c2f8f20 : 0xffffff800be9e129 mach_kernel : __ZN15_IOConfigThread4mainEPvi + 0x159
+0xffffffdc2c2f8fa0 : 0xffffff800b6eb19e mach_kernel : _call_continuation + 0x2e
+
+Process name corresponding to current thread (0xffffff9af869ffd8): kernel_task
+

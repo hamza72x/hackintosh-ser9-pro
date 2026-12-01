@@ -10,7 +10,7 @@
     "B": {
       "label": "R10-TAHOE",
       "desc": "A with watchdog 900 s and verbose logging",
-      "boot_args": "-v keepsyms=1 debug=0x8",
+      "boot_args": "-v keepsyms=1 debug=0x100",
       "wdt_efi": 900
     },
     "C": {

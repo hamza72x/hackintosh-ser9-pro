@@ -189,3 +189,7 @@ Also changed for every variant:
 
 - **IOMMU:** BIOS shows it greyed out at Auto (AMD CBS → NBIO Common Options); it is active (Linux sees IVHD and 31 groups). The menu's lock comes from the CBS driver at runtime, not from a setting we can reach. macOS has no AMD-Vi driver and ignores IVRS, so it doesn't matter for boot.efi. If a later round shows USB/NVMe DMA failures after the kernel starts, revisit (dropping IVRS via `ACPI → Delete` is the first thing to try; writing `AmdSetup` from Linux is possible but risky).
 - `OS.dmg.root_hash` "not found" in boot.efi is normal for a recovery image (summaries filter it).
+
+## R10-TAHOE (2026-12-01 11:56 UTC+6): Tahoe panic = our debug=0x8 + a UART that isn't there
+
+macOS 26.x (Darwin 25.6.0, xnu-12377.161.14) got to driver matching, then panicked: `IPI timeout, unresponsive CPU bitmap: 0x10000` (CPU 4 waiting on a TLB shootdown). The NMIPI part of the NVRAM panic log (`AAPL,PanicInfo0000-0006`, decoded in `logs/R10-TAHOE/nvram-*/panic-decoded.txt`) shows CPU 16 inside `itlwm::probe → ItlIwm::iwm_match → kprintf → pal_serial_putc → serial_init+0x709`, spinning with interrupts off on a UART line-status register at physical 0xFE034014. Nothing exists there (no PCI serial device, no /proc/iomem entry, no SPCR/DBG2 table). The test variants used `debug=0x8` (DB_KPRT: kprintf to serial); Sequoia ignored it on this board, Tahoe's kernel polls that address forever. Fix: test variants use `debug=0x100` like HX370-FINAL. The RAM-scan "SUCCESS" of this run was stale text from R9 (05:48 UTC), removed.

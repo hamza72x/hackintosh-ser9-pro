@@ -1,0 +1,5 @@
+2026-12-01 11:56:03 UTC+6  round 10: Tahoe Recovery, itlwm + ItlXhciKick v2.1, unattended, watchdog 900 s
+2026-12-01 11:56:03 UTC+6  started test of R10-TAHOE (watchdog 0s)
+2026-12-01 12:13:27 UTC+6  x86/amd: Previous system reset reason [0x02000800]: hardware watchdog timer expired
+2026-12-01 12:13:27 UTC+6  SUCCESS (RAM log): macOS Recovery UI ran: Dec  1 05:48:56 Mac-Pro Installer Progress[191]: [Window] Dock connection error: Connection invalid
+2026-12-01 12:13:35 UTC+6  Fedora back after 1007s, logs collected
