@@ -48,6 +48,12 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 | 28 | A watcher left running from 15:55 (wait for approval → install GPU config → reboot) | fired at 16:32 when NMXAccel vanished from disk; rebooted the Mac by itself | **stop every old watcher before changing state**; no watcher may reboot without checking state first |
 | 29 | That reboot: GPU config (`nmxamd=1`, `#display`), AuxKC rebuilt with **NMXGPU only** | **works**: 890M at 3840x2160, logged in, stable (16:35) | the known-good state again; NMXAccel was the crash, confirmed |
 
+| 30 | NMXAccel with NVRAM breadcrumbs + one-shot arm (patch 0002) | armed boot: NMXAccel came up completely (`fam-ok … layout-ok … fbwatch`), then NMXGPU's first 4K modeset never finished | NMXAccel is not the only factor |
+| 31 | Disarmed boots (NMXAccel loaded, not started) | some survive (16:42), some die at the same modeset (16:51) | the failure is **intermittent at NMXGPU's 4K modeset** |
+| 32 | `nmxvblirq=0 nmxflipirq=0` (software vblank, no flip IRQ) | written to the SSD config 16:57; not yet observed | try next with a reliable network |
+| 33 | Expecting SSH at the login screen | the USB-C Ethernet adapter often comes up only after login, and **drops exactly when NMXGPU takes the display** (every live capture ended there); boots without NMXGPU keep it | **don't plan around pre-login SSH; the GPU driver kills the USB-C (USB4) network.** Fix onboard Wi-Fi/Ethernet first, then GPU |
+| 34 | Read GA403WM's fresh-install lessons properly | a working 890M desktop needs the **whole** stack at once: NMXGPU+NMXAccel+NMXAGDC, Metal plugin/RADV, WindowServer `/dev/dri` sandbox rule (SIP 0x800), AMFI off; a partial stack = black screen / freeze at login | do the full stack in one go (`GPU-FULL`, `gpu/boot-helpers.sh`) once the network is reliable |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).
