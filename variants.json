@@ -26,6 +26,14 @@
       "set": {
         "Misc.Boot.LauncherOption": "Full"
       }
+    },
+    "J": {
+      "label": "INT-PCILOG",
+      "desc": "INTERNAL + IOPCIFamily logging (power, enumeration, interrupts, state, AER) to the unified log",
+      "set": {
+        "Misc.Boot.LauncherOption": "Full"
+      },
+      "boot_args_append": " pci_log=0x627"
     }
   }
 }
