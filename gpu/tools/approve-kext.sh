@@ -1,4 +1,5 @@
 #!/bin/bash
+# DOES NOT WORK (TRIED #78): kept as a record. syspolicyd re-flags the upgrade; every rebuilt kext needs the click.
 # Re-approve a rebuilt, already-approved kext without the System Settings click (ON THE MAC, sudo).
 #
 #   gpu/tools/approve-kext.sh /Library/Extensions/NMXAccel.kext
