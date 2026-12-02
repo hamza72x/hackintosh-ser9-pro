@@ -96,7 +96,7 @@
      if (best != NULL) {
 --- a/gpu-port/xkpi/xnu/nmx_kext.cpp
 +++ b/gpu-port/xkpi/xnu/nmx_kext.cpp
-@@ -671,6 +671,16 @@
+@@ -671,6 +671,17 @@
      return ns / 1000000;
  }
  
@@ -105,7 +105,8 @@
 +{
 +    if (!buf || len == 0) return 0;
 +    buf[0] = 0;
-+    if (!PE_parse_boot_argn(name, buf, (int)len)) return 0;
++    /* the _str variant: PE_parse_boot_argn reads a value that starts with a digit (3840x2160@120) as a number */
++    if (!PE_parse_boot_arg_str(name, buf, (int)len)) return 0;
 +    buf[len - 1] = 0;
 +    return buf[0] != 0;
 +}

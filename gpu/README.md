@@ -15,12 +15,12 @@ Pro (HX 370). Status 2026-12-01 20:02 UTC+6, macOS 26.7.3, one 4K monitor on HDM
 |---|---|---|
 | ✅ | 4K desktop drawn by the GPU (WindowServer on Metal, zero-copy page flips to the screen) | Works; smooth compared with the firmware framebuffer |
 | ✅ | Metal compute for a test tool (`mtlprobe`: 1M-value kernel, 0 wrong) | Works |
-| ✅ | 3840x2160 at 60 Hz over HDMI, from the monitor's EDID | Works |
+| ✅ | 3840x2160 at 60 Hz over HDMI, from the monitor's EDID | Works (default without `nmxmode`) |
 | ✅ | GPU boot by default, falls back to a normal boot after a freeze, gives up after 3 failures in a row | Works |
 | ⚠️ | Boot freeze during NMXGPU's first 4K modeset | Not seen since the start-order fixes; the watchdog resets it. A boot without a desktop after 330 s restarts itself (`gpu-default`) |
 | ⚠️ | First-time shaders in WindowServer | Translating a new shader can take seconds; once over 40 s WindowServer is killed (you get logged out). Translations are cached on disk, so it gets rarer |
 | ❌ | Metal for apps | Only WindowServer and `mtlprobe` get the GPU; apps use Apple's software renderer (allow list, see below) |
-| ⚠️ | Above 60 Hz at 4K | HDMI 2.1 FRL isn't in Linux's AMD driver; `nmxmode=3840x2160@120` asks for 4K120 as 4:2:0 over HDMI 2.0 (being tested); DisplayPort untested |
+| ✅ | 4K at 120 Hz over HDMI | boot-arg `nmxmode=maxhz`: 4K120 sent as YCbCr 4:2:0 (fits HDMI 2.0), when the monitor's EDID lists it as 4:2:0. HDMI 2.1 FRL (full-colour 4K120) isn't in Linux's AMD driver |
 | ❌ | Two monitors | Untested; the setup assumes one display |
 | ❌ | "Graphics" in About This Mac | Shows "Display 31 MB" (a label; the 890M shares system RAM) |
 
