@@ -112,9 +112,36 @@ void HX370WdtStop::later(thread_call_param_t, thread_call_param_t)
     else IOLog("HX370WdtStop: GPU test boot: no NMXGPU framebuffer at 150 s, watchdog left running\n");
 }
 
+// FCH::PM::S5_RESET_STATUS (PMx0C0, ACPI MMIO 0xFED80300 + 0xC0): why the last power-off or reset happened (the
+// register Linux prints as "Previous system reset reason"). Read once and published, for the shutdown->restart
+// investigation (TRIED #86).
+static void logS5ResetStatus(IOService *svc)
+{
+    IOMemoryDescriptor *md = IOMemoryDescriptor::withPhysicalAddress(0xFED80300ULL + 0xC0, 4, kIODirectionIn);
+    if (!md) return;
+    IOMemoryMap *m = md->map(kIOMapInhibitCache);
+    md->release();
+    if (!m) return;
+    uint32_t v = *(volatile uint32_t *)m->getVirtualAddress();
+    m->release();
+    static const char *bit[32] = {"ThermalTrip", "FourSecondPwrBtn", "Shutdown", "ThermalTripFromTemp",
+        "RemotePowerDownFromASF", "ShutDownFan0", nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
+        nullptr, nullptr, "UserRst", "SoftPciRst", "DoInit", "DoReset", "DoFullReset", "SleepReset", "KbReset",
+        "LtReset", "FailBootRst", "WatchdogIssueReset", "RemoteResetFromASF", "SyncFlood", "HangReset",
+        "EcWatchdogRst", nullptr, nullptr};
+    char txt[256] = ""; size_t n = 0;
+    for (int i = 0; i < 32 && n < sizeof(txt) - 32; i++)
+        if (v & (1u << i)) n += snprintf(txt + n, sizeof(txt) - n, "%s%s", n ? " " : "", bit[i] ? bit[i] : "bit");
+    svc->setProperty("S5ResetStatus", (unsigned long long)v, 32);
+    svc->setProperty("S5ResetReason", txt);
+    IOLog("HX370WdtStop: previous reset/power-off reason (FCH S5_RESET_STATUS) 0x%08x: %s\n", v, txt);
+}
+
 bool HX370WdtStop::start(IOService *provider)
 {
     if (!IOService::start(provider)) return false;
+    logS5ResetStatus(this);
+    registerService();
     int test = 0;
     if (!(PE_parse_boot_argn("hxtest", &test, sizeof(test)) && test)) {
         stopWatchdog("normal boot");
@@ -124,7 +151,6 @@ bool HX370WdtStop::start(IOService *provider)
     fCall = thread_call_allocate(&HX370WdtStop::later, this);
     if (fCall) { uint64_t dl; clock_interval_to_deadline(150, kSecondScale, &dl); thread_call_enter_delayed(fCall, dl); }
     IOLog("HX370WdtStop: GPU test boot (hxtest=1): watchdog left running; debug.hx370_wdt_pet restarts it\n");
-    registerService();
     return true;
 }
 
