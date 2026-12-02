@@ -89,6 +89,12 @@ KEXTS = [
 KEXTS_DISABLED = {"itlwm"}
 
 OC_DRIVERS = ["OpenRuntime.efi", "ResetNvramEntry.efi"]  # plus HfsPlus.efi from OcBinaryData
+# Picker theme (efi/theme/make_theme.py, drawn from code); its font comes from OcBinaryData (deps.json Font_*)
+# OFF: with OpenCanopy and this theme the SER9 hung right after "Ready for takeoff" (no picker drawn, no timeout,
+# 8 boots, TRIED #101). Test only from a USB stick (internal EFI untouched): tools/build.py --theme
+PICKER_THEME = "--theme" in sys.argv
+PICKER_VARIANT = "HX370\\Dark"
+PICKER_BG = b"\x11\x0c\x0c\x00"   # NVRAM DefaultBackgroundColor: blue, green, red, 0 = #0c0c11, the theme's background
 OC_TOOLS = ["OpenShell.efi"]
 
 
@@ -351,11 +357,14 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
     m["BlessOverride"] = []
     m["Entries"] = []
     m["Boot"].update({
-        # False: the macOS installer / recovery counts as "auxiliary"; hiding it made the
-        # first boot show only Fedora's unlabeled ESP ("NO NAME"). Flip to True after install.
-        "HideAuxiliary": False,
-        "PickerMode": "Builtin",
-        "PickerAttributes": 17,
+        # True since macOS is installed: Recovery and the tools stay hidden until Space is pressed in the picker.
+        # (During an install the installer counts as auxiliary: set False to see it.)
+        "HideAuxiliary": True,
+        # --theme: OpenCanopy with our own theme (attributes 16 = mouse pointer; no volume icons, which would replace
+        # the themed one; no prerendered labels). Default: the text picker.
+        "PickerMode": "External" if PICKER_THEME else "Builtin",
+        "PickerVariant": PICKER_VARIANT if PICKER_THEME else "Auto",
+        "PickerAttributes": 16 if PICKER_THEME else 17,
         "PollAppleHotKeys": True,
         "ShowPicker": True,
         "Timeout": 5,     # auto-boots the default (first) entry: unattended tests via BootNext
@@ -391,7 +400,7 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
     apple = "7C436110-AB2A-4BBB-A880-FE41995C9F82"
     boot_args = "keepsyms=1 debug=0x100" + ("" if release else " -v")
     c["NVRAM"]["Add"] = {
-        "4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14": {"DefaultBackgroundColor": b"\x00\x00\x00\x00"},
+        "4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14": {"DefaultBackgroundColor": PICKER_BG},
         apple: {
             "boot-args": boot_args,
             "csr-active-config": b"\x00\x00\x00\x00",
@@ -438,7 +447,7 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
     u["ConnectDrivers"] = True
     u["Drivers"] = [
         {"Arguments": "", "Comment": d, "Enabled": True, "HideVerbose": False, "LoadEarly": False, "Path": d}
-        for d in ["HfsPlus.efi", "OpenRuntime.efi", "ResetNvramEntry.efi"]
+        for d in ["HfsPlus.efi", "OpenRuntime.efi", "ResetNvramEntry.efi"] + (["OpenCanopy.efi"] if PICKER_THEME else [])
     ]
     u["Output"].update({
         "ProvideConsoleGop": True,
@@ -517,6 +526,17 @@ def build_efi(efi: Path, oc: Path, files: dict, trees: dict, release: bool,
     shutil.copy2(files["HfsPlus.efi"], ocdir / "Drivers" / "HfsPlus.efi")
     for t in OC_TOOLS:
         shutil.copy2(oc / "X64" / "EFI" / "OC" / "Tools" / t, ocdir / "Tools")
+    # picker theme: the font from OcBinaryData, the images drawn by efi/theme/make_theme.py (with the owner's logo on
+    # the macOS tile when local/theme-logo.png exists; git-ignored)
+    if PICKER_THEME:
+        shutil.copy2(oc / "X64" / "EFI" / "OC" / "Drivers" / "OpenCanopy.efi", ocdir / "Drivers")
+    (ocdir / "Resources" / "Font").mkdir(parents=True)
+    for f in ("Font_1x.bin", "Font_1x.png", "Font_2x.bin", "Font_2x.png"):
+        shutil.copy2(files[f], ocdir / "Resources" / "Font" / f)
+    theme = ocdir / "Resources" / "Image" / Path(*PICKER_VARIANT.split("\\"))
+    logo = ROOT / "local" / "theme-logo.png"
+    subprocess.run([sys.executable, str(ROOT / "efi" / "theme" / "make_theme.py"), str(theme)]
+                   + (["--logo", str(logo)] if logo.exists() else []), check=True)
 
     for name, key, *_ in KEXTS:
         shutil.copytree(find_kext(trees[key], name), ocdir / "Kexts" / f"{name}.kext", symlinks=True)
@@ -627,6 +647,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--release", action="store_true", help="RELEASE OpenCore, no verbose boot or file log")
     ap.add_argument("--lock", action="store_true", help="record sha256 for deps that have none")
+    ap.add_argument("--theme", action="store_true", help="OpenCanopy picker with efi/theme (USB tests only, TRIED #101)")
     ap.add_argument("--variants", action="store_true",
                     help="also build every variant in variants.json into build/variants/<KEY>/EFI")
     args = ap.parse_args()
