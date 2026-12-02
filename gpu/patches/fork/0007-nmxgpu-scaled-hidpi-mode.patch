@@ -1,0 +1,302 @@
+--- a/gpu-port/xkpi/override/src/nmx_fb_bridge.c
++++ b/gpu-port/xkpi/override/src/nmx_fb_bridge.c
+@@ -736,6 +736,124 @@
+     return flip.nbuf > 1 ? FLIP_R_OK : FLIP_R_ERROR;
+ }
+ 
++/*
++ * hx370 #99: a scaled mode. on = 1: scan out one w x h buffer (made once, contiguous pinned VRAM like the flip chain)
++ * through the plane scaler into the CRTC's mode (DC downscales up to 4:1); on = 0: back to the home buffer at 1:1.
++ * Only the primary plane's fb and source rectangle change; its destination stays the whole mode. flip_submit swaps
++ * only the fb, so the source rectangle stays with every later flip: surfaces of the scaled size keep being scaled.
++ * Thread context (NMXAMDFB::setDisplayMode). 0, EAGAIN (flips not up), ENOMEM (no buffer), EIO (commit refused).
++ */
++static struct {
++    struct drm_client_buffer *b;
++    uint64_t kva, phys, size, gpu;
++    uint32_t w, h, pitch;
++} scl;
++
++int nmx_fb_scaled(void *devp, int on, uint32_t w, uint32_t h, struct nmx_fb_info *out)
++{
++    struct drm_modeset_acquire_ctx ctx;
++    struct drm_atomic_state *state;
++    struct drm_framebuffer *fb;
++    uint32_t sw, sh;
++    int e = -ENOMEM;
++
++    (void)devp;
++    if (!flip_init())
++        return EAGAIN;
++    if (on) {
++        if (scl.b == NULL) {
++            struct drm_client_buffer *b = fb_create_vram(flip.nfb, w, h, DRM_FORMAT_XRGB8888);
++            struct iosys_map map;
++            const char *va;
++            uint64_t size, base, off;
++
++            if (IS_ERR_OR_NULL(b)) {
++                printf("NMX scaled: %ux%u buffer not created (%ld)\n", w, h, (long)PTR_ERR(b));
++                return ENOMEM;
++            }
++            if ((e = flip_pin(b, &scl.gpu))) {
++                printf("NMX scaled: buffer would not pin (%d)\n", e);
++                drm_client_framebuffer_delete(b);
++                return ENOMEM;
++            }
++            if ((e = drm_client_buffer_vmap(b, &map))) {        /* stays pinned: never freed */
++                printf("NMX scaled: buffer would not map (%d)\n", e);
++                return ENOMEM;
++            }
++            va = map.is_iomem ? (const char *)map.vaddr_iomem : (const char *)map.vaddr;
++            size = (uint64_t)b->pitch * h;
++            base = nmx_xnu_kva_to_phys(va);
++            for (off = PAGE_SIZE; off < size; off += PAGE_SIZE)
++                if (nmx_xnu_kva_to_phys(va + off) != base + off)
++                    break;
++            if (!base || off < size) {
++                printf("NMX scaled: buffer not contiguous (page %llu)\n", (unsigned long long)(off / PAGE_SIZE));
++                return ENOMEM;
++            }
++            memset(__DECONST(char *, va), 0, size);             /* black until WindowServer draws */
++            scl.b = b;
++            scl.kva = (uint64_t)(uintptr_t)va;
++            scl.phys = base;
++            scl.size = round_page(size);
++            scl.pitch = b->pitch;
++            scl.w = w;
++            scl.h = h;
++            printf("NMX scaled: %ux%u buffer phys %llx pitch %u\n", w, h, (unsigned long long)base, b->pitch);
++        } else if (scl.w != w || scl.h != h) {
++            return EINVAL;
++        }
++        fb = scl.b->fb;
++        sw = scl.w;
++        sh = scl.h;
++    } else {
++        fb = flip.drmfb[0];
++        sw = flip.nfb->info.width;
++        sh = flip.nfb->info.height;
++    }
++    drm_modeset_acquire_init(&ctx, 0);
++    state = drm_atomic_state_alloc(flip.nfb->client.dev);
++    if (state) {
++        state->acquire_ctx = &ctx;
++        for (;;) {
++            struct drm_plane_state *ps = drm_atomic_get_plane_state(state, flip.plane);
++
++            if (IS_ERR(ps)) {
++                e = PTR_ERR(ps);
++            } else {
++                drm_atomic_set_fb_for_plane(ps, fb);
++                ps->src_x = 0;
++                ps->src_y = 0;
++                ps->src_w = sw << 16;
++                ps->src_h = sh << 16;
++                e = drm_atomic_commit(state);       /* waits for a flip in flight */
++            }
++            if (e != -EDEADLK)
++                break;
++            drm_atomic_state_clear(state);
++            drm_modeset_backoff(&ctx);
++        }
++        drm_atomic_state_put(state);
++    }
++    drm_modeset_drop_locks(&ctx);
++    drm_modeset_acquire_fini(&ctx);
++    if (e) {
++        printf("NMX scaled: %s %ux%u commit failed (%d)\n", on ? "on" : "off", sw, sh, e);
++        return EIO;
++    }
++    printf("NMX scaled: %s, scanning out %ux%u into the mode\n", on ? "on" : "off", sw, sh);
++    if (out) {
++        *out = flip.nfb->info;                      /* the timing stays the mode's */
++        out->ok = 1;
++        out->width = sw;
++        out->height = sh;
++        out->pitch = on ? scl.pitch : flip.pitch[0];
++        out->phys = on ? scl.phys : flip.phys[0];
++        out->size = on ? scl.size : flip.size[0];
++        out->kva = on ? scl.kva : flip.kva[0];
++    }
++    return 0;
++}
++
+ static void ft_submit_begin(uint32_t handle);
+ static void ft_submit_end(uint64_t seq, int ok, const void *commit);
+ static void ft_seen(void);
+--- a/gpu-port/xkpi/xnu/nmx_fb.cpp
++++ b/gpu-port/xkpi/xnu/nmx_fb.cpp
+@@ -35,6 +35,8 @@
+ /* out-31 row 2 (nmx_fb_bridge.c): CRTC vblank sink and the DRM vblank reference; debug.nmx_vbl_irq / nmxvblirq=0 */
+ extern "C" void nmx_fb_vbl_set_sink(void (*fn)(void *, uint64_t), void *arg);
+ extern "C" int nmx_fb_vbl_ref(int on);
++/* hx370 #99 (nmx_fb_bridge.c): scan out a w x h buffer through the plane scaler (on) or the home buffer 1:1 (off) */
++extern "C" int nmx_fb_scaled(void *dev, int on, uint32_t w, uint32_t h, nmx_fb_info *out);
+ extern "C" volatile SInt64 gNmxVblDelivered;     // out-33 (B): VBLs delivered to IOFramebuffer from the CRTC vblank
+ extern "C" int nmx_vbl_wanted;                   // out-33 (B): an enabled 'vbl ' registration exists (trace)
+ extern "C" int nmx_vbl_irq;
+@@ -174,6 +176,12 @@
+     OSDeclareDefaultStructors(NMXAMDFB)
+     void *fDev = nullptr;
+     nmx_fb_info fInfo = {};
++    /* hx370 #99: mode 2 = a larger buffer (fScaleW x fScaleH, 4/3 of the panel: 5120x2880 on 3840x2160) scaled into
++     * the same timing by the display engine. macOS offers each HiDPI-capable mode at half size too, so mode 2 is
++     * "looks like 2560x1440". 0 = not offered (boot-arg nmxscale=0, or a panel that is not 4K class). */
++    uint32_t fMode = 1, fScaleW = 0, fScaleH = 0;
++    nmx_fb_info fScaled = {};
++    const nmx_fb_info &cur() const { return fMode == 2 ? fScaled : fInfo; }
+     nmx_fb_display_info fDisplay = {};
+     uint32_t fRefresh16 = 60 << 16;
+     uint64_t fFrameNs = 16666667ull;
+@@ -623,7 +631,12 @@
+                 return;
+             }
+         }
+-        const int e = nmx_fb_cursor_apply(img, w, h, seq, (int32_t)(pos >> 32), (int32_t)(uint32_t)pos, vis && seq);
++        int32_t cx = (int32_t)(pos >> 32), cy = (int32_t)(uint32_t)pos;
++        if (fMode == 2 && fScaleW && fScaleH) {         /* hx370 #99: the cursor plane is in CRTC (panel) pixels */
++            cx = (int32_t)((int64_t)cx * fInfo.width / fScaleW);
++            cy = (int32_t)((int64_t)cy * fInfo.height / fScaleH);
++        }
++        const int e = nmx_fb_cursor_apply(img, w, h, seq, cx, cy, vis && seq);
+         __atomic_store_n(&fCurLastAt, mach_absolute_time(), __ATOMIC_RELAXED);
+         if (e == 0) {
+             if (img) fCurDone = seq;
+@@ -774,6 +787,12 @@
+         fDev = dev;
+         fInfo = info;
+         nmx_fb_get_display_info(dev, &fDisplay);
++        {
++            int sc = 1;
++            PE_parse_boot_argn("nmxscale", &sc, sizeof sc);
++            const uint32_t w = (info.width * 4 / 3 + 15) & ~15u, h = info.height * 4 / 3;
++            if (sc && info.width >= 3000 && w <= 6144 && h <= 4096 && !fDisplay.internal) { fScaleW = w; fScaleH = h; }
++        }
+         if (info.pclk_khz && info.htotal && info.vtotal) {
+             uint64_t mhz = (uint64_t)info.pclk_khz * 1000000ull / ((uint64_t)info.htotal * info.vtotal);   /* milli-Hz */
+             if (mhz >= 20000 && mhz <= 500000) {
+@@ -917,21 +936,22 @@
+         if (fn && fn->isEqualTo(NVRM_VRAM_FN_SCANOUT)) {
+             NVRMVramRequest *r = static_cast<NVRMVramRequest *>(p1);
+             if (!r || r->version != NVRM_VRAM_ABI_VERSION) { trace("scanout bad ABI"); return kIOReturnBadArgument; }
+-            if (fStopping || !fInfo.ok || !fInfo.kva || !fInfo.width || !fInfo.height ||
+-                (uint64_t)fInfo.pitch < 4ULL * fInfo.width ||
+-                (uint64_t)fInfo.pitch * fInfo.height > fInfo.size) {
++            const nmx_fb_info &c = cur();
++            if (fStopping || !c.ok || !c.kva || !c.width || !c.height ||
++                (uint64_t)c.pitch < 4ULL * c.width ||
++                (uint64_t)c.pitch * c.height > c.size) {
+                 if (fNotReadyN++ < 3 || (fNotReadyN % 100) == 0)
+                     FBLOG("pipe: scanout NOT READY #%u (power %d ok %d)", fNotReadyN, fPowerRegistered ? 1 : 0, fInfo.ok ? 1 : 0);
+                 return kIOReturnNotReady;
+             }
+-            r->kva = reinterpret_cast<void *>(fInfo.kva);
++            r->kva = reinterpret_cast<void *>(c.kva);
+             /* ga403wm Step75: NMXAccel's initFramebufferResource needs the scan-out's physical range, or it makes no
+              * framebuffer resource and IOAcceleratorFamily never marks the display pipe active */
+-            r->phys = fInfo.phys;
++            r->phys = c.phys;
+             r->handle = nullptr;
+-            r->actualSize = fInfo.size;
+-            r->width = fInfo.width; r->height = fInfo.height; r->pitch = fInfo.pitch;
+-            trace("scanout ok", fInfo.width, fInfo.pitch);
++            r->actualSize = c.size;
++            r->width = c.width; r->height = c.height; r->pitch = c.pitch;
++            trace("scanout ok", c.width, c.pitch);
+             return kIOReturnSuccess;
+         }
+         /* ga403wm Step98/99: the NMXAccel page-flip API (nmx_fb_bridge.c) */
+@@ -948,20 +968,22 @@
+     bool isConsoleDevice() override { trace("isConsoleDevice", fBeside ? 0 : 1); return !fBeside; }
+     IODeviceMemory *getApertureRange(IOPixelAperture aperture) override {
+         if (aperture != kIOFBSystemAperture) return nullptr;
+-        return IODeviceMemory::withRange(fInfo.phys, (IOPhysicalLength)fInfo.pitch * fInfo.height);
++        const nmx_fb_info &c = cur();
++        return IODeviceMemory::withRange(c.phys, (IOPhysicalLength)c.pitch * c.height);
+     }
+-    IODeviceMemory *getVRAMRange() override { return IODeviceMemory::withRange(fInfo.phys, fInfo.size); }
++    IODeviceMemory *getVRAMRange() override { const nmx_fb_info &c = cur(); return IODeviceMemory::withRange(c.phys, c.size); }
+     const char *getPixelFormats() override { return IO32BitDirectPixels "\0"; }
+-    IOItemCount getDisplayModeCount() override { return 1; }
+-    IOReturn getDisplayModes(IODisplayModeID *modes) override { modes[0] = 1; return kIOReturnSuccess; }
++    IOItemCount getDisplayModeCount() override { return fScaleW ? 2 : 1; }
++    IOReturn getDisplayModes(IODisplayModeID *modes) override { modes[0] = 1; if (fScaleW) modes[1] = 2; return kIOReturnSuccess; }
++    bool validMode(IODisplayModeID mode) const { return mode == 1 || (mode == 2 && fScaleW); }
+     IOReturn getInformationForDisplayMode(IODisplayModeID mode, IODisplayModeInformation *info) override {
+-        if (mode != 1 || !info) return kIOReturnBadArgument;
++        if (!validMode(mode) || !info) return kIOReturnBadArgument;
+         bzero(info, sizeof(*info));
+-        info->nominalWidth = fInfo.width;
+-        info->nominalHeight = fInfo.height;
++        info->nominalWidth = mode == 2 ? fScaleW : fInfo.width;
++        info->nominalHeight = mode == 2 ? fScaleH : fInfo.height;
+         info->refreshRate = fRefresh16;
+-        info->flags = kDisplayModeValidFlag | kDisplayModeSafeFlag | kDisplayModeDefaultFlag |
+-                      kDisplayModeValidForHiResFlag;
++        info->flags = kDisplayModeValidFlag | kDisplayModeSafeFlag | kDisplayModeValidForHiResFlag |
++                      (mode == 1 ? kDisplayModeDefaultFlag : 0);
+         info->imageWidth = fDisplay.width_mm <= 65535 ? (UInt16)fDisplay.width_mm : 0;
+         info->imageHeight = fDisplay.height_mm <= 65535 ? (UInt16)fDisplay.height_mm : 0;
+         return kIOReturnSuccess;
+@@ -969,9 +991,10 @@
+     UInt64 getPixelFormatsForDisplayMode(IODisplayModeID, IOIndex) override { return 0; }
+     IOReturn getPixelInformation(IODisplayModeID mode, IOIndex depth, IOPixelAperture aperture,
+                                  IOPixelInformation *pi) override {
+-        if (mode != 1 || depth != 0 || aperture != kIOFBSystemAperture || !pi) return kIOReturnUnsupportedMode;
++        if (!validMode(mode) || depth != 0 || aperture != kIOFBSystemAperture || !pi) return kIOReturnUnsupportedMode;
+         bzero(pi, sizeof(*pi));
+-        pi->bytesPerRow = fInfo.pitch;
++        const bool sc = mode == 2;
++        pi->bytesPerRow = sc ? (fScaled.pitch ? fScaled.pitch : fScaleW * 4) : fInfo.pitch;
+         pi->bitsPerPixel = 32;
+         pi->pixelType = kIORGBDirectPixels;
+         pi->componentCount = 3;
+@@ -980,17 +1003,17 @@
+         pi->componentMasks[1] = 0x0000FF00;
+         pi->componentMasks[2] = 0x000000FF;
+         strlcpy(pi->pixelFormat, IO32BitDirectPixels, sizeof(pi->pixelFormat));
+-        pi->activeWidth = fInfo.width;
+-        pi->activeHeight = fInfo.height;
++        pi->activeWidth = sc ? fScaleW : fInfo.width;
++        pi->activeHeight = sc ? fScaleH : fInfo.height;
+         return kIOReturnSuccess;
+     }
+     IOReturn getCurrentDisplayMode(IODisplayModeID *mode, IOIndex *depth) override {
+-        *mode = 1; *depth = 0; return kIOReturnSuccess;
++        *mode = fMode; *depth = 0; return kIOReturnSuccess;
+     }
+-    IOReturn getStartupDisplayMode(IODisplayModeID *mode, IOIndex *depth) override { return getCurrentDisplayMode(mode, depth); }
++    IOReturn getStartupDisplayMode(IODisplayModeID *mode, IOIndex *depth) override { *mode = 1; *depth = 0; return kIOReturnSuccess; }
+     /* without a timing, WindowServer shows the display at 0.00 Hz (seen with NMIntelFB) */
+     IOReturn getTimingInfoForDisplayMode(IODisplayModeID mode, IOTimingInformation *info) override {
+-        if (mode != 1 || !info) return kIOReturnUnsupportedMode;
++        if (!validMode(mode) || !info) return kIOReturnUnsupportedMode;
+         bzero(info, sizeof(*info));
+         info->appleTimingID = kIOTimingIDInvalid;
+         const nmx_fb_info &t = fInfo;
+@@ -1005,12 +1028,23 @@
+         d.verticalBlanking = t.vtotal - t.height;
+         d.verticalSyncOffset = t.vsync_start > t.height ? t.vsync_start - t.height : 0;
+         d.verticalSyncPulseWidth = t.vsync_end > t.vsync_start ? t.vsync_end - t.vsync_start : 0;
++        if (mode == 2) { d.horizontalScaled = fScaleW; d.verticalScaled = fScaleH; }   /* hx370 #99: same timing, scaled */
+         info->flags = kIODetailedTimingValid;
+         return kIOReturnSuccess;
+     }
+     IOReturn setDisplayMode(IODisplayModeID mode, IOIndex depth) override {
+         trace("setDisplayMode", mode, depth);
+-        return (mode == 1 && depth == 0) ? kIOReturnSuccess : kIOReturnUnsupported;
++        if (!validMode(mode) || depth != 0) return kIOReturnUnsupported;
++        if ((uint32_t)mode == fMode) return kIOReturnSuccess;
++        /* hx370 #99: switch the scan-out between the home buffer (1) and the scaled one (2) */
++        nmx_fb_info n = {};
++        int e;
++        { NmxEntry entry; if (entry.err) return kIOReturnNotReady; e = nmx_fb_scaled(fDev, mode == 2, fScaleW, fScaleH, &n); }
++        FBLOG("setDisplayMode %d: %s (%d), %ux%u pitch %u", (int)mode, e ? "FAILED" : "ok", e, n.width, n.height, n.pitch);
++        if (e) return kIOReturnNoResources;
++        if (mode == 2) fScaled = n;
++        fMode = (uint32_t)mode;
++        return kIOReturnSuccess;
+     }
+     IOItemCount getConnectionCount() override { return 1; }
+     bool hasDDCConnect(IOIndex idx) override { return idx == 0 && fDisplay.edid_size >= 128; }
