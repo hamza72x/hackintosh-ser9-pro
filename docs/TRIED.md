@@ -136,6 +136,10 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 
 | 89 | Bluetooth (AX200's USB half, 8087:0029; independent of the dead PCIe Wi-Fi): BlueToolFixup + IntelBluetoothFirmware + IntelBTPatcher enabled, itlwm stays off. Firmware uploads (device re-enumerates as rev 1), but bluetoothd aborts every 20 s (EXC_GUARD "Application Triggered Fault"), controller Off / BCM_4350C2 / firmware v0 | ✅ after NVRAM `bluetoothExternalDongleFailed`=<00> and `bluetoothInternalControllerInfo`=<00 x14> (the documented Intel-on-macOS-12+ entries): State On, firmware v256, bluetoothd stable; both now in the OpenCore config | pairing test pending (owner) |
 
+| 90 | Power settings for a machine that can't sleep (Modern Standby only, no `_S3`): Power Nap off, system sleep never. `pmset sleepnow` / the power button only turn the display off (0 sleep/wakes recorded), display sleep + wake keeps flipping frames on the GPU path | ✅ safe | "Sleep On Power Button" can't be changed on this macOS (pmset rejects it) and is harmless |
+| 91 | Daily-use polish on A2: OpenCore keeps the DEBUG binary but no per-boot log file (`Misc.Debug.Target` 67 -> 3), `AppleDebug`/`SysReport` off, `-v` removed from NVRAM boot-args | ✅ stress boot 1 clean | previous EFI kept as `EFI.bak-prepolish` on the ESP |
+| 92 | WindowServer's RADV shader cache stays empty: WindowServer runs with real uid 0 / effective uid 88, and Mesa's `disk_cache_enabled()` returns false for such processes (`__normal_user()`), so every WindowServer start recompiles every pipeline on its main thread (15.6 s on the first GPU start; the cause of the 40 s hang with #53) | patch prepared (skip the guard on macOS; the cache dir is WindowServer's own, 0700) | apply after the stress test |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).

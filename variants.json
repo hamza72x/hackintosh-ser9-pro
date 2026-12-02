@@ -115,7 +115,10 @@
       "label": "AUTO-TEST",
       "desc": "Automatic GPU test loop: SIP 0x0A43 (GA403WM's value: untrusted/unapproved kexts, unrestricted FS and NVRAM, unauthenticated root for the WindowServer /dev/dri sandbox rule), no #display (firmware framebuffer works without NMXGPU), boot-args owned by macOS NVRAM (one-shot nmxamd=1 set by me, cleared at every boot by local.hx370.gpu-oneshot), WdtArm.efi arms the FCH watchdog for 300 s at every boot, HX370WdtStop stops it at once on normal boots and after 150 s on GPU test boots, so a frozen test boot resets itself",
       "set": {
-        "Misc.Boot.LauncherOption": "Full"
+        "Misc.Boot.LauncherOption": "Full",
+        "Misc.Debug.Target": 3,
+        "Misc.Debug.AppleDebug": false,
+        "Misc.Debug.SysReport": false
       },
       "vfct_kext": true,
       "csr_active_config": "0xA43",
