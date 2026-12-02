@@ -55,7 +55,16 @@ the layer below passes, so a failure always points at one layer instead of "the 
 | 4 | RADV (Vulkan) creates a device | `vkEnumeratePhysicalDevices` count 1 | ✅ (TRIED #48) |
 | 5 | Metal plugin + translator | `mtlprobe` lists a device and its compute kernel returns correct numbers | ✅ PASS (TRIED #49) |
 | 6 | WindowServer draws through Metal | CoreDisplay without "Failed to create MetalDevice"; smooth desktop | ✅ zero-copy flips, owner confirmed (TRIED #59-64) |
-| 7 | Every boot, no test flags | `nmxamd=1` permanent; the modeset freeze fixed | 🔄 default with fallback installed (TRIED #65); modeset freeze still open |
+| 7 | Every boot, no test flags | `nmxamd=1` permanent; the modeset freeze fixed | ✅ 10/10 stress boots healthy (TRIED #100); deadlock (#93), VBIOS lookup (#97), WindowServer-before-framebuffer (#98) fixed, 330 s auto-recovery |
+| 8 | Daily-use display | 4K at 120 Hz, HiDPI looks-like 2560x1440 | ✅ `nmxmode=maxhz` (4:2:0, #95), scaled 5120x2880 mode through DC's scaler (#99) |
+
+## Status 2026-12-02 13:45 UTC+6
+
+Stable daily setup, verified by 10 unattended restarts (TRIED #100): GPU desktop at 4K 120 Hz (HDMI, YCbCr 4:2:0), HiDPI
+"looks like 2560x1440", CPU boost (Zen 5 cores 2.0 -> 5.1 GHz: CPPC + HX370Idle CC6 + Zen 5 core preference), Bluetooth,
+auto-login. Known minor: a pre-login WindowServer restart in ~2 boots of 10 (CoreDisplay copy-forward unsupported).
+Open: onboard Ethernet/Wi-Fi (cards die after configuration), shutdown restarts the machine (firmware SleepReset),
+Metal for apps (allow list), the rare shader-translation stall.
 
 ## Plan B and plan C
 
