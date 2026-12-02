@@ -1,5 +1,5 @@
 diff --git a/kexts/NVRM/accel/nvrm-accel.cpp b/kexts/NVRM/accel/nvrm-accel.cpp
-index d68fabb..f59ee96 100644
+index d68fabb..1d1f4ef 100644
 --- a/kexts/NVRM/accel/nvrm-accel.cpp
 +++ b/kexts/NVRM/accel/nvrm-accel.cpp
 @@ -46,6 +46,69 @@ extern "C" IOReturn nmx_drm_new_client(IOService *provider, task_t owningTask, v
@@ -118,7 +118,32 @@ index d68fabb..f59ee96 100644
          fDM = d;
          ALOG("newDisplayMachine -> %p", d); return d; }
      OSObject *newGLContext() APPLE_KEXT_OVERRIDE { NVGLContext *c = OSTypeAlloc(NVGLContext); ALOG("newGLContext -> %p", c); return c; }
-@@ -773,6 +846,18 @@ public:
+@@ -535,6 +608,24 @@ public:
+             fFBRegistered |= 1u << i;
+             gNvHeadsRegistered = fFBRegistered;
+ #endif
++            if (c == b + 2 && b + 1 < 16) {
++                /* hx370 #82: the family's own framebuffer sweep (another thread) can add a pipe for this framebuffer
++                 * in the same microsecond as our call: count b -> b+2, both slots driving this fb. The pipe never
++                 * armed and WindowServer crash-looped. Keep slot b, drop the duplicate (count put back, as the NULL-
++                 * pipe case below does); the dropped pipe object is what the family leaves behind on a good boot. */
++                uint8_t *dmx = (uint8_t *)fDM;
++                void *p0 = *(void *const volatile *)(dmx + 0x88 + 8 * b);
++                void *p1 = *(void *const volatile *)(dmx + 0x88 + 8 * (b + 1));
++                IOService *f0 = p0 ? *(IOService *const volatile *)((const uint8_t *)p0 + 0x98) : nullptr;
++                IOService *f1 = p1 ? *(IOService *const volatile *)((const uint8_t *)p1 + 0x98) : nullptr;
++                if (f0 == fb && f1 == fb) {
++                    *(volatile uint32_t *)(dmx + 0x108) = b + 1;
++                    hxStage("dup-pipe-dropped");
++                    ALOG("  %s: index %u -- count went %u -> %u, both pipes drive %s: kept pipe %u, dropped the duplicate",
++                         why, i, b, c, fb->getName(), b);
++                    c = b + 1;
++                }
++            }
+             if (c != b + 1) {
+                 ALOG("  %s: index %u -- count went %u -> %u; the family did not add it (already known, or the cap "
+                      "accel+0xcb0 = %u refused it). Stopping here so no later head takes this one's pipe number.",
+@@ -773,6 +864,18 @@ public:
                  return false;
              }
              ALOG("NMXGPU drives %04x:%04x - starting", pci->configRead16(0x00), pci->configRead16(0x02));
@@ -137,7 +162,7 @@ index d68fabb..f59ee96 100644
          }
  #else
          uint32_t gate = 0;
-@@ -789,10 +874,13 @@ public:
+@@ -789,10 +892,13 @@ public:
          }
  #endif
          ALOG("start(%s): calling IOGraphicsAccelerator2::start — the family's own bring-up", provider ? provider->getName() : "?");
@@ -151,7 +176,7 @@ index d68fabb..f59ee96 100644
              gAccel = this; gEnableAccel = &NVAccel::enableFromHook;
              for (unsigned i = 0; i < NV_CARRIERS; i++) {
                  IOAccelNVRMCarrier *c = OSTypeAlloc(IOAccelNVRMCarrier);
-@@ -805,7 +893,9 @@ public:
+@@ -805,7 +911,9 @@ public:
              { unsigned n = 0; for (unsigned i = 0; i < NV_CARRIERS; i++) if (fCarriers[i]) n++;
                ALOG("user-client carriers: %u of %u ready (each holds ~1019 clients before "
                     "IOService::attach starts sleeping)", n, (unsigned)NV_CARRIERS); }
@@ -161,7 +186,7 @@ index d68fabb..f59ee96 100644
              fPCI = OSDynamicCast(IOPCIDevice, provider);
              ALOG("display machine framebuffer count after the family sweep = %u", fDM ? fDM->getFramebufferCount() : 0xFFFFFFFFu);
              fRegLock = IOLockAlloc();
-@@ -825,6 +915,7 @@ public:
+@@ -825,6 +933,7 @@ public:
              // the family registered for it at run time. Boot-arg nmxaccel_gate=0 skips the check, =2 forces it off.
              const bool displayEnabled = getProperty("NMXDisplayPipeEnabled") != kOSBooleanFalse;
              const bool layoutOk = familyLayoutMatches();
@@ -169,7 +194,7 @@ index d68fabb..f59ee96 100644
              if (displayEnabled && fPCI && fPCI->configRead16(0) == 0x1002 && fRegLock && layoutOk) {
                  fNmxArmCall = thread_call_allocate(&NVAccel::nmxArm, this);
                  if (fNmxArmCall) fbm = serviceMatching("NMXAMDFB");
-@@ -836,6 +927,7 @@ public:
+@@ -836,6 +945,7 @@ public:
  #endif
              if (fbm) {
                  fFBNote = addMatchingNotification(gIOFirstPublishNotification, fbm, &NVAccel::fbPublished, this, nullptr, 0);
