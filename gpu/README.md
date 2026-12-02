@@ -1,13 +1,14 @@
 # Radeon 890M acceleration on macOS 26 Tahoe
 
 How to get a GPU-drawn desktop on a Ryzen AI 300 ("Strix Point") machine with the Radeon 890M, as done on a Beelink SER9
-Pro (HX 370). Status 2026-12-01 20:02 UTC+6, macOS 26.7.3, one 4K monitor on HDMI.
+Pro (HX 370). Status 2026-12-02 15:50 UTC+6, macOS 26.7.3, one 4K monitor (Gigabyte M32UC) on HDMI: 4K at 120 Hz, HiDPI
+"looks like 2560x1440", 10 of 10 unattended test boots healthy (TRIED #100).
 
 > [!WARNING]
-> This is experimental software stacked several layers deep, most of it written for one other laptop. It can freeze
-> the machine at boot (about 1 boot in 3 in our tests, see "Safety net"). Keep a USB stick with a working OpenCore,
-> read [docs/TRIED.md](../docs/TRIED.md) (65 numbered attempts) before changing anything, and don't run it on a
-> machine you can't afford to lose a day on.
+> This is experimental software stacked several layers deep, most of it written for one other laptop. Every boot that
+> goes wrong is caught by the safety net below (watchdog, 330 s restart, fallback to the normal desktop), but keep a USB
+> stick with a working OpenCore, read [docs/TRIED.md](../docs/TRIED.md) (100+ numbered attempts) before changing
+> anything, and never test a change to OpenCore itself (picker, drivers, theme) on the internal EFI (TRIED #101).
 
 ## What works and what doesn't
 
@@ -72,15 +73,18 @@ All `gpu/*.sh` commands run **on the Mac**, from a clone of this repo. They buil
 
 ### 1. OpenCore: variant A2
 
-On the Mac, build the two small kexts the config injects:
+On the Mac, build the small kexts the config injects:
 
 ```sh
 gpu/wdtstop/build.sh         # HX370WdtStop: stops the chipset watchdog OpenCore arms, except on GPU test boots
 gpu/bootfbguard/build.sh     # HX370BootFBGuard: keeps Apple's generic framebuffer off the 890M on GPU boots
+cpu/idle/build.sh            # HX370Idle: idle cores in CC6, Zen 5 cores first (CPU boost; inert until enabled)
+cpu/amdcppc.sh               # AmdCppc: CPPC on, so the Zen 5 cores boost to 5.1 GHz (read-only until enabled)
 ```
 
-Copy `gpu/wdtstop/out/HX370WdtStop.kext` and `gpu/bootfbguard/out/HX370BootFBGuard.kext` into `.cache/local-kexts/` of
-the clone you build the EFI with, put your VFCT at `hardware/acpi/VFCT`, then:
+Copy the four `.kext` bundles (`gpu/wdtstop/out/`, `gpu/bootfbguard/out/`, `cpu/idle/out/`, and AmdCppc from
+`~/develop`) into `.cache/local-kexts/` of the clone you build the EFI with, put your VFCT at `hardware/acpi/VFCT`,
+then:
 
 ```sh
 tools/build.py --variants          # -> build/variants/A2/EFI
@@ -95,11 +99,13 @@ one). What A2 changes from the base config:
 | boot-args | read from NVRAM, not the config | the safety net changes them between boots |
 | `HX370VFCT.kext` | generated from your VFCT | the fork reads the VBIOS from an `ACPI Tables` property Tahoe no longer publishes |
 | `WdtArm.efi` | 300 s | arms the AMD FCH watchdog at every boot (`efi/wdtarm/`) |
+| `HX370Idle`, `AmdCppc` | injected, inert | CPU boost, turned on at boot by the `cpu-perf` daemon (step 5) |
+| quiet boot | no `-v`, no OpenCore log file | daily use; the logs come back with `Misc.Debug.Target` 67 |
 
 Reboot into it, then set the boot-args once (AMFI off is required by the Metal plugin):
 
 ```sh
-sudo nvram boot-args="keepsyms=1 debug=0x100 amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0"
+sudo nvram boot-args="keepsyms=1 debug=0x100 amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 nmxmode=maxhz"
 ```
 
 ### 2. Build (about 30 minutes)
@@ -141,6 +147,18 @@ sysctl debug.nmxaccel_flip debug.nmxaccel_flip_latched debug.nmxaccel_flip_fallb
 cat /Library/HX370/gpu-default.log              # "GPU boot healthy at ... s"
 ```
 
+### 5. 4K at 120 Hz, HiDPI, CPU boost
+
+- **Refresh rate:** `nmxmode=maxhz` (in the boot-args above) picks the monitor's preferred size at its highest
+  refresh the link can carry: 4K120 as YCbCr 4:2:0 over HDMI 2.0 when the EDID lists it (TRIED #95). Without it you
+  get the EDID's preferred mode (4K60). `nmxmode=2560x1440@120` picks a size and refresh.
+- **HiDPI:** System Settings -> Displays shows "looks like 2560x1440" (a 5120x2880 mode scaled by the display engine,
+  TRIED #99). From a shell: `xcrun clang -framework CoreGraphics -framework CoreFoundation gpu/tools/dispmode.c -o
+  ~/develop/dispmode`, then `~/develop/dispmode 2560 1440 120 session` to try it until logout, without `session` to
+  keep it.
+- **CPU boost:** `gpu/boot-helpers.sh install` also installs `cpu-perf`, which turns on CPPC (Zen 5 cores 2.0 -> 5.1
+  GHz), CC6 idle and the Zen 5 core preference at every boot (TRIED #94). Check: `sysctl debug.hx370_idle_stats`.
+
 ## Safety net
 
 | Boot | What happens |
@@ -153,6 +171,10 @@ cat /Library/HX370/gpu-default.log              # "GPU boot healthy at ... s"
 > With FileVault on, every reboot waits for your password before macOS can read the disk, and none of the daemons above
 > run until then. The watchdog kext stops itself at 150 s once NMXGPU's framebuffer is up, so a boot waiting at the
 > password isn't reset; the "healthy" check and re-arming happen after you log in.
+
+**After an NVRAM reset** (stuck boots, a firmware reset): the boot-args and macOS's approval of the GPU drivers are
+gone, and every boot is the 1080p fallback. `sudo /Library/HX370/fix-gpu.sh` (`gpu/fix-gpu.sh`) puts the boot-args
+back, asks for the approval and says when to restart (TRIED #102).
 
 Turn the GPU off: `sudo touch /Library/HX370/gpu-default.off`, remove `nmxamd=1 hxtest=1` from `nvram boot-args`,
 reboot. Remove everything: `gpu/boot-helpers.sh uninstall`, `gpu/userland.sh uninstall`, `gpu/nmxgpu.sh uninstall`.

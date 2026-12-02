@@ -48,11 +48,35 @@ The first `build.py` creates `local/smbios.json` (serial, MLB, UUID; ROM = the R
 
 ## 4. After the install
 
-1. Copy `EFI/` from the stick to the macOS disk's EFI partition (`sudo diskutil mount disk0s1` on the target, then copy), or keep booting from the stick.
-2. Sound: if there's none, set `AUDIO_LAYOUT` in `tools/build.py` to 20, 23 or 28 and rebuild.
-3. When it's stable: `tools/build.py --release` (quiet boot, no log file) and copy the EFI again.
-4. Optional: map USB ports with USBToolBox (needs Windows or macOS) for correct port types and sleep power.
-5. **Display:** the installer stays at 1920x1080 (`UEFI → Output → Resolution`): the firmware framebuffer is drawn in software, and 3840x2160 makes the UI crawl. The GPU driver then sets the monitor's own mode from its EDID (4K60 over HDMI here): [gpu/README.md](../gpu/README.md).
+1. Copy `EFI/` from the stick to the macOS disk's EFI partition (`sudo diskutil mount disk0s1` on the target, then copy), or keep booting from the stick. **Keep the stick**: it is the way back if a change to the internal EFI ever stops the boot.
+2. **Display:** until the GPU setup is done, macOS stays at 1920x1080 (`UEFI → Output → Resolution`): the firmware framebuffer is drawn in software, and 3840x2160 makes the UI crawl.
+3. Optional: map USB ports with USBToolBox (needs Windows or macOS) for correct port types.
+
+## 5. The daily setup (GPU, 4K 120 Hz, HiDPI, CPU boost)
+
+Follow [gpu/README.md](../gpu/README.md) from step 1. In short, on the Mac with Xcode Command Line Tools:
+
+| Step | What | Where |
+|---|---|---|
+| 1 | Build the small kexts, put your VFCT in `hardware/acpi/`, build variant **A2**, install it on the EFI partition, set the boot-args | gpu/README "1. OpenCore: variant A2" |
+| 2 | Build NMXGPU, NMXAccel/NMXAGDC, firmware, RADV, the Metal plugin (~30 min) | "2. Build" |
+| 3 | Install them; **Allow** in System Settings → Privacy & Security; install the boot daemons (one automatic reboot) | "3. Install" |
+| 4 | First GPU boot, checks | "4. First GPU boot" |
+| 5 | 4K 120 Hz (`nmxmode=maxhz`), HiDPI "looks like 2560x1440", CPU boost (`cpu-perf`) | "5. 4K at 120 Hz, HiDPI, CPU boost" |
+
+Then, for a machine without a keyboard at the login window:
+
+- **Auto-login:** System Settings → Users & Groups → Automatically log in as. FileVault must be off; it can't be turned off once the GPU setup has broken the system seal, so do it first (or boot the sealed snapshot to change it).
+- **Power:** the machine can't sleep (Modern Standby only); `sudo pmset -a powernap 0 sleep 0`. Display sleep works.
+
+## 6. If it goes wrong later
+
+| Situation | Fix |
+|---|---|
+| Back on the 1080p screen, or a frozen low-res one, after stuck boots, a power cut or an NVRAM reset | `sudo /Library/HX370/fix-gpu.sh`: restores the boot-args, asks for the driver approval (**Allow**), says when to restart |
+| A GPU boot froze or showed no desktop | nothing: the safety net restarts it (watchdog within 5 min, or after 330 s with no desktop) and the next boot is the normal desktop; it tries the GPU again |
+| The internal EFI won't boot after a change | boot the USB stick (`F7`), copy a working `EFI` back (a backup sits next to it on the EFI partition when the scripts install one) |
+| Shut down, and it powers back on | known (firmware): switch off with the power button |
 
 ## Troubleshooting
 
