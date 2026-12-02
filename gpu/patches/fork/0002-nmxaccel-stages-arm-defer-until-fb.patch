@@ -1,5 +1,5 @@
 diff --git a/kexts/NVRM/accel/nvrm-accel.cpp b/kexts/NVRM/accel/nvrm-accel.cpp
-index d68fabb..55b2278 100644
+index d68fabb..f59ee96 100644
 --- a/kexts/NVRM/accel/nvrm-accel.cpp
 +++ b/kexts/NVRM/accel/nvrm-accel.cpp
 @@ -46,6 +46,69 @@ extern "C" IOReturn nmx_drm_new_client(IOService *provider, task_t owningTask, v
@@ -88,10 +88,15 @@ index d68fabb..55b2278 100644
          if (query != kIOReturnSuccess || !q.kva) {
              me->setProperty("NMXDisplayBindError", (unsigned long long)query, 32);
              ALOG("NMX display bind refused: query 0x%x after %u attempts", query, me->fNmxArmAttempts);
-@@ -337,9 +402,11 @@ public:
+@@ -337,9 +402,16 @@ public:
          caps->setObject("DisplayPipeSupported", kOSBooleanTrue);
          caps->setObject("TransactionsSupported", kOSBooleanTrue);
          me->setProperty("IOAccelDisplayPipeCapabilities", caps); caps->release();
++        /* hx370 #79: only one registration. Since the re-offer runs at once (#78), NMXAccel's start and its framebuffer
++         * publish notification can both get here within a millisecond; two registrations leave the family at count 2,
++         * the pipe is never armed and WindowServer aborts creating the display (crash loop). */
++        static volatile SInt32 hxRegfbOnce = 0;
++        if (!OSCompareAndSwap(0, 1, &hxRegfbOnce)) { hxStage("regfb-dup"); return; }
 +        hxStage("regfb");
          me->registerFramebufferLocked(1);
          if ((gNvHeadsPiped & 1) && gNvAccelArmed) {
@@ -100,7 +105,7 @@ index d68fabb..55b2278 100644
              me->setProperty("NMXAccelHeadless", kOSBooleanFalse);
              me->setProperty("NMXDisplayPipeArmed", kOSBooleanTrue);
              me->setProperty("NMXPresentationPath", "RADV-IOSurface-copy-to-DCN35");
-@@ -348,10 +415,11 @@ public:
+@@ -348,10 +420,11 @@ public:
      }
  #endif
      OSObject *newDisplayPipe() APPLE_KEXT_OVERRIDE {
@@ -113,7 +118,7 @@ index d68fabb..55b2278 100644
          fDM = d;
          ALOG("newDisplayMachine -> %p", d); return d; }
      OSObject *newGLContext() APPLE_KEXT_OVERRIDE { NVGLContext *c = OSTypeAlloc(NVGLContext); ALOG("newGLContext -> %p", c); return c; }
-@@ -773,6 +841,18 @@ public:
+@@ -773,6 +846,18 @@ public:
                  return false;
              }
              ALOG("NMXGPU drives %04x:%04x - starting", pci->configRead16(0x00), pci->configRead16(0x02));
@@ -132,7 +137,7 @@ index d68fabb..55b2278 100644
          }
  #else
          uint32_t gate = 0;
-@@ -789,10 +869,13 @@ public:
+@@ -789,10 +874,13 @@ public:
          }
  #endif
          ALOG("start(%s): calling IOGraphicsAccelerator2::start — the family's own bring-up", provider ? provider->getName() : "?");
@@ -146,7 +151,7 @@ index d68fabb..55b2278 100644
              gAccel = this; gEnableAccel = &NVAccel::enableFromHook;
              for (unsigned i = 0; i < NV_CARRIERS; i++) {
                  IOAccelNVRMCarrier *c = OSTypeAlloc(IOAccelNVRMCarrier);
-@@ -805,7 +888,9 @@ public:
+@@ -805,7 +893,9 @@ public:
              { unsigned n = 0; for (unsigned i = 0; i < NV_CARRIERS; i++) if (fCarriers[i]) n++;
                ALOG("user-client carriers: %u of %u ready (each holds ~1019 clients before "
                     "IOService::attach starts sleeping)", n, (unsigned)NV_CARRIERS); }
@@ -156,7 +161,7 @@ index d68fabb..55b2278 100644
              fPCI = OSDynamicCast(IOPCIDevice, provider);
              ALOG("display machine framebuffer count after the family sweep = %u", fDM ? fDM->getFramebufferCount() : 0xFFFFFFFFu);
              fRegLock = IOLockAlloc();
-@@ -825,6 +910,7 @@ public:
+@@ -825,6 +915,7 @@ public:
              // the family registered for it at run time. Boot-arg nmxaccel_gate=0 skips the check, =2 forces it off.
              const bool displayEnabled = getProperty("NMXDisplayPipeEnabled") != kOSBooleanFalse;
              const bool layoutOk = familyLayoutMatches();
@@ -164,7 +169,7 @@ index d68fabb..55b2278 100644
              if (displayEnabled && fPCI && fPCI->configRead16(0) == 0x1002 && fRegLock && layoutOk) {
                  fNmxArmCall = thread_call_allocate(&NVAccel::nmxArm, this);
                  if (fNmxArmCall) fbm = serviceMatching("NMXAMDFB");
-@@ -836,6 +922,7 @@ public:
+@@ -836,6 +927,7 @@ public:
  #endif
              if (fbm) {
                  fFBNote = addMatchingNotification(gIOFirstPublishNotification, fbm, &NVAccel::fbPublished, this, nullptr, 0);
