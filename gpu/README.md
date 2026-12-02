@@ -17,10 +17,10 @@ Pro (HX 370). Status 2026-12-01 20:02 UTC+6, macOS 26.7.3, one 4K monitor on HDM
 | ✅ | Metal compute for a test tool (`mtlprobe`: 1M-value kernel, 0 wrong) | Works |
 | ✅ | 3840x2160 at 60 Hz over HDMI, from the monitor's EDID | Works |
 | ✅ | GPU boot by default, falls back to a normal boot after a freeze, gives up after 3 failures in a row | Works |
-| ⚠️ | Boot freeze during NMXGPU's first 4K modeset | Intermittent (~2 in 6 boots); the watchdog resets it |
+| ⚠️ | Boot freeze during NMXGPU's first 4K modeset | Not seen since the start-order fixes; the watchdog resets it. A boot without a desktop after 330 s restarts itself (`gpu-default`) |
 | ⚠️ | First-time shaders in WindowServer | Translating a new shader can take seconds; once over 40 s WindowServer is killed (you get logged out). Translations are cached on disk, so it gets rarer |
 | ❌ | Metal for apps | Only WindowServer and `mtlprobe` get the GPU; apps use Apple's software renderer (allow list, see below) |
-| ❌ | Above 60 Hz at 4K | HDMI 2.1 FRL isn't in Linux's AMD driver; DisplayPort over USB-C is untested |
+| ⚠️ | Above 60 Hz at 4K | HDMI 2.1 FRL isn't in Linux's AMD driver; `nmxmode=3840x2160@120` asks for 4K120 as 4:2:0 over HDMI 2.0 (being tested); DisplayPort untested |
 | ❌ | Two monitors | Untested; the setup assumes one display |
 | ❌ | "Graphics" in About This Mac | Shows "Display 31 MB" (a label; the 890M shares system RAM) |
 
@@ -47,6 +47,8 @@ What this repo adds on top of the fork, for a desktop with an external monitor (
 |---|---|
 | `patches/fork/0003` NMXGPU owns any display it drives | It only owned the GA403WM laptop's internal 2880x1800 panel; an external monitor got no controller and no timing record, so WindowServer never presented (blank or frozen screen). TRIED #59 |
 | `patches/fork/0002` NMXAccel starts after NMXGPU's framebuffer is up | Starting during the first 4K modeset froze the machine. TRIED #43-44 |
+| `patches/fork/0005` NMXAccel takes the framebuffer's gate before registering its pipe | NMXAccel and Apple's GPUWrangler took the display machine's lock and the framebuffer gate in opposite orders while WindowServer started: a deadlock, no desktop (about 1 boot in 10). TRIED #93 |
+| `patches/fork/0006` boot-arg `nmxmode` | Picks another of the monitor's modes than the EDID's preferred one: `nmxmode=3840x2160@120` (4K120 over HDMI 2.0 as YCbCr 4:2:0 when the EDID allows it), `nmxmode=2560x1440@120`, `nmxmode=maxhz`. Modes the link can't carry aren't offered. TRIED #95 |
 | `bootfbguard/` (OpenCore kext) | Apple's generic framebuffer driver attached to the 890M next to NMXGPU's: phantom second display, desktop bound to the wrong one. Only active with `nmxamd=1`. TRIED #54-55 |
 | `patches/libdrm/0001` | NMXGPU's device nodes carry a sequence in their device number; libdrm misread it and RADV saw zero GPUs. TRIED #47-48 |
 | `patches/plugin/0001` | The plugin decodes Apple's shader bitcode with Apple's own LLVM (in macOS) when it ships none. TRIED #49 |
