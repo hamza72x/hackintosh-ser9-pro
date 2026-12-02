@@ -1,0 +1,12 @@
+# reboot stress test, 10 boots, started 2026-12-02 12:52 UTC+6
+1 12:57 gpu=1 verdict=[GPU boot healthy at 185 s: watchdog stop] stages=fb-gated,PIPE-ARMED, mode=[3840x2160 at 120.00 Hz] desktop=[bounds 2560x1440 px 5120x2880 120Hz ] cpu_perf=1 ws_crashes=0 autologin=1 flips=642 reset=[bit DoReset] dock=up
+2 13:02 gpu=1 verdict=[GPU boot healthy at 182 s: watchdog stop] stages=fb-gated,PIPE-ARMED, mode=[3840x2160 at 120.00 Hz] desktop=[bounds 2560x1440 px 5120x2880 120Hz ] cpu_perf=1 ws_crashes=0 autologin=1 flips=679 reset=[bit DoReset] dock=up
+3 13:07 gpu=1 verdict=[GPU boot healthy at 183 s: watchdog stop] stages=fb-gated,PIPE-ARMED, mode=[3840x2160 at 120.00 Hz] desktop=[bounds 2560x1440 px 5120x2880 120Hz ] cpu_perf=1 ws_crashes=0 autologin=1 flips=676 reset=[bit DoReset] dock=up
+4 13:11 gpu=1 verdict=[GPU boot healthy at 183 s: watchdog stop] stages=fb-gated,PIPE-ARMED, mode=[3840x2160 at 120.00 Hz] desktop=[bounds 2560x1440 px 5120x2880 120Hz ] cpu_perf=1 ws_crashes=1 autologin=2 flips=510 reset=[bit DoReset] dock=up
+5 13:16 gpu=1 verdict=[GPU boot healthy at 181 s: watchdog stop] stages=fb-gated,PIPE-ARMED, mode=[3840x2160 at 120.00 Hz] desktop=[bounds 2560x1440 px 5120x2880 120Hz ] cpu_perf=1 ws_crashes=0 autologin=1 flips=675 reset=[bit DoReset] dock=up
+6 13:21 gpu=1 verdict=[GPU boot healthy at 182 s: watchdog stop] stages=fb-gated,PIPE-ARMED, mode=[3840x2160 at 120.00 Hz] desktop=[bounds 2560x1440 px 5120x2880 120Hz ] cpu_perf=1 ws_crashes=0 autologin=1 flips=696 reset=[bit DoReset] dock=up
+7 13:25 gpu=1 verdict=[GPU boot healthy at 183 s: watchdog stop] stages=fb-gated,PIPE-ARMED, mode=[3840x2160 at 120.00 Hz] desktop=[bounds 2560x1440 px 5120x2880 120Hz ] cpu_perf=1 ws_crashes=0 autologin=1 flips=723 reset=[bit DoReset] dock=up
+8 13:30 gpu=1 verdict=[GPU boot healthy at 181 s: watchdog stop] stages=fb-gated,PIPE-ARMED, mode=[3840x2160 at 120.00 Hz] desktop=[bounds 2560x1440 px 5120x2880 120Hz ] cpu_perf=1 ws_crashes=0 autologin=1 flips=622 reset=[bit DoReset] dock=up
+9 13:35 gpu=1 verdict=[GPU boot healthy at 181 s: watchdog stop] stages=fb-gated,PIPE-ARMED, mode=[3840x2160 at 120.00 Hz] desktop=[bounds 2560x1440 px 5120x2880 120Hz ] cpu_perf=1 ws_crashes=1 autologin=2 flips=464 reset=[bit DoReset] dock=up
+10 13:40 gpu=1 verdict=[GPU boot healthy at 180 s: watchdog stop] stages=fb-gated,PIPE-ARMED, mode=[3840x2160 at 120.00 Hz] desktop=[bounds 2560x1440 px 5120x2880 120Hz ] cpu_perf=1 ws_crashes=0 autologin=1 flips=622 reset=[bit DoReset] dock=up
+# done 13:40 UTC+6

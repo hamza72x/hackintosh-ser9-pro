@@ -1,0 +1,3 @@
+# reboot stress test, 10 boots, started 2026-12-02 08:52 UTC+6
+1 08:56 gpu=1 verdict=[GPU boot healthy at 181 s: watchdog stop] stages=dup-pipe-dropped,PIPE-ARMED, ws_crashes=0 autologin=1 flips=1198 reset=[bit DoReset] dock=up
+2 09:00 gpu=1 verdict=[GPU boot healthy at 182 s: watchdog stop] stages=dup-pipe-dropped,PIPE-ARMED, ws_crashes=0 autologin=1 flips=1074 reset=[bit DoReset] dock=up
