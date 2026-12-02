@@ -201,6 +201,7 @@ sleep 90
 $NV -d hx-idle-try
 log "CPPC rc $c/$e, CC6 idle rc $i, core preference rc $p: $($SC -n debug.hx370_idle_stats 2>/dev/null)"
 EOS
+  sudo install -m 755 "$(cd "$(dirname "$0")" && pwd)/fix-gpu.sh" "$D/fix-gpu.sh"   # owner's recovery after an NVRAM reset
   sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh" "$D/wdt-pet.sh" "$D/ws-after-pipe.sh" "$D/nmx-flip.sh" "$D/gpu-default.sh" "$D/cpu-perf.sh"
   for name in ${HX_DAEMONS:-ws-sandbox-dri gpu-oneshot wdt-pet nmx-flip gpu-default cpu-perf}; do
     sudo tee "$LD/local.hx370.$name.plist" >/dev/null <<EOP

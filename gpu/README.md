@@ -161,6 +161,7 @@ reboot. Remove everything: `gpu/boot-helpers.sh uninstall`, `gpu/userland.sh uni
 
 | Symptom | Cause, fix |
 |---|---|
+| Back on the 1080p screen (or a frozen low-res one) after stuck boots or an NVRAM reset | An NVRAM reset clears the boot-args and macOS's approval of the GPU drivers (it rebuilds its driver collection without them). `sudo /Library/HX370/fix-gpu.sh` (`gpu/fix-gpu.sh`): restores the boot-args, asks for the approval (System Settings -> Privacy & Security -> Allow), says when to restart. TRIED #102 |
 | Black screen during boot, resets after ~5 min | The intermittent modeset freeze; the next boot is normal. Breadcrumbs: `nvram nmxgpu-stage nmxaccel-stage` |
 | Two displays, one of them 1080p and invisible | `HX370BootFBGuard` not loaded: check the OpenCore config and `kmutil showloaded \| grep BootFBGuard` |
 | Blank or frozen desktop, cursor moves | `sysctl debug.nmxaccel_pipe_perform` stays 0: NMXGPU doesn't own the display (patch `fork/0003` missing). Stays above 0 but the screen is stale or slow: flips are off, `sudo sysctl -w debug.nmxaccel_flip=1` |
