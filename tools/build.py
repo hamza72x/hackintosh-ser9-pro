@@ -271,8 +271,9 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
     # IOPCIFamily uses _PR0/_PR3 ("acpi-pci-pm"), and both cards came up with unreadable config
     # space (empty "Capability Offsets", no MSI): LucyRTL8125 failed to start, itlwm didn't probe.
     # Renaming _PR0/_PR3 in just these two tables keeps both slots powered, as Linux does.
-    def acpi_rename(table_id: bytes, length: int, old: bytes, new: bytes, comment: str) -> dict:
-        return {"Comment": comment, "Enabled": True, "Count": 1, "Find": old, "Replace": new,
+    def acpi_rename(table_id: bytes, length: int, old: bytes, new: bytes, comment: str, count: int = 1) -> dict:
+        # count 0 = every occurrence in the table
+        return {"Comment": comment, "Enabled": True, "Count": count, "Find": old, "Replace": new,
                 "Limit": 0, "Mask": b"", "ReplaceMask": b"", "Skip": 0, "OemTableId": table_id.ljust(8, b"\0"),
                 "TableLength": length, "TableSignature": b"SSDT", "Base": "", "BaseSkip": 0}
     c["ACPI"]["Patch"] = [
@@ -284,8 +285,8 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
         # (_PRW {0x19/0x1A, 4}) and macOS arms their PME at shutdown; a USB device (Ethernet adapter, keyboard) then
         # powers the board back on. Without _PRW they can't wake the machine. Sleep doesn't work here anyway (the
         # firmware is Modern Standby only), so nothing is lost. Also renames the "_PRW" in the tables' debug strings.
-        acpi_rename(b"INTGPPC_", 38699, b"_PRW", b"XPRW", "XHC0/XHC3/XHC4 + USB4 NHI0/NHI1: no wake from off"),
-        acpi_rename(b"INTGPPA_", 17928, b"_PRW", b"XPRW", "XHC1: no wake from off"),
+        acpi_rename(b"INTGPPC_", 38699, b"_PRW", b"XPRW", "XHC0/XHC3/XHC4 + USB4 NHI0/NHI1: no wake from off", 0),
+        acpi_rename(b"INTGPPA_", 17928, b"_PRW", b"XPRW", "XHC1: no wake from off", 0),
     ]
     for k in c["ACPI"]["Quirks"]:
         if isinstance(c["ACPI"]["Quirks"][k], bool):

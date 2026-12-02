@@ -124,6 +124,9 @@ One line per attempt: what, result, and what not to repeat. Times are UTC+6. Det
 
 | 82 | WindowServer crash loop again on the next GPU boot (8 aborts), with only one `regfb` | real cause: when NMXAccel starts, the accelerator family runs its own initial framebuffer sweep on another thread; since #78 our `found_framebuffer` runs in the same microsecond, both add a pipe for NMXAMDFB (count 0 -> 2), NMXAccel's walk stops ("the family did not add it"), the pipe never arms. On good boots the family's pipe came just after ours and was rejected as already known. Fix: if count went b -> b+2 and both slots drive this framebuffer, keep slot b and put the count back (stage `dup-pipe-dropped`) | built, needs the Allow click | the 1 s delay of #44 had hidden this race |
 
+| 83 | Shutdown->restart, isolating: (a) `_PRW` renames, first with Count 1 (OpenCore "replaced 1 of 1", a bug in our helper), then all occurrences (19 + 2 replaced); (b) one boot with `WdtArm.efi` removed (variant NW, GPU off) | ❌ both still power back on ~65-75 s after `shutdown -h` | not USB wake, not our watchdog. Next: tell "never powers off" (reset) from "powers off then wakes" by watching the power LED/fan; then the macOS ACPI shutdown path |
+| 82b | Two more GPU boots with the duplicate-pipe fix (17:04, 17:13 Mac time) | ✅ clean: pipe armed, no WindowServer crash, auto-login held (the race itself didn't occur, so `dup-pipe-dropped` still unexercised) | |
+
 ## Next
 
 - ~~Rebuild the AuxKC with NMXGPU only~~ done (#29).

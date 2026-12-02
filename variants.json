@@ -146,6 +146,41 @@
           }
         }
       }
+    },
+    "NW": {
+      "label": "NO-WDT",
+      "desc": "Automatic GPU test loop: SIP 0x0A43 (GA403WM's value: untrusted/unapproved kexts, unrestricted FS and NVRAM, unauthenticated root for the WindowServer /dev/dri sandbox rule), no #display (firmware framebuffer works without NMXGPU), boot-args owned by macOS NVRAM (one-shot nmxamd=1 set by me, cleared at every boot by local.hx370.gpu-oneshot), WdtArm.efi arms the FCH watchdog for 300 s at every boot, HX370WdtStop stops it at once on normal boots and after 150 s on GPU test boots, so a frozen test boot resets itself",
+      "set": {
+        "Misc.Boot.LauncherOption": "Full"
+      },
+      "vfct_kext": true,
+      "csr_active_config": "0xA43",
+      "boot_args_from_nvram": true,
+      "local_kexts": [
+        {
+          "path": ".cache/local-kexts/HX370WdtStop.kext",
+          "min": "21.0.0",
+          "comment": "Stops the FCH watchdog on normal boots; on GPU test boots (hxtest=1) stops it at 150 s once NMXGPU's framebuffer is up, and lets local.hx370.wdt-pet restart it meanwhile"
+        },
+        {
+          "path": ".cache/local-kexts/HX370BootFBGuard.kext",
+          "min": "21.0.0",
+          "comment": "GPU boots (nmxamd=1): keeps the generic boot framebuffer off the 890M (gpu/bootfbguard)"
+        },
+        {
+          "path": ".cache/local-kexts/AmdCppc.kext",
+          "min": "21.0.0",
+          "comment": "Strix Point CPPC control (cpu/amdcppc.sh); read-only until sysctl debug.amdcppc.* is written"
+        }
+      ],
+      "device_properties": {
+        "PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x0)": {
+          "model": "AMD Radeon 890M",
+          "VRAM,totalMB": {
+            "hex": "00020000"
+          }
+        }
+      }
     }
   }
 }
