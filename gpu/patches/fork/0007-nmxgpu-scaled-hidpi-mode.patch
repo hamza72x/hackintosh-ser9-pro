@@ -1,6 +1,14 @@
 --- a/gpu-port/xkpi/override/src/nmx_fb_bridge.c
 +++ b/gpu-port/xkpi/override/src/nmx_fb_bridge.c
-@@ -736,6 +736,129 @@
+@@ -472,6 +472,7 @@
+ #include <drm/drm_modeset_lock.h>
+ #include "drm_crtc_internal.h"
+ #include "amdgpu.h"
++#include "dc.h"                 /* hx370 #99: dc->debug.max_downscale_src_width */
+ 
+ #define FLIP_R_OK          0
+ #define FLIP_R_UNSUPPORTED 0xe00002c7u
+@@ -736,6 +737,140 @@
      return flip.nbuf > 1 ? FLIP_R_OK : FLIP_R_ERROR;
  }
  
@@ -77,6 +85,17 @@
 +        fb = flip.drmfb[0];
 +        sw = flip.nfb->info.width;
 +        sh = flip.nfb->info.height;
++    }
++    if (on) {
++        /* DCN 3.5's debug defaults cap a downscale's source at 4096 pixels wide ("upto true 4k"): wider, and the tap
++         * calculation gives up (dcn30_dpp / dc_spl get_optimal_number_of_taps) and the commit fails with -EINVAL.
++         * A soft cap: the line-buffer check that follows it in the same function still has to pass. */
++        struct dc *dc = flip_adev(flip.nfb)->dm.dc;
++
++        if (dc && dc->debug.max_downscale_src_width && dc->debug.max_downscale_src_width < (int)sw) {
++            printf("NMX scaled: DC downscale source cap %d -> %u\n", dc->debug.max_downscale_src_width, sw);
++            dc->debug.max_downscale_src_width = (int)sw;
++        }
 +    }
 +    drm_modeset_acquire_init(&ctx, 0);
 +    state = drm_atomic_state_alloc(flip.nfb->client.dev);
@@ -168,20 +187,30 @@
          __atomic_store_n(&fCurLastAt, mach_absolute_time(), __ATOMIC_RELAXED);
          if (e == 0) {
              if (img) fCurDone = seq;
-@@ -774,6 +787,12 @@
+@@ -774,6 +787,22 @@
          fDev = dev;
          fInfo = info;
          nmx_fb_get_display_info(dev, &fDisplay);
 +        {
-+            int sc = 1;
-+            PE_parse_boot_argn("nmxscale", &sc, sizeof sc);
-+            const uint32_t w = (info.width * 4 / 3 + 15) & ~15u, h = info.height * 4 / 3;
-+            if (sc && info.width >= 3000 && w <= 6144 && h <= 4096 && !fDisplay.internal) { fScaleW = w; fScaleH = h; }
++            /* nmxscale=0: no scaled mode; nmxscale=WxH: that size instead of 4/3 of the panel (read as a string: a value
++             * that starts with a digit would be parsed as a number) */
++            uint32_t w = (info.width * 4 / 3 + 15) & ~15u, h = info.height * 4 / 3;
++            bool sc = info.width >= 3000;
++            char v[24] = {};
++            if (PE_parse_boot_arg_str("nmxscale", v, sizeof v)) {
++                const char *c = v;
++                uint32_t a = 0, b = 0;
++                while (*c >= '0' && *c <= '9') a = a * 10 + (uint32_t)(*c++ - '0');
++                if (*c == 'x') { c++; while (*c >= '0' && *c <= '9') b = b * 10 + (uint32_t)(*c++ - '0'); }
++                if (a == 0) sc = false;
++                else if (b && !*c) { w = (a + 15) & ~15u; h = b; sc = true; }
++            }
++            if (sc && w > info.width && h > info.height && w <= 6144 && h <= 4096 && !fDisplay.internal) { fScaleW = w; fScaleH = h; }
 +        }
          if (info.pclk_khz && info.htotal && info.vtotal) {
              uint64_t mhz = (uint64_t)info.pclk_khz * 1000000ull / ((uint64_t)info.htotal * info.vtotal);   /* milli-Hz */
              if (mhz >= 20000 && mhz <= 500000) {
-@@ -917,21 +936,22 @@
+@@ -917,21 +946,22 @@
          if (fn && fn->isEqualTo(NVRM_VRAM_FN_SCANOUT)) {
              NVRMVramRequest *r = static_cast<NVRMVramRequest *>(p1);
              if (!r || r->version != NVRM_VRAM_ABI_VERSION) { trace("scanout bad ABI"); return kIOReturnBadArgument; }
@@ -212,7 +241,7 @@
              return kIOReturnSuccess;
          }
          /* ga403wm Step98/99: the NMXAccel page-flip API (nmx_fb_bridge.c) */
-@@ -948,20 +968,22 @@
+@@ -948,20 +978,22 @@
      bool isConsoleDevice() override { trace("isConsoleDevice", fBeside ? 0 : 1); return !fBeside; }
      IODeviceMemory *getApertureRange(IOPixelAperture aperture) override {
          if (aperture != kIOFBSystemAperture) return nullptr;
@@ -244,7 +273,7 @@
          info->imageWidth = fDisplay.width_mm <= 65535 ? (UInt16)fDisplay.width_mm : 0;
          info->imageHeight = fDisplay.height_mm <= 65535 ? (UInt16)fDisplay.height_mm : 0;
          return kIOReturnSuccess;
-@@ -969,9 +991,10 @@
+@@ -969,9 +1001,10 @@
      UInt64 getPixelFormatsForDisplayMode(IODisplayModeID, IOIndex) override { return 0; }
      IOReturn getPixelInformation(IODisplayModeID mode, IOIndex depth, IOPixelAperture aperture,
                                   IOPixelInformation *pi) override {
@@ -257,7 +286,7 @@
          pi->bitsPerPixel = 32;
          pi->pixelType = kIORGBDirectPixels;
          pi->componentCount = 3;
-@@ -980,17 +1003,17 @@
+@@ -980,17 +1013,17 @@
          pi->componentMasks[1] = 0x0000FF00;
          pi->componentMasks[2] = 0x000000FF;
          strlcpy(pi->pixelFormat, IO32BitDirectPixels, sizeof(pi->pixelFormat));
@@ -280,7 +309,7 @@
          bzero(info, sizeof(*info));
          info->appleTimingID = kIOTimingIDInvalid;
          const nmx_fb_info &t = fInfo;
-@@ -1005,12 +1028,23 @@
+@@ -1005,12 +1038,23 @@
          d.verticalBlanking = t.vtotal - t.height;
          d.verticalSyncOffset = t.vsync_start > t.height ? t.vsync_start - t.height : 0;
          d.verticalSyncPulseWidth = t.vsync_end > t.vsync_start ? t.vsync_end - t.vsync_start : 0;
