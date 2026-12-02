@@ -12,7 +12,7 @@ GPU-accelerated 4K desktop on the Radeon 890M** (experimental; see [gpu/README.m
 | ✅ | Boot and install (OpenCore 1.0.8, AMD_Vanilla, SMBIOS `MacPro7,1`) | Works, from USB and from the internal disk |
 | ✅ | 24 threads, 32 GB RAM | Works |
 | ✅ | USB (keyboard, mouse, storage) | Works (`ItlXhciKick` fixes the Strix xHCI interrupt) |
-| ✅ | Radeon 890M: 4K desktop drawn by the GPU, Metal | **Experimental**: [gpu/README.md](gpu/README.md) |
+| ✅ | Radeon 890M: GPU-drawn desktop, 4K at 120 Hz, HiDPI "looks like 2560x1440" | **Experimental**: [gpu/README.md](gpu/README.md) |
 | ✅ | Network over a USB-C Ethernet adapter | Works |
 | ✅ | CPU boost | Zen 5 cores to 5.1 GHz, Zen 5c to 3.3 GHz (AmdCppc CPPC + `cpu/idle` HX370Idle, TRIED #94); macOS still shows "2 GHz" |
 | ❌ | Onboard 2.5 GbE (RTL8125) and Wi-Fi (Intel AX200) | Not yet: their PCI config space reads back empty under Tahoe (`logs/NOTES.md`) |

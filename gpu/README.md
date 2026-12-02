@@ -21,6 +21,7 @@ Pro (HX 370). Status 2026-12-01 20:02 UTC+6, macOS 26.7.3, one 4K monitor on HDM
 | ⚠️ | First-time shaders in WindowServer | Translating a new shader can take seconds; once over 40 s WindowServer is killed (you get logged out). Translations are cached on disk, so it gets rarer |
 | ❌ | Metal for apps | Only WindowServer and `mtlprobe` get the GPU; apps use Apple's software renderer (allow list, see below) |
 | ✅ | 4K at 120 Hz over HDMI | boot-arg `nmxmode=maxhz`: 4K120 sent as YCbCr 4:2:0 (fits HDMI 2.0), when the monitor's EDID lists it as 4:2:0. HDMI 2.1 FRL (full-colour 4K120) isn't in Linux's AMD driver |
+| ✅ | HiDPI "looks like 2560x1440" | `patches/fork/0007`: a 5120x2880 mode the display engine scales into the panel's timing; pick it in System Settings -> Displays (or `gpu/tools/dispmode 2560 1440 120`). `nmxscale=WxH` picks another size, `nmxscale=0` hides it |
 | ❌ | Two monitors | Untested; the setup assumes one display |
 | ❌ | "Graphics" in About This Mac | Shows "Display 31 MB" (a label; the 890M shares system RAM) |
 
