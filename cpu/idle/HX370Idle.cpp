@@ -15,7 +15,8 @@
 //   sysctl -w debug.hx370_idle_wdt=300   arm the chipset watchdog (reset after 300 s unless petted/stopped) first
 //   sysctl -w debug.hx370_idle=1         register (once, can't be undone: xnu exports no unregister) and use CC6
 //   sysctl -w debug.hx370_idle=0         back to HLT inside our MachineIdle
-//   sysctl debug.hx370_idle_stats        CC6 / HLT entries
+//   sysctl -w debug.hx370_idle_prefer=1  hint the scheduler to idle Zen 5 cores first (pmChooseCPU)
+//   sysctl debug.hx370_idle_stats        CC6 / HLT entries, hints steered
 #include <IOKit/IOService.h>
 #include <IOKit/IOLib.h>
 #include <IOKit/IOMemoryDescriptor.h>
@@ -38,12 +39,24 @@ static bool gRegistered = false;
 static uint16_t gPort = 0;
 static uint64_t gMinNs = 200000;         // idles shorter than this (last time on this CPU) use HLT
 static uint64_t gLast[MAXCPU], gCc6[MAXCPU], gHlt[MAXCPU];
+// per CPU, one cache line each (written on every idle entry/exit by its own CPU only)
+struct alignas(64) HxCpu { volatile uint8_t idle; uint8_t perf; };   // perf: CPPC highest performance (0 = not read yet)
+static HxCpu gCpu[MAXCPU];
+static volatile int gPrefer = 0;          // debug.hx370_idle_prefer: steer new work to idle full cores
+static uint64_t gSteered;
 static uint64_t gBusDelay, gIntDelay;
 
 static uint64_t hxMachineIdle(uint64_t)
 {
     int cpu = cpu_number();
     if ((unsigned)cpu >= MAXCPU) cpu = MAXCPU - 1;
+    if (__builtin_expect(gCpu[cpu].perf == 0, 0)) {
+        uint32_t lo, hi;   // MSR C001_02B0 CPPC_CAP1, bits 31:24 highest performance (202-208 Zen 5, 125 Zen 5c)
+        __asm__ volatile("rdmsr" : "=a"(lo), "=d"(hi) : "c"(0xC00102B0u));
+        uint8_t hp = (uint8_t)(lo >> 24);
+        gCpu[cpu].perf = hp ? hp : 1;
+    }
+    gCpu[cpu].idle = 1;
     uint64_t t0 = mach_absolute_time();
     if (gMode == 1 && gLast[cpu] >= gMinNs) {
         uint8_t v;
@@ -56,8 +69,30 @@ static uint64_t hxMachineIdle(uint64_t)
         __asm__ volatile("sti\n\thlt\n\tcli" ::: "memory");
         gHlt[cpu]++;
     }
+    gCpu[cpu].idle = 0;
     gLast[cpu] = mach_absolute_time() - t0;
     return 0;
+}
+
+// pmChooseCPU: the scheduler's hint (machine_choose_processor, used when the hinted CPU is idle). macOS treats all 24
+// threads alike, so a single busy thread ran on a 3.3 GHz Zen 5c core about 2 times in 3 instead of a 5.1 GHz Zen 5
+// one (TRIED #94). Prefer the idle CPU with the highest CPPC performance; keep the scheduler's own pick when it is
+// already an idle full-speed CPU (cache affinity). Runs under scheduler locks: reads only, never blocks.
+static int hxChooseCPU(int start, int end, int pref)
+{
+    if (!gPrefer) return pref;
+    if (start < 0 || end < start) { start = 0; end = MAXCPU - 1; }
+    if (end >= MAXCPU) end = MAXCPU - 1;
+    uint8_t top = 0;
+    for (int i = start; i <= end; i++) if (gCpu[i].perf > top) top = gCpu[i].perf;
+    if (pref >= 0 && pref < MAXCPU && gCpu[pref].idle && gCpu[pref].perf + 8 >= top) return pref;
+    int best = -1; uint8_t bp = 0;
+    for (int i = start; i <= end; i++)
+        if (gCpu[i].idle && gCpu[i].perf > bp) { bp = gCpu[i].perf; best = i; }
+    if (best < 0) return pref;
+    if (pref >= 0 && pref < MAXCPU && gCpu[pref].idle && gCpu[pref].perf >= bp) return pref;   // nothing faster
+    gSteered++;
+    return best;
 }
 // without these, machine_idle() re-applies an early ml_set_maxbusdelay() value on every idle
 static void hxSetBus(uint64_t t) { gBusDelay = t; }
@@ -80,6 +115,7 @@ static bool hxRegister()
     gDispatch[2] = (uint64_t)&hxMachineIdle;
     gDispatch[11] = (uint64_t)&hxSetBus; gDispatch[12] = (uint64_t)&hxGetBus;
     gDispatch[13] = (uint64_t)&hxSetInt; gDispatch[14] = (uint64_t)&hxGetInt;
+    gDispatch[23] = (uint64_t)&hxChooseCPU;   // pmChooseCPU; inert until debug.hx370_idle_prefer=1
     pmKextRegister(PM_DISPATCH_VERSION, gDispatch, gCallbacks);
     void (*initComplete)(void) = (void (*)(void))gCallbacks[2];
     if (initComplete) initComplete();    // sets pmInitDone: machine_idle() starts calling hxMachineIdle
@@ -114,12 +150,25 @@ static int hxMinHandler SYSCTL_HANDLER_ARGS
 SYSCTL_PROC(_debug, OID_AUTO, hx370_idle_min_us, CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_LOCKED, nullptr, 0, hxMinHandler, "I",
             "HX370: an idle shorter than this (previous one on the same CPU) uses HLT");
 
+static int hxPreferHandler SYSCTL_HANDLER_ARGS
+{
+    int v = gPrefer;
+    int err = sysctl_handle_int(oidp, &v, 0, req);
+    if (err || !req->newptr) return err;
+    if (v != 0 && v != 1) return EINVAL;
+    if (v == 1 && !gRegistered) return ENODEV;   // needs debug.hx370_idle=1 first (the idle flags come from MachineIdle)
+    gPrefer = v;
+    return 0;
+}
+SYSCTL_PROC(_debug, OID_AUTO, hx370_idle_prefer, CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_LOCKED, nullptr, 0, hxPreferHandler, "I",
+            "HX370: 1 = hint the scheduler to idle full-speed (Zen 5) cores first");
+
 static int hxStatsHandler SYSCTL_HANDLER_ARGS
 {
-    char buf[128]; uint64_t c = 0, h = 0;
+    char buf[160]; uint64_t c = 0, h = 0;
     for (int i = 0; i < MAXCPU; i++) { c += gCc6[i]; h += gHlt[i]; }
-    snprintf(buf, sizeof(buf), "registered=%d mode=%d port=0x%x cc6=%llu hlt=%llu", gRegistered, gMode, gPort,
-             (unsigned long long)c, (unsigned long long)h);
+    snprintf(buf, sizeof(buf), "registered=%d mode=%d port=0x%x cc6=%llu hlt=%llu prefer=%d steered=%llu", gRegistered,
+             gMode, gPort, (unsigned long long)c, (unsigned long long)h, gPrefer, (unsigned long long)gSteered);
     return sysctl_handle_string(oidp, buf, 0, req);
 }
 SYSCTL_PROC(_debug, OID_AUTO, hx370_idle_stats, CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_LOCKED, nullptr, 0, hxStatsHandler, "A",
@@ -177,6 +226,7 @@ bool HX370Idle::start(IOService *provider)
     sysctl_register_oid(&sysctl__debug_hx370_idle);
     sysctl_register_oid(&sysctl__debug_hx370_idle_min_us);
     sysctl_register_oid(&sysctl__debug_hx370_idle_stats);
+    sysctl_register_oid(&sysctl__debug_hx370_idle_prefer);
     sysctl_register_oid(&sysctl__debug_hx370_idle_wdt);
     gSysctls = true;
     retain();    // once registered, the kernel calls into this kext forever: never let it unload
@@ -189,6 +239,7 @@ void HX370Idle::stop(IOService *provider)
         sysctl_unregister_oid(&sysctl__debug_hx370_idle);
         sysctl_unregister_oid(&sysctl__debug_hx370_idle_min_us);
         sysctl_unregister_oid(&sysctl__debug_hx370_idle_stats);
+    sysctl_unregister_oid(&sysctl__debug_hx370_idle_prefer);
         sysctl_unregister_oid(&sysctl__debug_hx370_idle_wdt);
         gSysctls = false;
     }

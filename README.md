@@ -14,7 +14,7 @@ GPU-accelerated 4K desktop on the Radeon 890M** (experimental; see [gpu/README.m
 | ✅ | USB (keyboard, mouse, storage) | Works (`ItlXhciKick` fixes the Strix xHCI interrupt) |
 | ✅ | Radeon 890M: 4K desktop drawn by the GPU, Metal | **Experimental**: [gpu/README.md](gpu/README.md) |
 | ✅ | Network over a USB-C Ethernet adapter | Works |
-| ⚠️ | CPU clock | Fixed at ~3.2 GHz (no CPPC driver yet); macOS shows "2 GHz" |
+| ✅ | CPU boost | Zen 5 cores to 5.1 GHz, Zen 5c to 3.3 GHz (AmdCppc CPPC + `cpu/idle` HX370Idle, TRIED #94); macOS still shows "2 GHz" |
 | ❌ | Onboard 2.5 GbE (RTL8125) and Wi-Fi (Intel AX200) | Not yet: their PCI config space reads back empty under Tahoe (`logs/NOTES.md`) |
 | ✅ | Bluetooth (Intel AX200, USB) | On (IntelBluetoothFirmware + BlueToolFixup; TRIED #89) |
 | ❓ | Audio (AppleALC, Conexant) | Not verified |

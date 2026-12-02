@@ -1,0 +1,115 @@
+--- a/gpu-port/xkpi/override/src/nmx_fb_bridge.c
++++ b/gpu-port/xkpi/override/src/nmx_fb_bridge.c
+@@ -131,6 +131,71 @@
+ 
+ /* a monitor plugged or unplugged: probe again and put the panel back on the same buffer */
+ static void cur_rearm(const char *why);     /* hardware cursor (end of file) */
++
++/*
++ * hx370 (TRIED #94): boot-arg nmxmode picks another of the connector's modes than the EDID's preferred one.
++ *   nmxmode=2560x1440@120   that size, at the highest refresh not above 120 Hz
++ *   nmxmode=maxhz           the preferred size at its highest refresh
++ * Only modes the driver validated for this link are in conn->modes (amdgpu prunes what the link can't carry, e.g.
++ * 4K above 60 Hz over HDMI 2.0), so a wrong value falls back to the preferred mode. limit_w/limit_h (0: none) keep a
++ * re-probe at the existing buffer's size. Caller holds client->modeset_mutex (same order as the probe: then
++ * mode_config.mutex).
++ */
++int nmx_xnu_bootarg_str(const char *name, char *buf, size_t len);
++static unsigned mode_hz(const struct drm_display_mode *m)
++{
++    u64 t = (u64)m->htotal * m->vtotal;
++    return t ? (unsigned)(((u64)m->clock * 1000 + t / 2) / t) : 0;
++}
++static unsigned parse_uint(const char **p)
++{
++    unsigned v = 0;
++    while (**p >= '0' && **p <= '9') v = v * 10 + (unsigned)(*(*p)++ - '0');
++    return v;
++}
++static void bridge_pick_mode(struct drm_device *drm, struct drm_mode_set *ms, unsigned limit_w, unsigned limit_h)
++{
++    char want[32];
++    const char *q = want;
++    unsigned w, h, r, best_hz = 0;
++    struct drm_connector *conn = ms != NULL ? modeset_connector(ms) : NULL;
++    struct drm_display_mode *m, *pick = NULL, *dup = NULL;
++
++    if (ms == NULL || ms->mode == NULL || conn == NULL || !nmx_xnu_bootarg_str("nmxmode", want, sizeof(want)))
++        return;
++    if (strcmp(want, "maxhz") == 0) {
++        w = ms->mode->hdisplay; h = ms->mode->vdisplay; r = 1000;
++    } else {
++        w = parse_uint(&q); if (*q++ != 'x') goto bad;
++        h = parse_uint(&q); if (*q++ != '@') goto bad;
++        r = parse_uint(&q); if (*q != '\0' || !w || !h || !r) goto bad;
++    }
++    if ((limit_w && w != limit_w) || (limit_h && h != limit_h))
++        return;
++    mutex_lock(&drm->mode_config.mutex);
++    list_for_each_entry(m, &conn->modes, head) {
++        unsigned hz = mode_hz(m);
++        if (m->hdisplay != w || m->vdisplay != h || (m->flags & DRM_MODE_FLAG_INTERLACE) || hz == 0 || hz > r)
++            continue;
++        if (pick == NULL || hz > best_hz) { pick = m; best_hz = hz; }
++    }
++    if (pick != NULL)
++        dup = drm_mode_duplicate(drm, pick);
++    mutex_unlock(&drm->mode_config.mutex);
++    if (dup == NULL) {
++        printf("NullMoth display: nmxmode=%s: no such mode on this output, keeping %ux%u@%u\n", want,
++               ms->mode->hdisplay, ms->mode->vdisplay, mode_hz(ms->mode));
++        return;
++    }
++    printf("NullMoth display: nmxmode=%s: %ux%u@%u -> %ux%u@%u (%d kHz)\n", want, ms->mode->hdisplay,
++           ms->mode->vdisplay, mode_hz(ms->mode), dup->hdisplay, dup->vdisplay, best_hz, dup->clock);
++    drm_mode_destroy(drm, ms->mode);
++    ms->mode = dup;
++    return;
++bad:
++    printf("NullMoth display: nmxmode=%s: expected WxH@Hz or maxhz\n", want);
++}
++
+ static void cur_display(int on);
+ 
+ static int bridge_hotplug(struct drm_client_dev *client)
+@@ -142,7 +207,7 @@
+     if (drm_client_modeset_probe(client, fb->info.width, fb->info.height) != 0)
+         return 0;
+     mutex_lock(&client->modeset_mutex);
+-    bridge_restrict_to_panel(client);
++    bridge_pick_mode(client->dev, bridge_restrict_to_panel(client), fb->info.width, fb->info.height);
+     drm_client_for_each_modeset(ms, client)
+         if (ms->mode != NULL)
+             ms->fb = fb->buffer->fb;
+@@ -227,7 +292,11 @@
+     }
+     /* the panel's mode; external outputs are disabled before the commit (see bridge_restrict_to_panel) */
+     mutex_lock(&fb->client.modeset_mutex);
+-    best_ms = bridge_restrict_to_panel(&fb->client);
++    {
++        struct drm_mode_set *pm = bridge_restrict_to_panel(&fb->client);
++        bridge_pick_mode(drm, pm, 0, 0);
++        best_ms = pm;
++    }
+     if (best_ms != NULL)
+         best = best_ms->mode;
+     if (best != NULL) {
+--- a/gpu-port/xkpi/xnu/nmx_kext.cpp
++++ b/gpu-port/xkpi/xnu/nmx_kext.cpp
+@@ -671,6 +671,16 @@
+     return ns / 1000000;
+ }
+ 
++/* hx370 #94: a boot-arg's string value for the C side (nmxmode); 1 when present */
++extern "C" int nmx_xnu_bootarg_str(const char *name, char *buf, size_t len)
++{
++    if (!buf || len == 0) return 0;
++    buf[0] = 0;
++    if (!PE_parse_boot_argn(name, buf, (int)len)) return 0;
++    buf[len - 1] = 0;
++    return buf[0] != 0;
++}
++
+ extern "C" void nmx_xnu_stage(const char *what)
+ {
+     /* the call sites are all sleepable (attach thread, IOKit matching, thread_call); interrupt context is refused */

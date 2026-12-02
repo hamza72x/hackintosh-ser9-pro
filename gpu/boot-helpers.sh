@@ -171,8 +171,31 @@ case " $($SC -n kern.bootargs) " in
   else log "$fails failed GPU boots in a row: staying on the normal desktop (sudo nvram -d hx-gpu-fails to retry)"; fi ;;
 esac
 EOS
-  sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh" "$D/wdt-pet.sh" "$D/ws-after-pipe.sh" "$D/nmx-flip.sh" "$D/gpu-default.sh"
-  for name in ${HX_DAEMONS:-ws-sandbox-dri gpu-oneshot wdt-pet nmx-flip gpu-default}; do
+  sudo tee "$D/cpu-perf.sh" >/dev/null <<'EOS'
+#!/bin/bash
+# Every boot (TRIED #94): CPU boost. AmdCppc's CPPC on with EPP 0 lets the Zen 5 cores reach 5.1 GHz (they sat at their
+# 2.0 GHz base); HX370Idle puts idle cores in CC6 and hints the scheduler to idle Zen 5 cores before the 3.3 GHz Zen 5c
+# ones. Registering HX370Idle's idle hook is the one step that can panic (a macOS update with another CPU PM interface
+# version): hx-idle-try stays set in NVRAM while it is tried, so after a boot that died there only CPPC is turned on.
+# Off switch: touch /Library/HX370/cpu-perf.off
+L=/Library/HX370/cpu-perf.log; NV=/usr/sbin/nvram; SC=/usr/sbin/sysctl
+log() { echo "$(date '+%F %T') $*" >> $L; }
+[ -e /Library/HX370/cpu-perf.off ] && { log "off (cpu-perf.off)"; exit 0; }
+sleep 30
+$SC -w debug.amdcppc.cppc=1 >/dev/null 2>&1; c=$?; $SC -w debug.amdcppc.epp=0 >/dev/null 2>&1; e=$?
+if [ "$($NV hx-idle-try 2>/dev/null | cut -f2)" = "1" ]; then
+  log "CPPC rc $c/$e; previous boot died while enabling HX370Idle: CC6 idle and core preference stay off (sudo nvram -d hx-idle-try to retry)"
+  exit 0
+fi
+$NV hx-idle-try=1; sync
+$SC -w debug.hx370_idle=1 >/dev/null 2>&1; i=$?
+$SC -w debug.hx370_idle_prefer=1 >/dev/null 2>&1; p=$?
+sleep 90
+$NV -d hx-idle-try
+log "CPPC rc $c/$e, CC6 idle rc $i, core preference rc $p: $($SC -n debug.hx370_idle_stats 2>/dev/null)"
+EOS
+  sudo chmod 755 "$D/ws-sandbox-dri.sh" "$D/nmxaccel-rearm.sh" "$D/gpu-oneshot.sh" "$D/wdt-pet.sh" "$D/ws-after-pipe.sh" "$D/nmx-flip.sh" "$D/gpu-default.sh" "$D/cpu-perf.sh"
+  for name in ${HX_DAEMONS:-ws-sandbox-dri gpu-oneshot wdt-pet nmx-flip gpu-default cpu-perf}; do
     sudo tee "$LD/local.hx370.$name.plist" >/dev/null <<EOP
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
