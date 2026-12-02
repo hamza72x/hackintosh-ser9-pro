@@ -16,7 +16,7 @@ GPU-accelerated 4K desktop on the Radeon 890M** (experimental; see [gpu/README.m
 | ✅ | Network over a USB-C Ethernet adapter | Works |
 | ⚠️ | CPU clock | Fixed at ~3.2 GHz (no CPPC driver yet); macOS shows "2 GHz" |
 | ❌ | Onboard 2.5 GbE (RTL8125) and Wi-Fi (Intel AX200) | Not yet: their PCI config space reads back empty under Tahoe (`logs/NOTES.md`) |
-| ❌ | Bluetooth | Off (its kexts break the all-CPU boot) |
+| ✅ | Bluetooth (Intel AX200, USB) | On (IntelBluetoothFirmware + BlueToolFixup; TRIED #89) |
 | ❓ | Audio (AppleALC, Conexant) | Not verified |
 | ❌ | Sleep, HDMI audio, USB4/Thunderbolt, the NPU, AirDrop/Handoff | Not supported |
 

@@ -84,7 +84,9 @@ KEXTS = [
 # scanned; Bluetooth alone too, but bluetoothd crash-loops (UART transport never appears).
 # Owner, 2026-12-01: Wi-Fi on, Bluetooth off until both are fixed. Variants re-enable with
 # "enable_kexts" and drop with "drop_kexts".
-KEXTS_DISABLED = {"BlueToolFixup", "IntelBluetoothFirmware", "IntelBTPatcher"}
+# itlwm stays off: the AX200's Wi-Fi function is dead under macOS 26 (TRIED #87-88) and loading its firmware together with
+# Bluetooth's hung the all-CPU boot (logs/NOTES.md round 7). Bluetooth alone (USB 8087:0029) is on since TRIED #89.
+KEXTS_DISABLED = {"itlwm"}
 
 OC_DRIVERS = ["OpenRuntime.efi", "ResetNvramEntry.efi"]  # plus HfsPlus.efi from OcBinaryData
 OC_TOOLS = ["OpenShell.efi"]
@@ -395,11 +397,16 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
             "csr-active-config": b"\x00\x00\x00\x00",
             "prev-lang:kbd": "en-US:0",
             "run-efi-updater": "No",
+            # Intel Bluetooth on macOS 12+ (OpenIntelWireless/Dortania): without these bluetoothd treats the AX200 as a
+            # failed external dongle and aborts every 20 s (TRIED #89)
+            "bluetoothExternalDongleFailed": b"\x00",
+            "bluetoothInternalControllerInfo": b"\x00" * 14,
         },
     }
     c["NVRAM"]["Delete"] = {
         "4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14": ["DefaultBackgroundColor"],
-        apple: ["boot-args", "csr-active-config", "prev-lang:kbd", "run-efi-updater"],
+        apple: ["boot-args", "csr-active-config", "prev-lang:kbd", "run-efi-updater",
+                "bluetoothExternalDongleFailed", "bluetoothInternalControllerInfo"],
     }
     c["NVRAM"]["WriteFlash"] = True
     c["NVRAM"]["LegacySchema"] = c["NVRAM"].get("LegacySchema", {})
