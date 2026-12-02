@@ -1,0 +1,30 @@
+--- a/kexts/NVRM/accel/nvrm-accel.cpp
++++ b/kexts/NVRM/accel/nvrm-accel.cpp
+@@ -10,6 +10,10 @@
+ #include "nmx_accel_names.h"
+ #endif
+ #include <IOKit/IOService.h>
++// hx370 #93: IOFramebuffer::fbLock()/fbUnlock() (IOGraphics-600, public, non-virtual), by symbol: this file only
++// forward-declares IOFramebuffer
++extern "C" void hxFbLock(IOService *fb) __asm("__ZN13IOFramebuffer6fbLockEv");
++extern "C" void hxFbUnlock(IOService *fb) __asm("__ZN13IOFramebuffer8fbUnlockEv");
+ #include <IOKit/IOLib.h>
+ #include <IOKit/pci/IOPCIDevice.h>
+ #include <pexpert/pexpert.h>
+@@ -408,7 +412,16 @@
+         static volatile SInt32 hxRegfbOnce = 0;
+         if (!OSCompareAndSwap(0, 1, &hxRegfbOnce)) { hxStage("regfb-dup"); return; }
+         hxStage("regfb");
++        /* hx370 #93: take the framebuffer's gate first. Registering delivers display_mode_will_change, which takes the
++         * display machine's lock and then calls back into IOGraphics for the framebuffer gate; Apple's GPUWrangler takes
++         * them the other way round (gate, then the accelerator) while WindowServer starts, and the two deadlocked (about
++         * 1 boot in 10: no desktop, WindowServer stuck in IOFramebufferOpen). IOGraphics delivers its own mode
++         * changes with the gate held; the gate is recursive, so its nested take passes. The successful query above means
++         * WindowServer has opened the framebuffer, so its controller (the gate's owner) exists. */
++        IOService *hxGate = (me->fFB && me->fFB->metaCast("IOFramebuffer")) ? me->fFB : nullptr;
++        if (hxGate) { hxFbLock(hxGate); hxStage("fb-gated"); }
+         me->registerFramebufferLocked(1);
++        if (hxGate) hxFbUnlock(hxGate);
+         if ((gNvHeadsPiped & 1) && gNvAccelArmed) {
+             gNvHeadless = 0;
+             hxStage("PIPE-ARMED");

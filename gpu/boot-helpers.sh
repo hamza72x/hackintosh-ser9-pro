@@ -149,9 +149,19 @@ case " $($SC -n kern.bootargs) " in
       $NV hx-gpu-fails=0; arm_next
       log "GPU boot healthy at $(up) s: watchdog stop rc $w, GPU armed for the next boot"; exit 0
     fi
+    # Not healthy at 330 s: the machine is up but has no desktop (TRIED #93: NMXAccel's pipe registration and Apple's
+    # GPUWrangler deadlocked while WindowServer started). The kernel already stopped the watchdog at 150 s and the network
+    # still answers, so nothing else would ever recover it. Restart without waiting for processes; the chipset watchdog
+    # (armed through HX370Idle) resets the machine if the restart itself hangs on the deadlocked driver. The flags are
+    # gone already (gpu-oneshot) and hx-gpu-pending stays 1, so the next boot is normal and counts this failure.
+    if [ "$(up)" -ge 330 ]; then
+      st=$($NV nmxaccel-stage 2>/dev/null | cut -f2 | tr '|' '\n' | tail -1)
+      $SC -w debug.hx370_idle_wdt=90 >/dev/null 2>&1; w=$?
+      log "GPU boot not healthy at $(up) s (last NMXAccel stage: $st): restarting into a normal boot (watchdog arm rc $w)"
+      sync; /sbin/reboot -q; sleep 600; exit 1
+    fi
     sleep 5
-  done
-  log "GPU boot not healthy after 50 min: left to the watchdog" ;;
+  done ;;
 *)
   sleep 60   # gpu-oneshot runs first at boot; arming before it would be undone
   if [ "$($NV hx-gpu-pending 2>/dev/null | cut -f2)" = "1" ]; then

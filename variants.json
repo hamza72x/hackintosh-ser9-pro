@@ -139,6 +139,11 @@
           "path": ".cache/local-kexts/AmdCppc.kext",
           "min": "21.0.0",
           "comment": "Strix Point CPPC control (cpu/amdcppc.sh); read-only until sysctl debug.amdcppc.* is written"
+        },
+        {
+          "path": ".cache/local-kexts/HX370Idle.kext",
+          "min": "25.0.0",
+          "comment": "Idle cores in CC6 so busy ones boost (cpu/idle); inert until sysctl debug.hx370_idle=1. Also arms the chipset watchdog (debug.hx370_idle_wdt) for gpu-default's recovery"
         }
       ],
       "device_properties": {
