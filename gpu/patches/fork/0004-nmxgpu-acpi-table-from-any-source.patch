@@ -1,38 +1,52 @@
-diff --git a/gpu-port/xkpi/xnu/nmx_platform.cpp b/gpu-port/xkpi/xnu/nmx_platform.cpp
-index 6eed7b8..49fc541 100644
 --- a/gpu-port/xkpi/xnu/nmx_platform.cpp
 +++ b/gpu-port/xkpi/xnu/nmx_platform.cpp
-@@ -117,6 +117,29 @@ extern "C" void nmx_xnu_firmware_free(void *data, size_t size)
+@@ -117,6 +117,45 @@
  
  /* ---- ACPI --------------------------------------------------------------------------------------------------------- */
  
 +/* hx370 #81: the first "ACPI Tables" property that holds `key` (nullptr key: the first one at all) */
 +static OSDictionary *copy_acpi_tables_with(const char *key)
 +{
-+    IORegistryEntry *pe = IORegistryEntry::fromPath("/", gIOServicePlane);
-+    OSDictionary *tables = nullptr;
-+    if (pe) {
-+        IORegistryIterator *it = IORegistryIterator::iterateOver(pe, gIOServicePlane, kIORegistryIterateRecursively);
-+        if (it) {
-+            while (IORegistryEntry *e = it->getNextObject()) {
-+                OSDictionary *t = OSDynamicCast(OSDictionary, e->getProperty("ACPI Tables"));
-+                if (t && (key == nullptr || t->getObject(key))) {
-+                    t->retain();
-+                    tables = t;
-+                    break;
++    /* hx370 #97: an IORegistryIterator stops (returns NULL) as soon as the registry changes under it, and during boot it
++     * changes all the time, so one recursive walk could end early and miss HX370VFCT's table: "Unable to locate a BIOS
++     * ROM", attach failed (about 1 boot in 20). Walk again until a walk completes; keep looking for 1 s after a complete
++     * walk found nothing (the holder may not be published yet), 5 s at most. Attach runs in a sleepable thread. */
++    for (int attempt = 0; attempt < 50; attempt++) {
++        IORegistryEntry *pe = IORegistryEntry::fromPath("/", gIOServicePlane);
++        OSDictionary *tables = nullptr;
++        bool complete = false;
++        if (pe) {
++            IORegistryIterator *it = IORegistryIterator::iterateOver(pe, gIOServicePlane, kIORegistryIterateRecursively);
++            if (it) {
++                while (IORegistryEntry *e = it->getNextObject()) {
++                    OSDictionary *t = OSDynamicCast(OSDictionary, e->getProperty("ACPI Tables"));
++                    if (t && (key == nullptr || t->getObject(key))) {
++                        t->retain();
++                        tables = t;
++                        break;
++                    }
 +                }
++                complete = it->isValid();
++                it->release();
 +            }
-+            it->release();
++            pe->release();
 +        }
-+        pe->release();
++        if (tables) {
++            if (attempt) IOLog("NullMoth: ACPI table %s found on walk %d\n", key ? key : "(any)", attempt + 1);
++            return tables;
++        }
++        if (complete && attempt >= 10)
++            break;
++        IOSleep(100);
 +    }
-+    return tables;
++    IOLog("NullMoth: no ACPI table %s in the registry\n", key ? key : "(any)");
++    return nullptr;
 +}
 +
  static OSDictionary *copy_acpi_tables(void)
  {
      IORegistryEntry *pe = IORegistryEntry::fromPath("/", gIOServicePlane);
-@@ -141,15 +164,15 @@ static OSDictionary *copy_acpi_tables(void)
+@@ -141,15 +180,15 @@
  
  extern "C" size_t nmx_xnu_acpi_table(const char *sig, int instance, void *buf, size_t max)
  {

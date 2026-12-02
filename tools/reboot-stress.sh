@@ -21,12 +21,14 @@ for i in $(seq 1 "$N"); do
   line=$($S 'B=$(sysctl -n kern.boottime | sed -E "s/^.*sec = ([0-9]+),.*$/\1/"); BT=$(date -r $B "+%Y-%m-%d %H:%M:%S")
     gpu=$(sysctl -n kern.bootargs | grep -c nmxamd=1)
     verdict=$(tail -1 /Library/HX370/gpu-default.log | sed -E "s/^[0-9-]+ [0-9:]+ //" | cut -c1-40)
-    st=$(nvram nmxaccel-stage 2>/dev/null | grep -o -E "dup-pipe-dropped|regfb-dup|PIPE-ARMED" | tr "\n" ",")
+    st=$(nvram nmxaccel-stage 2>/dev/null | grep -o -E "fb-gated|dup-pipe-dropped|regfb-dup|PIPE-ARMED" | tr "\n" ",")
+    hz=$(/usr/bin/log show --start "$BT" --style compact --predicate "sender == \"NMXGPU\"" 2>/dev/null | grep -o -E "framebuffer [0-9]+x[0-9]+ at [0-9.]+ Hz" | tail -1 | sed -E "s/framebuffer //")
+    cpu=$(tail -1 /Library/HX370/cpu-perf.log 2>/dev/null | grep -c "CC6 idle rc 0, core preference rc 0")
     ws=$(find /Library/Logs/DiagnosticReports -name "WindowServer*" -newermt "$BT" | wc -l | tr -d " ")
     al=$(/usr/bin/log show --start "$BT" --style compact 2>/dev/null | grep -c "Autologin proceeding")
     fl=$(sysctl -n debug.nmxaccel_flip_latched 2>/dev/null || echo -)
     rr=$(ioreg -w0 -r -c HX370WdtStop -l -d 1 | sed -n "s/.*\"S5ResetReason\" = \"\(.*\)\"/\1/p")
-    echo "gpu=$gpu verdict=[$verdict] stages=$st ws_crashes=$ws autologin=$al flips=$fl reset=[$rr] dock=$(pgrep -x Dock >/dev/null && echo up || echo down)"' 2>/dev/null)
+    echo "gpu=$gpu verdict=[$verdict] stages=$st mode=[$hz] cpu_perf=$cpu ws_crashes=$ws autologin=$al flips=$fl reset=[$rr] dock=$(pgrep -x Dock >/dev/null && echo up || echo down)"' 2>/dev/null)
   echo "$i $(TZ=Asia/Dhaka date +%H:%M) $line" | tee -a "$OUT"
 done
 echo "# done $(TZ=Asia/Dhaka date '+%H:%M UTC+6')" | tee -a "$OUT"
