@@ -1,6 +1,6 @@
 --- a/gpu-port/xkpi/xnu/nmx_platform.cpp
 +++ b/gpu-port/xkpi/xnu/nmx_platform.cpp
-@@ -117,6 +117,45 @@
+@@ -117,6 +117,47 @@
  
  /* ---- ACPI --------------------------------------------------------------------------------------------------------- */
  
@@ -10,7 +10,7 @@
 +    /* hx370 #97: an IORegistryIterator stops (returns NULL) as soon as the registry changes under it, and during boot it
 +     * changes all the time, so one recursive walk could end early and miss HX370VFCT's table: "Unable to locate a BIOS
 +     * ROM", attach failed (about 1 boot in 20). Walk again until a walk completes; keep looking for 1 s after a complete
-+     * walk found nothing (the holder may not be published yet), 5 s at most. Attach runs in a sleepable thread. */
++     * walk found no VFCT (its holder may not be published yet), 5 s at most. Attach runs in a sleepable thread. */
 +    for (int attempt = 0; attempt < 50; attempt++) {
 +        IORegistryEntry *pe = IORegistryEntry::fromPath("/", gIOServicePlane);
 +        OSDictionary *tables = nullptr;
@@ -35,7 +35,9 @@
 +            if (attempt) IOLog("NullMoth: ACPI table %s found on walk %d\n", key ? key : "(any)", attempt + 1);
 +            return tables;
 +        }
-+        if (complete && attempt >= 10)
++        /* a complete walk is final for tables that may simply not exist (FACP here): waiting on them delayed the
++         * attach past WindowServer's start (TRIED #98); only VFCT, which HX370VFCT always provides, is waited for */
++        if (complete && (key == nullptr || strcmp(key, "VFCT") != 0 || attempt >= 10))
 +            break;
 +        IOSleep(100);
 +    }
@@ -46,7 +48,7 @@
  static OSDictionary *copy_acpi_tables(void)
  {
      IORegistryEntry *pe = IORegistryEntry::fromPath("/", gIOServicePlane);
-@@ -141,15 +180,15 @@
+@@ -141,15 +182,15 @@
  
  extern "C" size_t nmx_xnu_acpi_table(const char *sig, int instance, void *buf, size_t max)
  {

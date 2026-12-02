@@ -144,7 +144,10 @@ case " $($SC -n kern.bootargs) " in
 *" nmxamd=1 "*)
   for i in $(seq 1 600); do
     if [ "$(up)" -ge 180 ] && $NV nmxaccel-stage 2>/dev/null | grep -q PIPE-ARMED &&
-       [ "$($SC -n debug.nmxaccel_flip_latched 2>/dev/null || echo 0)" -gt 0 ] && /usr/bin/pgrep -x WindowServer >/dev/null; then
+       [ "$($SC -n debug.nmxaccel_flip_latched 2>/dev/null || echo 0)" -gt 0 ] && /usr/bin/pgrep -x WindowServer >/dev/null &&
+       # TRIED #98: WindowServer can start before NMXGPU's framebuffer and settle on a virtual 1280x1024 display
+       # (pipe armed, flips latched, but no real screen); then System Information lists no display resolution
+       /usr/sbin/system_profiler SPDisplaysDataType 2>/dev/null | grep -q -E "Resolution: [0-9]+ x [0-9]+"; then
       $SC -w debug.hx370_wdt_stop=1 >/dev/null 2>&1; w=$?
       $NV hx-gpu-fails=0; arm_next
       log "GPU boot healthy at $(up) s: watchdog stop rc $w, GPU armed for the next boot"; exit 0
