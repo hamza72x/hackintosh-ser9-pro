@@ -1,0 +1,53 @@
+diff --git a/gpu-port/xkpi/xnu/nmx_platform.cpp b/gpu-port/xkpi/xnu/nmx_platform.cpp
+index 6eed7b8..49fc541 100644
+--- a/gpu-port/xkpi/xnu/nmx_platform.cpp
++++ b/gpu-port/xkpi/xnu/nmx_platform.cpp
+@@ -117,6 +117,29 @@ extern "C" void nmx_xnu_firmware_free(void *data, size_t size)
+ 
+ /* ---- ACPI --------------------------------------------------------------------------------------------------------- */
+ 
++/* hx370 #81: the first "ACPI Tables" property that holds `key` (nullptr key: the first one at all) */
++static OSDictionary *copy_acpi_tables_with(const char *key)
++{
++    IORegistryEntry *pe = IORegistryEntry::fromPath("/", gIOServicePlane);
++    OSDictionary *tables = nullptr;
++    if (pe) {
++        IORegistryIterator *it = IORegistryIterator::iterateOver(pe, gIOServicePlane, kIORegistryIterateRecursively);
++        if (it) {
++            while (IORegistryEntry *e = it->getNextObject()) {
++                OSDictionary *t = OSDynamicCast(OSDictionary, e->getProperty("ACPI Tables"));
++                if (t && (key == nullptr || t->getObject(key))) {
++                    t->retain();
++                    tables = t;
++                    break;
++                }
++            }
++            it->release();
++        }
++        pe->release();
++    }
++    return tables;
++}
++
+ static OSDictionary *copy_acpi_tables(void)
+ {
+     IORegistryEntry *pe = IORegistryEntry::fromPath("/", gIOServicePlane);
+@@ -141,15 +164,15 @@ static OSDictionary *copy_acpi_tables(void)
+ 
+ extern "C" size_t nmx_xnu_acpi_table(const char *sig, int instance, void *buf, size_t max)
+ {
+-    OSDictionary *tables = copy_acpi_tables();
+-    if (tables == nullptr)
+-        return 0;
+     /* the platform expert names the second and later tables of a signature "SSDT-1", "SSDT-2", ... */
+     char key[16];
+     if (instance <= 1)
+         snprintf(key, sizeof(key), "%.4s", sig);
+     else
+         snprintf(key, sizeof(key), "%.4s-%d", sig, instance - 1);
++    OSDictionary *tables = copy_acpi_tables_with(key);
++    if (tables == nullptr)
++        return 0;
+     size_t n = 0;
+     OSData *t = OSDynamicCast(OSData, tables->getObject(key));
+     if (t) {

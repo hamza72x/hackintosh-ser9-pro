@@ -280,6 +280,12 @@ def make_config(sample: Path, patches_plist: Path, smbios: dict, release: bool) 
         acpi_rename(b"WLAN", 3013, b"_PR3", b"XPR3", "GPP5 (RTL8125): no runtime D3 power resource, _PR3 to XPR3"),
         acpi_rename(b"WwanSsdt", 3321, b"_PR0", b"XPR0", "GPP7 (AX200): no runtime D3 power resource, _PR0 to XPR0"),
         acpi_rename(b"WwanSsdt", 3321, b"_PR3", b"XPR3", "GPP7 (AX200): no runtime D3 power resource, _PR3 to XPR3"),
+        # Shutdown turned into a restart about a minute later (TRIED #80-81): the USB controllers declare wake from S4
+        # (_PRW {0x19/0x1A, 4}) and macOS arms their PME at shutdown; a USB device (Ethernet adapter, keyboard) then
+        # powers the board back on. Without _PRW they can't wake the machine. Sleep doesn't work here anyway (the
+        # firmware is Modern Standby only), so nothing is lost. Also renames the "_PRW" in the tables' debug strings.
+        acpi_rename(b"INTGPPC_", 38699, b"_PRW", b"XPRW", "XHC0/XHC3/XHC4 + USB4 NHI0/NHI1: no wake from off"),
+        acpi_rename(b"INTGPPA_", 17928, b"_PRW", b"XPRW", "XHC1: no wake from off"),
     ]
     for k in c["ACPI"]["Quirks"]:
         if isinstance(c["ACPI"]["Quirks"][k], bool):
