@@ -1,6 +1,6 @@
 --- a/gpu-port/xkpi/override/src/nmx_fb_bridge.c
 +++ b/gpu-port/xkpi/override/src/nmx_fb_bridge.c
-@@ -736,6 +736,124 @@
+@@ -736,6 +736,129 @@
      return flip.nbuf > 1 ? FLIP_R_OK : FLIP_R_ERROR;
  }
  
@@ -84,9 +84,14 @@
 +        state->acquire_ctx = &ctx;
 +        for (;;) {
 +            struct drm_plane_state *ps = drm_atomic_get_plane_state(state, flip.plane);
++            /* the plane's CRTC must be in the commit: amdgpu_dm_plane_atomic_check refuses (-EINVAL) without it, and a
++             * scaling change resets the plane, which DM validates against the CRTC state */
++            struct drm_crtc_state *cs = IS_ERR(ps) ? NULL : drm_atomic_get_crtc_state(state, flip.crtc);
 +
 +            if (IS_ERR(ps)) {
 +                e = PTR_ERR(ps);
++            } else if (IS_ERR(cs)) {
++                e = PTR_ERR(cs);
 +            } else {
 +                drm_atomic_set_fb_for_plane(ps, fb);
 +                ps->src_x = 0;
