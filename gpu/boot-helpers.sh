@@ -187,8 +187,12 @@ log() { echo "$(date '+%F %T') $*" >> $L; }
 sleep 30
 $SC -w debug.amdcppc.cppc=1 >/dev/null 2>&1; c=$?; $SC -w debug.amdcppc.epp=0 >/dev/null 2>&1; e=$?
 if [ "$($NV hx-idle-try 2>/dev/null | cut -f2)" = "1" ]; then
-  log "CPPC rc $c/$e; previous boot died while enabling HX370Idle: CC6 idle and core preference stay off (sudo nvram -d hx-idle-try to retry)"
-  exit 0
+  # a restart during the 90 s below also leaves the flag; only a kernel panic report since the last run means it died
+  if [ -n "$(find /Library/Logs/DiagnosticReports -name '*.panic' -newer $L 2>/dev/null | head -1)" ]; then
+    log "CPPC rc $c/$e; previous boot panicked while enabling HX370Idle: CC6 idle and core preference stay off (sudo nvram -d hx-idle-try to retry)"
+    exit 0
+  fi
+  log "previous boot was restarted while enabling HX370Idle (no panic report): enabling again"
 fi
 $NV hx-idle-try=1; sync
 $SC -w debug.hx370_idle=1 >/dev/null 2>&1; i=$?
