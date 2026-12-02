@@ -95,6 +95,10 @@ so far, numbered, with its result and what not to repeat.
 Your SMBIOS identity (`local/smbios.json`), the MSDM (Windows key) and VFCT (VBIOS) tables, MAC addresses and photos'
 EXIF never belong in a commit. `git config core.hooksPath .githooks` turns on the pre-push check.
 
+## Licence
+
+This repo's own code and docs: [MIT](LICENSE). Not covered by it: the third-party projects it downloads and builds (OpenCore, kexts, Mesa, Linux amdgpu, AMD firmware: each under its own licence), and the NullMoth/GA403WM driver fork, which is PolyForm Noncommercial 1.0.0; this repo carries only patches to it (`gpu/patches/`), see [gpu/README.md](gpu/README.md#credits-and-licences).
+
 ## Credits
 
 OpenCore (Acidanthera), AMD_Vanilla (AMD-OSX), Dortania's guide; the GPU stack's credits are in
